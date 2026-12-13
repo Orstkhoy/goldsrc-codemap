@@ -1,13 +1,13 @@
 {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-13 17:58 UTC",
-  "head_sha": "7d0f307",
-  "latest_tag": "v0.9.6.2",
+  "generated_at": "2026-12-13 21:45 UTC",
+  "head_sha": "0598876",
+  "latest_tag": "v0.9.7",
   "totals": {
-    "files": 108,
-    "lines": 70404,
+    "files": 110,
+    "lines": 71122,
     "modules": 19,
-    "symbols": 1340
+    "symbols": 1345
   },
   "modules": [
     {
@@ -16,7 +16,7 @@
       "layer": "Gameplay",
       "summary": "Interactive BSP brush entities (doors, buttons, trams, trigger_hurt, multi_manager), HL1/CS 1.6 weapon arsenals, projectiles, CS 1.6 round/economy/C4/hostage/bot logic.",
       "file_count": 8,
-      "total_lines": 11831,
+      "total_lines": 12028,
       "files": [
         "engine/world/include/gsr/world/cs_match.hpp",
         "engine/world/include/gsr/world/mod_weapons.hpp",
@@ -74,7 +74,7 @@
       "layer": "Core Runtime",
       "summary": "Central orchestrator tying together input, fixed-step physics, world simulation, CS 1.6 match state, multiplayer client/server sync, audio, HUD, and RHI frame submission.",
       "file_count": 3,
-      "total_lines": 9522,
+      "total_lines": 9576,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/src/dialog_controller.cpp",
@@ -103,7 +103,7 @@
       "layer": "Networking",
       "summary": "Authoritative UDP NetServer and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
       "file_count": 15,
-      "total_lines": 5956,
+      "total_lines": 5968,
       "files": [
         "engine/net/include/gsr/net/bitbuf.hpp",
         "engine/net/include/gsr/net/client.hpp",
@@ -175,7 +175,7 @@
       "layer": "Platform",
       "summary": "Native 4-tab dark-slate Launcher (Library, Friends, Graphics, Bug Report), Steam Half-Life auto-detection, window/input loops for Windows, Linux X11, and macOS Cocoa.",
       "file_count": 2,
-      "total_lines": 5280,
+      "total_lines": 5341,
       "files": [
         "platform/desktop/main.cpp",
         "platform/desktop/main_macos.mm"
@@ -192,7 +192,7 @@
       "layer": "Quality",
       "summary": "Fast (<1s) C++20 CTest suite verifying BSP/MDL parsing, physics parity, CS 1.6 & HL1 DM gameplay rules, multiplayer netcode, and hotfix regressions.",
       "file_count": 2,
-      "total_lines": 4411,
+      "total_lines": 4640,
       "files": [
         "tests/core_tests.cpp",
         "tests/test_game_dll.cpp"
@@ -216,7 +216,7 @@
       "layer": "UI",
       "summary": "Crisp anti-aliased stroke font atlas, HL1/CS 1.6 HUD, buy menu, scoreboard, net_graph, and classic tabbed Create Server / Find Servers / Friends VGUI2 dialogs.",
       "file_count": 4,
-      "total_lines": 4248,
+      "total_lines": 4257,
       "files": [
         "engine/ui/include/gsr/ui/hud_renderer.hpp",
         "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
@@ -279,7 +279,7 @@
       "layer": "Physics",
       "summary": "100 Hz fixed-step GoldSrc player movement (air acceleration, bhop/surf, crouching, ladders, water, long-jump) and swept hull collision against static BSP hulls and moving brush solids.",
       "file_count": 4,
-      "total_lines": 1726,
+      "total_lines": 1775,
       "files": [
         "engine/physics/include/gsr/physics/bsp_collision.hpp",
         "engine/physics/include/gsr/physics/player_move.hpp",
@@ -359,13 +359,31 @@
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 5,
-      "total_lines": 1033,
+      "total_lines": 992,
       "files": [
         "AGENTS.md",
+        "CHANGELOG.md",
         "CMakeLists.txt",
         "CONTRIBUTING.md",
-        "PRE_V090_PLAN.md",
         "README.md"
+      ],
+      "depends_on": [],
+      "used_by": []
+    },
+    {
+      "id": "docs",
+      "title": "Project Documentation",
+      "layer": "Docs",
+      "summary": "Architecture notes, compatibility/playability status, roadmap, friends/invites specification, and pre-release checklists.",
+      "file_count": 6,
+      "total_lines": 465,
+      "files": [
+        "docs/ARCHITECTURE.md",
+        "docs/COMPATIBILITY.md",
+        "docs/FRIENDS_AND_INVITES.md",
+        "docs/PLAYTEST_CHECKLIST.md",
+        "docs/ROADMAP.md",
+        "docs/archive/PRE_V090_PLAN.md"
       ],
       "depends_on": [],
       "used_by": []
@@ -385,22 +403,6 @@
         ".github/ISSUE_TEMPLATE/map_compatibility.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/release.yml"
-      ],
-      "depends_on": [],
-      "used_by": []
-    },
-    {
-      "id": "docs",
-      "title": "Project Documentation",
-      "layer": "Docs",
-      "summary": "Architecture notes, compatibility/playability status, roadmap, friends/invites specification, and pre-release checklists.",
-      "file_count": 4,
-      "total_lines": 317,
-      "files": [
-        "docs/ARCHITECTURE.md",
-        "docs/COMPATIBILITY.md",
-        "docs/FRIENDS_AND_INVITES.md",
-        "docs/ROADMAP.md"
       ],
       "depends_on": [],
       "used_by": []
@@ -454,8 +456,14 @@
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 8196,
+      "lines": 8250,
       "symbol_count": 127
+    },
+    {
+      "path": "tests/core_tests.cpp",
+      "module": "tests",
+      "lines": 4452,
+      "symbol_count": 55
     },
     {
       "path": "engine/rhi/src/vulkan/vk_device.cpp",
@@ -464,21 +472,15 @@
       "symbol_count": 85
     },
     {
-      "path": "tests/core_tests.cpp",
-      "module": "tests",
-      "lines": 4223,
-      "symbol_count": 53
-    },
-    {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
-      "lines": 4159,
+      "lines": 4243,
       "symbol_count": 64
     },
     {
       "path": "platform/desktop/main.cpp",
       "module": "platform/desktop",
-      "lines": 3434,
+      "lines": 3495,
       "symbol_count": 42
     },
     {
@@ -490,13 +492,13 @@
     {
       "path": "engine/world/src/cs_match.cpp",
       "module": "engine/world",
-      "lines": 3034,
+      "lines": 3094,
       "symbol_count": 56
     },
     {
       "path": "engine/ui/src/hud_renderer.cpp",
       "module": "engine/ui",
-      "lines": 2510,
+      "lines": 2517,
       "symbol_count": 29
     },
     {
@@ -508,7 +510,7 @@
     {
       "path": "engine/world/src/mod_weapons.cpp",
       "module": "engine/world",
-      "lines": 2351,
+      "lines": 2381,
       "symbol_count": 42
     },
     {
@@ -526,8 +528,8 @@
     {
       "path": "engine/net/src/server.cpp",
       "module": "engine/net",
-      "lines": 1627,
-      "symbol_count": 40
+      "lines": 1637,
+      "symbol_count": 41
     },
     {
       "path": "engine/formats/include/gsr/formats/vgui_resources.hpp",
@@ -546,7 +548,16 @@
     {
       "path": "AGENTS.md",
       "module": "(root)",
-      "lines": 98,
+      "lines": 104,
+      "ext": ".md",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "CHANGELOG.md",
+      "module": "(root)",
+      "lines": 178,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -571,18 +582,9 @@
       "deps": []
     },
     {
-      "path": "PRE_V090_PLAN.md",
-      "module": "(root)",
-      "lines": 96,
-      "ext": ".md",
-      "symbol_count": 0,
-      "symbols": [],
-      "deps": []
-    },
-    {
       "path": "README.md",
       "module": "(root)",
-      "lines": 351,
+      "lines": 222,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -688,9 +690,27 @@
       "deps": []
     },
     {
+      "path": "docs/PLAYTEST_CHECKLIST.md",
+      "module": "docs",
+      "lines": 21,
+      "ext": ".md",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 200,
+      "lines": 231,
+      "ext": ".md",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "docs/archive/PRE_V090_PLAN.md",
+      "module": "docs",
+      "lines": 96,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -3266,21 +3286,21 @@
     {
       "path": "engine/net/include/gsr/net/server.hpp",
       "module": "engine/net",
-      "lines": 206,
+      "lines": 208,
       "ext": ".hpp",
       "symbol_count": 2,
       "symbols": [
         {
           "name": "set_world_entity_states",
-          "line": 82,
+          "line": 83,
           "doc": "",
           "span": 3
         },
         {
           "name": "set_npc_states",
-          "line": 85,
+          "line": 86,
           "doc": "",
-          "span": 122
+          "span": 123
         }
       ],
       "deps": [
@@ -3792,9 +3812,9 @@
     {
       "path": "engine/net/src/server.cpp",
       "module": "engine/net",
-      "lines": 1627,
+      "lines": 1637,
       "ext": ".cpp",
-      "symbol_count": 40,
+      "symbol_count": 41,
       "symbols": [
         {
           "name": "ray_intersects_aabb",
@@ -3857,182 +3877,188 @@
           "span": 15
         },
         {
-          "name": "NetServer::set_spawn_points",
+          "name": "NetServer::set_move_params",
           "line": 195,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "NetServer::set_spawn_points",
+          "line": 204,
           "doc": "",
           "span": 4
         },
         {
           "name": "NetServer::connected_player_count",
-          "line": 199,
+          "line": 208,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetServer::pick_balanced_team",
-          "line": 207,
+          "line": 216,
           "doc": "",
           "span": 14
         },
         {
           "name": "NetServer::is_ip_banned",
-          "line": 221,
+          "line": 230,
           "doc": "",
           "span": 4
         },
         {
           "name": "NetServer::issue_challenge",
-          "line": 225,
+          "line": 234,
           "doc": "",
           "span": 25
         },
         {
           "name": "NetServer::verify_challenge",
-          "line": 250,
+          "line": 259,
           "doc": "",
           "span": 10
         },
         {
           "name": "NetServer::spawn_player",
-          "line": 260,
+          "line": 269,
           "doc": "",
-          "span": 75
+          "span": 76
         },
         {
           "name": "NetServer::send_reliable_to_all",
-          "line": 335,
+          "line": 345,
           "doc": "",
           "span": 29
         },
         {
           "name": "NetServer::send_match_state_to",
-          "line": 364,
+          "line": 374,
           "doc": "",
           "span": 13
         },
         {
           "name": "NetServer::broadcast_match_state",
-          "line": 377,
+          "line": 387,
           "doc": "",
           "span": 13
         },
         {
           "name": "NetServer::kick_player",
-          "line": 390,
+          "line": 400,
           "doc": "",
           "span": 26
         },
         {
           "name": "NetServer::ban_ip",
-          "line": 416,
+          "line": 426,
           "doc": "",
           "span": 12
         },
         {
           "name": "NetServer::unban_all",
-          "line": 428,
+          "line": 438,
           "doc": "",
           "span": 4
         },
         {
           "name": "NetServer::status_report",
-          "line": 432,
+          "line": 442,
           "doc": "",
           "span": 22
         },
         {
           "name": "NetServer::restart_match",
-          "line": 454,
+          "line": 464,
           "doc": "",
           "span": 22
         },
         {
           "name": "NetServer::trigger_map_change",
-          "line": 476,
+          "line": 486,
           "doc": "",
           "span": 21
         },
         {
           "name": "NetServer::take_pending_map_change",
-          "line": 497,
+          "line": 507,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetServer::execute_rcon_command",
-          "line": 503,
+          "line": 513,
           "doc": "",
           "span": 56
         },
         {
           "name": "NetServer::handle_rcon_packet",
-          "line": 559,
+          "line": 569,
           "doc": "",
           "span": 22
         },
         {
           "name": "NetServer::handle_oob_packet",
-          "line": 581,
+          "line": 591,
           "doc": "",
           "span": 9
         },
         {
           "name": "std::memcmp",
-          "line": 590,
+          "line": 600,
           "doc": "",
           "span": 226
         },
         {
           "name": "NetServer::sample_lag_comp_origin",
-          "line": 816,
+          "line": 826,
           "doc": "",
           "span": 14
         },
         {
           "name": "NetServer::send_hit_confirm",
-          "line": 830,
+          "line": 840,
           "doc": "",
           "span": 466
         },
         {
           "name": "NetServer::process_incoming",
-          "line": 1296,
+          "line": 1306,
           "doc": "",
           "span": 30
         },
         {
           "name": "NetServer::build_player_state",
-          "line": 1326,
+          "line": 1336,
           "doc": "",
           "span": 27
         },
         {
           "name": "NetServer::broadcast_snapshots",
-          "line": 1353,
+          "line": 1363,
           "doc": "",
           "span": 128
         },
         {
           "name": "NetServer::check_match_rules",
-          "line": 1481,
+          "line": 1491,
           "doc": "",
           "span": 81
         },
         {
           "name": "NetServer::register_invite_token",
-          "line": 1562,
+          "line": 1572,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetServer::validate_invite_token",
-          "line": 1570,
+          "line": 1580,
           "doc": "",
           "span": 7
         },
         {
           "name": "NetServer::tick",
-          "line": 1577,
+          "line": 1587,
           "doc": "",
           "span": 51
         }
@@ -4296,55 +4322,61 @@
     {
       "path": "engine/physics/include/gsr/physics/player_move.hpp",
       "module": "engine/physics",
-      "lines": 177,
+      "lines": 206,
       "ext": ".hpp",
-      "symbol_count": 8,
+      "symbol_count": 9,
       "symbols": [
         {
           "name": "add_velocity_goldsrc",
-          "line": 72,
+          "line": 75,
           "doc": "",
           "span": 5
         },
         {
+          "name": "apply_trigger_push_goldsrc",
+          "line": 80,
+          "doc": "",
+          "span": 26
+        },
+        {
           "name": "restore_state_goldsrc",
-          "line": 77,
+          "line": 106,
           "doc": "",
           "span": 18
         },
         {
           "name": "set_base_velocity_goldsrc",
-          "line": 95,
+          "line": 124,
           "doc": "",
           "span": 7
         },
         {
           "name": "set_gravity_scale",
-          "line": 102,
+          "line": 131,
           "doc": "",
           "span": 38
         },
         {
           "name": "effective_gravity",
-          "line": 140,
+          "line": 169,
           "doc": "",
           "span": 3
         },
         {
           "name": "effective_friction",
-          "line": 143,
+          "line": 172,
           "doc": "",
           "span": 3
         },
         {
           "name": "effective_accelerate",
-          "line": 146,
+          "line": 175,
           "doc": "",
           "span": 3
         },
         {
           "name": "effective_air_accelerate",
-          "line": 149,
+          "line": 178,
           "doc": "",
           "span": 29
         }
@@ -4473,7 +4505,7 @@
     {
       "path": "engine/physics/src/player_move.cpp",
       "module": "engine/physics",
-      "lines": 756,
+      "lines": 776,
       "ext": ".cpp",
       "symbol_count": 20,
       "symbols": [
@@ -4553,47 +4585,47 @@
           "name": "PlayerMove::step_slide_move",
           "line": 290,
           "doc": "",
-          "span": 48
+          "span": 62
         },
         {
           "name": "PlayerMove::step_ladder_move",
-          "line": 338,
+          "line": 352,
           "doc": "",
           "span": 9
         },
         {
           "name": "math::dot",
-          "line": 347,
+          "line": 361,
           "doc": "",
           "span": 40
         },
         {
           "name": "PlayerMove::step_water_move",
-          "line": 387,
+          "line": 401,
           "doc": "",
           "span": 75
         },
         {
           "name": "PlayerMove::check_jump",
-          "line": 462,
+          "line": 476,
           "doc": "",
           "span": 27
         },
         {
           "name": "PlayerMove::step",
-          "line": 489,
+          "line": 503,
           "doc": "",
           "span": 48
         },
         {
           "name": "PlayerMove::step_fixed",
-          "line": 537,
+          "line": 551,
           "doc": "",
-          "span": 183
+          "span": 189
         },
         {
           "name": "PlayerMove::resolve_moving_solid_push",
-          "line": 720,
+          "line": 740,
           "doc": "",
           "span": 37
         }
@@ -6326,7 +6358,7 @@
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 8196,
+      "lines": 8250,
       "ext": ".cpp",
       "symbol_count": 127,
       "symbols": [
@@ -6658,395 +6690,395 @@
           "name": "cs_weapon_buy_category",
           "line": 3288,
           "doc": "",
-          "span": 12
+          "span": 13
         },
         {
           "name": "Engine::toggle_buy_menu",
-          "line": 3300,
+          "line": 3301,
           "doc": "",
           "span": 18
         },
         {
           "name": "Engine::buy_menu_move",
-          "line": 3318,
+          "line": 3319,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::can_buy_now",
-          "line": 3334,
+          "line": 3335,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::buy_menu_select_number",
-          "line": 3354,
+          "line": 3355,
           "doc": "",
-          "span": 113
+          "span": 121
         },
         {
           "name": "Engine::buy_menu_confirm",
-          "line": 3467,
+          "line": 3476,
           "doc": "",
-          "span": 19
+          "span": 20
         },
         {
           "name": "Engine::toggle_team_menu",
-          "line": 3486,
+          "line": 3496,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::team_menu_move",
-          "line": 3496,
+          "line": 3506,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::team_menu_select",
-          "line": 3501,
+          "line": 3511,
           "doc": "",
-          "span": 51
+          "span": 64
         },
         {
           "name": "Engine::select_weapon",
-          "line": 3552,
+          "line": 3575,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::cycle_weapon",
-          "line": 3565,
+          "line": 3588,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::drop_active_weapon",
-          "line": 3575,
+          "line": 3598,
           "doc": "",
           "span": 35
         },
         {
           "name": "Engine::switch_last_weapon",
-          "line": 3610,
+          "line": 3633,
           "doc": "",
           "span": 11
         },
         {
           "name": "Engine::reset_cs_round_spawn",
-          "line": 3621,
+          "line": 3644,
           "doc": "",
           "span": 65
         },
         {
           "name": "Engine::push_local_voice_pcm",
-          "line": 3686,
+          "line": 3709,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::apply_cs_match_events",
-          "line": 3694,
+          "line": 3717,
           "doc": "",
           "span": 85
         },
         {
           "name": "Engine::spawn_impact_sparks",
-          "line": 3779,
+          "line": 3802,
           "doc": "",
           "span": 35
         },
         {
           "name": "Engine::spawn_bullet_decal",
-          "line": 3814,
+          "line": 3837,
           "doc": "",
           "span": 50
         },
         {
           "name": "Engine::spawn_explosion_fx",
-          "line": 3864,
+          "line": 3887,
           "doc": "",
           "span": 17
         },
         {
           "name": "Engine::detonate_explosion",
-          "line": 3881,
+          "line": 3904,
           "doc": "",
           "span": 73
         },
         {
           "name": "Engine::step_projectiles",
-          "line": 3954,
+          "line": 3977,
           "doc": "",
           "span": 139
         },
         {
           "name": "Engine::step_sparks_and_decals",
-          "line": 4093,
+          "line": 4116,
           "doc": "",
           "span": 156
         },
         {
           "name": "Engine::trigger_screen_flash",
-          "line": 4249,
+          "line": 4272,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::apply_damage",
-          "line": 4256,
+          "line": 4279,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::apply_cs_damage",
-          "line": 4289,
+          "line": 4312,
           "doc": "",
           "span": 31
         },
         {
           "name": "Engine::respawn_player",
-          "line": 4320,
+          "line": 4343,
           "doc": "",
           "span": 77
         },
         {
           "name": "Engine::host_lan_server",
-          "line": 4397,
+          "line": 4420,
           "doc": "",
-          "span": 85
+          "span": 89
         },
         {
           "name": "Engine::connect_to_server",
-          "line": 4482,
+          "line": 4509,
           "doc": "",
           "span": 34
         },
         {
           "name": "Engine::disconnect_multiplayer",
-          "line": 4516,
+          "line": 4543,
           "doc": "",
           "span": 14
         },
         {
           "name": "Engine::discover_installed_mods",
-          "line": 4530,
+          "line": 4557,
           "doc": "",
           "span": 113
         },
         {
           "name": "std::sort",
-          "line": 4643,
+          "line": 4670,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::cycle_spectator_cam_mode",
-          "line": 4652,
+          "line": 4679,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::cycle_spectator_target",
-          "line": 4657,
+          "line": 4684,
           "doc": "",
           "span": 21
         },
         {
           "name": "Engine::discover_steam_halflife_root",
-          "line": 4678,
+          "line": 4705,
           "doc": "",
           "span": 60
         },
         {
           "name": "Engine::active_backend_display_name",
-          "line": 4738,
+          "line": 4765,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::format_system_diagnostics",
-          "line": 4747,
+          "line": 4774,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::capture_bug_report",
-          "line": 4780,
+          "line": 4807,
           "doc": "",
           "span": 29
         },
         {
           "name": "Engine::build_github_bug_url",
-          "line": 4809,
+          "line": 4836,
           "doc": "",
           "span": 60
         },
         {
           "name": "Engine::is_hl1_campaign_map",
-          "line": 4869,
+          "line": 4896,
           "doc": "",
           "span": 18
         },
         {
           "name": "Engine::unload_world",
-          "line": 4887,
+          "line": 4914,
           "doc": "",
           "span": 45
         },
         {
           "name": "Engine::send_chat_message",
-          "line": 4932,
+          "line": 4959,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::open_chat_input",
-          "line": 4942,
+          "line": 4969,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::chat_input_append_char",
-          "line": 4948,
+          "line": 4975,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::chat_input_backspace",
-          "line": 4955,
+          "line": 4982,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::chat_input_submit",
-          "line": 4961,
+          "line": 4988,
           "doc": "",
           "span": 11
         },
         {
           "name": "Engine::chat_input_cancel",
-          "line": 4972,
+          "line": 4999,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::start_lan_scan",
-          "line": 4977,
+          "line": 5004,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::scan_internet_servers",
-          "line": 4981,
+          "line": 5008,
           "doc": "",
           "span": 15
         },
         {
           "name": "Engine::probe_server_addresses",
-          "line": 4996,
+          "line": 5023,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::load_multiplayer_stores",
-          "line": 5000,
+          "line": 5027,
           "doc": "",
           "span": 15
         },
         {
           "name": "Engine::save_multiplayer_stores",
-          "line": 5015,
+          "line": 5042,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::generate_active_invite_code",
-          "line": 5020,
+          "line": 5047,
           "doc": "",
           "span": 19
         },
         {
           "name": "Engine::join_by_invite_code",
-          "line": 5039,
+          "line": 5066,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::multiplayer_status_summary",
-          "line": 5048,
+          "line": 5075,
           "doc": "",
           "span": 78
         },
         {
           "name": "Engine::ensure_remote_player_model_loaded",
-          "line": 5126,
+          "line": 5153,
           "doc": "",
           "span": 47
         },
         {
           "name": "Engine::get_or_load_world_mdl",
-          "line": 5173,
+          "line": 5200,
           "doc": "",
           "span": 56
         },
         {
           "name": "Engine::rebuild_dynamic_entity_texture_atlas",
-          "line": 5229,
+          "line": 5256,
           "doc": "",
           "span": 21
         },
         {
           "name": "Engine::update_remote_player_meshes",
-          "line": 5250,
+          "line": 5277,
           "doc": "",
           "span": 533
         },
         {
           "name": "Engine::should_mirror_viewmodel_x",
-          "line": 5783,
+          "line": 5810,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::upload_active_viewmodel",
-          "line": 5793,
+          "line": 5820,
           "doc": "",
           "span": 131
         },
         {
           "name": "Engine::update_viewmodel_animation",
-          "line": 5924,
+          "line": 5951,
           "doc": "",
           "span": 118
         },
         {
           "name": "Engine::step_player",
-          "line": 6042,
+          "line": 6069,
           "doc": "",
-          "span": 1306
+          "span": 1325
         },
         {
           "name": "Engine::resize",
-          "line": 7348,
+          "line": 7394,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::render_frame",
-          "line": 7355,
+          "line": 7401,
           "doc": "",
           "span": 12
         },
         {
           "name": "std::abs",
-          "line": 7367,
+          "line": 7413,
           "doc": "",
-          "span": 544
+          "span": 552
         },
         {
           "name": "Engine::tick_once",
-          "line": 7911,
+          "line": 7965,
           "doc": "",
           "span": 8
         }
@@ -7060,13 +7092,13 @@
     {
       "path": "engine/ui/include/gsr/ui/hud_renderer.hpp",
       "module": "engine/ui",
-      "lines": 395,
+      "lines": 397,
       "ext": ".hpp",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "set_hud_sprite_entries",
-          "line": 319,
+          "line": 321,
           "doc": "",
           "span": 77
         }
@@ -7092,7 +7124,7 @@
     {
       "path": "engine/ui/src/hud_renderer.cpp",
       "module": "engine/ui",
-      "lines": 2510,
+      "lines": 2517,
       "ext": ".cpp",
       "symbol_count": 29,
       "symbols": [
@@ -7244,31 +7276,31 @@
           "name": "contains",
           "line": 1907,
           "doc": "",
-          "span": 51
+          "span": 52
         },
         {
           "name": "compute_launcher_layout",
-          "line": 1958,
+          "line": 1959,
           "doc": "",
-          "span": 143
+          "span": 145
         },
         {
           "name": "clip_text_to_width",
-          "line": 2101,
+          "line": 2104,
           "doc": "",
           "span": 11
         },
         {
           "name": "HudRenderer::draw_launcher",
-          "line": 2112,
+          "line": 2115,
           "doc": "",
-          "span": 341
+          "span": 344
         },
         {
           "name": "HudRenderer::hit_test_launcher",
-          "line": 2453,
+          "line": 2459,
           "doc": "",
-          "span": 58
+          "span": 59
         }
       ],
       "deps": [
@@ -7410,15 +7442,21 @@
     {
       "path": "engine/world/include/gsr/world/cs_match.hpp",
       "module": "engine/world",
-      "lines": 524,
+      "lines": 538,
       "ext": ".hpp",
-      "symbol_count": 1,
+      "symbol_count": 2,
       "symbols": [
         {
           "name": "clear",
-          "line": 232,
+          "line": 233,
           "doc": "",
-          "span": 293
+          "span": 195
+        },
+        {
+          "name": "teleport_bot",
+          "line": 428,
+          "doc": "",
+          "span": 111
         }
       ],
       "deps": [
@@ -7473,7 +7511,7 @@
     {
       "path": "engine/world/include/gsr/world/world_simulation.hpp",
       "module": "engine/world",
-      "lines": 615,
+      "lines": 624,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -7487,7 +7525,7 @@
     {
       "path": "engine/world/src/cs_match.cpp",
       "module": "engine/world",
-      "lines": 3034,
+      "lines": 3094,
       "ext": ".cpp",
       "symbol_count": 56,
       "symbols": [
@@ -7615,215 +7653,215 @@
           "name": "CsMatchSystem::load_from_world",
           "line": 360,
           "doc": "============================================================================",
-          "span": 153
+          "span": 161
         },
         {
           "name": "CsMatchSystem::is_in_bomb_site",
-          "line": 513,
+          "line": 521,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::bomb_site_label",
-          "line": 522,
+          "line": 530,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::is_in_buyzone",
-          "line": 531,
+          "line": 539,
           "doc": "",
           "span": 32
         },
         {
           "name": "CsMatchSystem::is_in_rescue_zone",
-          "line": 563,
+          "line": 571,
           "doc": "",
           "span": 13
         },
         {
           "name": "CsMatchSystem::set_c4_timer_duration",
-          "line": 576,
+          "line": 584,
           "doc": "============================================================================",
           "span": 7
         },
         {
           "name": "CsMatchSystem::reset_bomb_state",
-          "line": 583,
+          "line": 591,
           "doc": "",
           "span": 6
         },
         {
           "name": "CsMatchSystem::detonate_c4",
-          "line": 589,
+          "line": 597,
           "doc": "",
           "span": 156
         },
         {
           "name": "CsMatchSystem::try_use_hostage",
-          "line": 745,
+          "line": 753,
           "doc": "============================================================================",
           "span": 126
         },
         {
           "name": "CsMatchSystem::damage_hostage",
-          "line": 871,
+          "line": 879,
           "doc": "",
-          "span": 369
+          "span": 373
         },
         {
           "name": "CsMatchSystem::is_line_blocked_by_smoke",
-          "line": 1240,
+          "line": 1252,
           "doc": "",
           "span": 15
         },
         {
           "name": "CsMatchSystem::build_nav_graph",
-          "line": 1255,
+          "line": 1267,
           "doc": "============================================================================",
           "span": 192
         },
         {
           "name": "CsMatchSystem::find_nav_path",
-          "line": 1447,
+          "line": 1459,
           "doc": "",
           "span": 106
         },
         {
           "name": "CsMatchSystem::assign_bot_goal",
-          "line": 1553,
+          "line": 1565,
           "doc": "",
           "span": 15
         },
         {
           "name": "CsMatchSystem::alert_sound",
-          "line": 1568,
+          "line": 1580,
           "doc": "",
           "span": 20
         },
         {
           "name": "CsMatchSystem::try_play_radio",
-          "line": 1588,
+          "line": 1600,
           "doc": "",
           "span": 12
         },
         {
           "name": "CsMatchSystem::weapon_stats_for",
-          "line": 1600,
+          "line": 1612,
           "doc": "",
           "span": 41
         },
         {
           "name": "CsMatchSystem::set_bot_difficulty",
-          "line": 1641,
+          "line": 1653,
           "doc": "",
           "span": 4
         },
         {
           "name": "CsMatchSystem::resolve_bot_sound",
-          "line": 1645,
+          "line": 1657,
           "doc": "",
           "span": 18
         },
         {
           "name": "CsMatchSystem::pick_dm_spawn",
-          "line": 1663,
+          "line": 1675,
           "doc": "",
           "span": 30
         },
         {
           "name": "CsMatchSystem::pick_spawn_for_team",
-          "line": 1693,
+          "line": 1705,
           "doc": "",
           "span": 19
         },
         {
           "name": "CsMatchSystem::equip_bot_for_round",
-          "line": 1712,
+          "line": 1724,
           "doc": "",
           "span": 88
         },
         {
           "name": "CsMatchSystem::add_bot",
-          "line": 1800,
+          "line": 1812,
           "doc": "",
           "span": 62
         },
         {
           "name": "CsMatchSystem::set_bot_quota",
-          "line": 1862,
+          "line": 1874,
           "doc": "",
           "span": 24
         },
         {
           "name": "CsMatchSystem::kick_bots",
-          "line": 1886,
+          "line": 1898,
           "doc": "",
           "span": 42
         },
         {
           "name": "CsMatchSystem::kill_all_bots",
-          "line": 1928,
+          "line": 1940,
           "doc": "",
-          "span": 148
+          "span": 149
         },
         {
           "name": "CsMatchSystem::pick_bot_goal",
-          "line": 2076,
+          "line": 2089,
           "doc": "",
           "span": 145
         },
         {
           "name": "CsMatchSystem::drop_bot_gear",
-          "line": 2221,
+          "line": 2234,
           "doc": "",
-          "span": 185
+          "span": 91
+        },
+        {
+          "name": "vec_dist",
+          "line": 2325,
+          "doc": "",
+          "span": 178
         },
         {
           "name": "has_line_of_sight",
-          "line": 2406,
+          "line": 2503,
           "doc": "",
           "span": 19
         },
         {
           "name": "has_line_of_sight",
-          "line": 2425,
+          "line": 2522,
           "doc": "",
           "span": 66
         },
         {
           "name": "vec_dist",
-          "line": 2491,
+          "line": 2588,
           "doc": "",
-          "span": 48
+          "span": 24
         },
         {
           "name": "vec_dist",
-          "line": 2539,
-          "doc": "CT bot defusing planted C4",
-          "span": 27
-        },
-        {
-          "name": "vec_dist",
-          "line": 2566,
+          "line": 2612,
           "doc": "",
           "span": 226
         },
         {
           "name": "std::abs",
-          "line": 2792,
+          "line": 2838,
           "doc": "",
-          "span": 222
+          "span": 236
         },
         {
           "name": "CsMatchSystem::alive_ct_bots",
-          "line": 3014,
+          "line": 3074,
           "doc": "",
           "span": 10
         },
         {
           "name": "CsMatchSystem::alive_t_bots",
-          "line": 3024,
+          "line": 3084,
           "doc": "",
           "span": 11
         }
@@ -7836,7 +7874,7 @@
     {
       "path": "engine/world/src/mod_weapons.cpp",
       "module": "engine/world",
-      "lines": 2351,
+      "lines": 2381,
       "ext": ".cpp",
       "symbol_count": 42,
       "symbols": [
@@ -7886,209 +7924,209 @@
           "name": "build_cstrike_weapon_catalog",
           "line": 310,
           "doc": "",
-          "span": 1052
+          "span": 1082
         },
         {
           "name": "ModArsenal::configure",
-          "line": 1362,
+          "line": 1392,
           "doc": "=============================================================================",
           "span": 28
         },
         {
           "name": "ModArsenal::reset_loadout",
-          "line": 1390,
+          "line": 1420,
           "doc": "",
           "span": 54
         },
         {
           "name": "ModArsenal::find_by_classname",
-          "line": 1444,
+          "line": 1474,
           "doc": "",
           "span": 10
         },
         {
           "name": "ModArsenal::give_weapon",
-          "line": 1454,
+          "line": 1484,
           "doc": "",
           "span": 60
         },
         {
           "name": "ModArsenal::select_by_index",
-          "line": 1514,
+          "line": 1544,
           "doc": "",
           "span": 24
         },
         {
           "name": "ModArsenal::select_slot",
-          "line": 1538,
+          "line": 1568,
           "doc": "",
           "span": 24
         },
         {
           "name": "ModArsenal::cycle_weapon",
-          "line": 1562,
+          "line": 1592,
           "doc": "",
           "span": 16
         },
         {
           "name": "ModArsenal::select_last_weapon",
-          "line": 1578,
+          "line": 1608,
           "doc": "",
           "span": 9
         },
         {
           "name": "ModArsenal::remove_weapon",
-          "line": 1587,
+          "line": 1617,
           "doc": "",
           "span": 32
         },
         {
           "name": "ModArsenal::drop_active",
-          "line": 1619,
+          "line": 1649,
           "doc": "",
           "span": 407
         },
         {
           "name": "ModArsenal::set_money",
-          "line": 2026,
+          "line": 2056,
           "doc": "",
           "span": 4
         },
         {
           "name": "ModArsenal::add_money",
-          "line": 2030,
+          "line": 2060,
           "doc": "",
           "span": 5
         },
         {
           "name": "ModArsenal::buy_weapon",
-          "line": 2035,
+          "line": 2065,
           "doc": "",
           "span": 35
         },
         {
           "name": "ModArsenal::refill_all_ammo",
-          "line": 2070,
+          "line": 2100,
           "doc": "",
           "span": 14
         },
         {
           "name": "ModArsenal::refill_slot_ammo",
-          "line": 2084,
+          "line": 2114,
           "doc": "",
           "span": 15
         },
         {
           "name": "ModArsenal::buy_catalog",
-          "line": 2099,
+          "line": 2129,
           "doc": "",
           "span": 11
         },
         {
           "name": "ModArsenal::active_def",
-          "line": 2110,
+          "line": 2140,
           "doc": "",
           "span": 7
         },
         {
           "name": "ModArsenal::active_slot_state",
-          "line": 2117,
+          "line": 2147,
           "doc": "",
           "span": 7
         },
         {
           "name": "ModArsenal::active_max_speed",
-          "line": 2124,
+          "line": 2154,
           "doc": "",
           "span": 16
         },
         {
           "name": "ModArsenal::zoom_fov",
-          "line": 2140,
+          "line": 2170,
           "doc": "",
           "span": 14
         },
         {
           "name": "ModArsenal::is_silenced",
-          "line": 2154,
+          "line": 2184,
           "doc": "",
           "span": 4
         },
         {
           "name": "ModArsenal::is_burst_mode",
-          "line": 2158,
+          "line": 2188,
           "doc": "",
           "span": 4
         },
         {
           "name": "ModArsenal::owned_weapons",
-          "line": 2162,
+          "line": 2192,
           "doc": "",
           "span": 18
         },
         {
           "name": "CsRoundManager::configure",
-          "line": 2180,
+          "line": 2210,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsRoundManager::set_freeze_time",
-          "line": 2189,
+          "line": 2219,
           "doc": "",
           "span": 6
         },
         {
           "name": "CsRoundManager::set_round_time",
-          "line": 2195,
+          "line": 2225,
           "doc": "",
           "span": 6
         },
         {
           "name": "CsRoundManager::set_c4_timer",
-          "line": 2201,
+          "line": 2231,
           "doc": "",
           "span": 6
         },
         {
           "name": "CsRoundManager::reset",
-          "line": 2207,
+          "line": 2237,
           "doc": "",
           "span": 13
         },
         {
           "name": "CsRoundManager::end_round",
-          "line": 2220,
+          "line": 2250,
           "doc": "",
           "span": 31
         },
         {
           "name": "CsRoundManager::start_next_round",
-          "line": 2251,
+          "line": 2281,
           "doc": "",
           "span": 12
         },
         {
           "name": "CsRoundManager::step",
-          "line": 2263,
+          "line": 2293,
           "doc": "",
           "span": 61
         },
         {
           "name": "CsRoundManager::plant_bomb",
-          "line": 2324,
+          "line": 2354,
           "doc": "",
           "span": 11
         },
         {
           "name": "CsRoundManager::defuse_bomb",
-          "line": 2335,
+          "line": 2365,
           "doc": "",
           "span": 8
         },
         {
           "name": "CsRoundManager::force_round_end",
-          "line": 2343,
+          "line": 2373,
           "doc": "",
           "span": 9
         }
@@ -8161,7 +8199,7 @@
     {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
-      "lines": 4159,
+      "lines": 4243,
       "ext": ".cpp",
       "symbol_count": 64,
       "symbols": [
@@ -8247,305 +8285,305 @@
           "name": "WorldSimulation::load_from_world",
           "line": 210,
           "doc": "",
-          "span": 968
+          "span": 974
         },
         {
           "name": "std::abs",
-          "line": 1178,
+          "line": 1184,
           "doc": "",
           "span": 166
         },
         {
           "name": "WorldSimulation::lookup_path_node",
-          "line": 1344,
+          "line": 1350,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::is_master_triggered",
-          "line": 1350,
+          "line": 1356,
           "doc": "",
           "span": 22
         },
         {
           "name": "WorldSimulation::current_offset_goldsrc",
-          "line": 1372,
+          "line": 1378,
           "doc": "",
           "span": 31
         },
         {
           "name": "WorldSimulation::entity_world_aabb",
-          "line": 1403,
+          "line": 1409,
           "doc": "",
           "span": 23
         },
         {
           "name": "std::abs",
-          "line": 1426,
+          "line": 1432,
           "doc": "",
           "span": 22
         },
         {
           "name": "WorldSimulation::entity_center_yup",
-          "line": 1448,
+          "line": 1454,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::queue_changelevel",
-          "line": 1458,
+          "line": 1464,
           "doc": "",
           "span": 53
         },
         {
           "name": "WorldSimulation::kill_target",
-          "line": 1511,
+          "line": 1517,
           "doc": "",
           "span": 84
         },
         {
           "name": "WorldSimulation::break_entity",
-          "line": 1595,
+          "line": 1601,
           "doc": "",
           "span": 68
         },
         {
           "name": "WorldSimulation::trigger_scripted_sequence",
-          "line": 1663,
+          "line": 1669,
           "doc": "",
           "span": 52
         },
         {
           "name": "WorldSimulation::emit_env_fx",
-          "line": 1715,
+          "line": 1721,
           "doc": "",
           "span": 29
         },
         {
           "name": "WorldSimulation::activate_entity",
-          "line": 1744,
+          "line": 1750,
           "doc": "",
-          "span": 202
+          "span": 208
         },
         {
           "name": "WorldSimulation::fire_target",
-          "line": 1946,
+          "line": 1958,
           "doc": "",
           "span": 4
         },
         {
           "name": "WorldSimulation::fire_target_impl",
-          "line": 1950,
+          "line": 1962,
           "doc": "",
           "span": 221
         },
         {
           "name": "WorldSimulation::emit_dirty_slice",
-          "line": 2171,
+          "line": 2183,
           "doc": "",
           "span": 71
         },
         {
           "name": "WorldSimulation::ground_entities",
-          "line": 2242,
+          "line": 2254,
           "doc": "",
           "span": 51
         },
         {
           "name": "WorldSimulation::emit_collapsed_slice",
-          "line": 2293,
+          "line": 2305,
           "doc": "",
           "span": 13
         },
         {
           "name": "WorldSimulation::damage_entity",
-          "line": 2306,
+          "line": 2318,
           "doc": "",
           "span": 413
         },
         {
           "name": "std::abs",
-          "line": 2719,
+          "line": 2731,
           "doc": "",
-          "span": 391
+          "span": 393
         },
         {
           "name": "std::abs",
-          "line": 3110,
+          "line": 3124,
           "doc": "",
           "span": 307
         },
         {
           "name": "WorldSimulation::collect_solid_boxes",
-          "line": 3417,
+          "line": 3431,
           "doc": "",
           "span": 41
         },
         {
           "name": "std::abs",
-          "line": 3458,
+          "line": 3472,
           "doc": "",
-          "span": 49
+          "span": 92
         },
         {
           "name": "WorldSimulation::take_dirty_vertex_slices",
-          "line": 3507,
+          "line": 3564,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_sound_events",
-          "line": 3513,
+          "line": 3570,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_sentence_events",
-          "line": 3519,
+          "line": 3576,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_teleport_events",
-          "line": 3525,
+          "line": 3582,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_pickup_events",
-          "line": 3531,
+          "line": 3588,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_damage_events",
-          "line": 3537,
+          "line": 3594,
           "doc": "",
-          "span": 6
+          "span": 33
         },
         {
           "name": "WorldSimulation::take_push_events",
-          "line": 3543,
+          "line": 3627,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_fx_events",
-          "line": 3549,
+          "line": 3633,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::take_weapon_strip_event",
-          "line": 3555,
+          "line": 3639,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::set_global_state",
-          "line": 3561,
+          "line": 3645,
           "doc": "",
           "span": 5
         },
         {
           "name": "WorldSimulation::take_changelevel_request",
-          "line": 3566,
+          "line": 3650,
           "doc": "",
           "span": 6
         },
         {
           "name": "WorldSimulation::apply_landmark_transition",
-          "line": 3572,
+          "line": 3656,
           "doc": "",
           "span": 104
         },
         {
           "name": "WorldSimulation::intact_breakable_count",
-          "line": 3676,
+          "line": 3760,
           "doc": "",
           "span": 8
         },
         {
           "name": "WorldSimulation::entity_state_by_targetname",
-          "line": 3684,
+          "line": 3768,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::entity_offset_by_targetname",
-          "line": 3694,
+          "line": 3778,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::entity_frame_delta",
-          "line": 3704,
+          "line": 3788,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::is_entity_moving",
-          "line": 3714,
+          "line": 3798,
           "doc": "",
           "span": 17
         },
         {
           "name": "WorldSimulation::entity_yaw_by_targetname",
-          "line": 3731,
+          "line": 3815,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::entity_yaw_delta",
-          "line": 3741,
+          "line": 3825,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::entity_world_pivot",
-          "line": 3751,
+          "line": 3835,
           "doc": "",
           "span": 14
         },
         {
           "name": "WorldSimulation::alive_npc_count",
-          "line": 3765,
+          "line": 3849,
           "doc": "",
           "span": 80
         },
         {
           "name": "WorldSimulation::damage_npc",
-          "line": 3845,
+          "line": 3929,
           "doc": "",
           "span": 35
         },
         {
           "name": "WorldSimulation::notify_npc_script_finished",
-          "line": 3880,
+          "line": 3964,
           "doc": "",
           "span": 14
         },
         {
           "name": "WorldSimulation::serialize_state",
-          "line": 3894,
+          "line": 3978,
           "doc": "",
           "span": 61
         },
         {
           "name": "WorldSimulation::deserialize_state",
-          "line": 3955,
+          "line": 4039,
           "doc": "",
           "span": 155
         },
         {
           "name": "WorldSimulation::export_replicated_states",
-          "line": 4110,
+          "line": 4194,
           "doc": "",
           "span": 24
         },
         {
           "name": "WorldSimulation::apply_replicated_states",
-          "line": 4134,
+          "line": 4218,
           "doc": "",
           "span": 26
         }
@@ -8912,7 +8950,7 @@
     {
       "path": "platform/desktop/main.cpp",
       "module": "platform/desktop",
-      "lines": 3434,
+      "lines": 3495,
       "ext": ".cpp",
       "symbol_count": 42,
       "symbols": [
@@ -8932,239 +8970,239 @@
           "name": "pace_frame_if_capped",
           "line": 68,
           "doc": "",
-          "span": 36
+          "span": 57
         },
         {
           "name": "available_desktop_backends",
-          "line": 104,
+          "line": 125,
           "doc": "",
           "span": 15
         },
         {
           "name": "read_saved_backend_from_cfg",
-          "line": 119,
+          "line": 140,
           "doc": "",
           "span": 30
         },
         {
           "name": "ensure_desktop_graphics_cvars",
-          "line": 149,
+          "line": 170,
           "doc": "",
           "span": 19
         },
         {
           "name": "save_per_game_settings",
-          "line": 168,
+          "line": 189,
           "doc": "",
           "span": 18
         },
         {
           "name": "exec_cfg_file",
-          "line": 186,
+          "line": 207,
           "doc": "",
           "span": 13
         },
         {
           "name": "load_per_game_settings",
-          "line": 199,
+          "line": 220,
           "doc": "",
           "span": 5
         },
         {
           "name": "save_desktop_settings",
-          "line": 204,
+          "line": 225,
           "doc": "",
           "span": 33
         },
         {
           "name": "load_desktop_settings",
-          "line": 237,
+          "line": 258,
           "doc": "",
           "span": 11
         },
         {
           "name": "open_url_in_browser",
-          "line": 248,
+          "line": 269,
           "doc": "",
           "span": 12
         },
         {
           "name": "copy_text_to_clipboard",
-          "line": 260,
+          "line": 281,
           "doc": "",
-          "span": 45
+          "span": 46
         },
         {
           "name": "load_saved_valve_folder",
-          "line": 305,
+          "line": 327,
           "doc": "",
           "span": 19
         },
         {
           "name": "save_valve_folder",
-          "line": 324,
+          "line": 346,
           "doc": "",
           "span": 5
         },
         {
           "name": "fmt_num",
-          "line": 329,
+          "line": 351,
           "doc": "",
           "span": 7
         },
         {
           "name": "handle_escape",
-          "line": 336,
+          "line": 358,
           "doc": "Returns true if menu was closed; false if it stepped back to Main page",
           "span": 24
         },
         {
           "name": "sync_to_engine",
-          "line": 360,
+          "line": 382,
           "doc": "",
-          "span": 338
+          "span": 339
         },
         {
           "name": "apply_graphics_option",
-          "line": 698,
+          "line": 721,
           "doc": "",
           "span": 168
         },
         {
           "name": "adjust_selected",
-          "line": 866,
+          "line": 889,
           "doc": "",
           "span": 348
         },
         {
           "name": "handle_launcher_hover",
-          "line": 1214,
+          "line": 1237,
           "doc": "",
           "span": 7
         },
         {
           "name": "handle_launcher_char",
-          "line": 1221,
+          "line": 1244,
           "doc": "",
           "span": 9
         },
         {
           "name": "handle_launcher_backspace",
-          "line": 1230,
+          "line": 1253,
           "doc": "",
           "span": 9
         },
         {
           "name": "submit_launcher_add_friend",
-          "line": 1239,
+          "line": 1262,
           "doc": "",
-          "span": 25
+          "span": 43
         },
         {
           "name": "handle_launcher_click",
-          "line": 1264,
+          "line": 1305,
           "doc": "",
-          "span": 251
+          "span": 271
         },
         {
           "name": "build_desktop_window_title",
-          "line": 1515,
+          "line": 1576,
           "doc": "",
           "span": 40
         },
         {
           "name": "is_gameplay_overlay_open",
-          "line": 1555,
+          "line": 1616,
           "doc": "",
           "span": 4
         },
         {
           "name": "team_menu_option_for_index",
-          "line": 1559,
+          "line": 1620,
           "doc": "",
           "span": 102
         },
         {
           "name": "apply_win32_resolution",
-          "line": 1661,
+          "line": 1722,
           "doc": "",
           "span": 19
         },
         {
           "name": "set_win32_mouse_lock",
-          "line": 1680,
+          "line": 1741,
           "doc": "",
           "span": 29
         },
         {
           "name": "browse_win32_folder",
-          "line": 1709,
+          "line": 1770,
           "doc": "",
           "span": 23
         },
         {
           "name": "update_win32_title",
-          "line": 1732,
+          "line": 1793,
           "doc": "",
           "span": 6
         },
         {
           "name": "win32_wnd_proc",
-          "line": 1738,
+          "line": 1799,
           "doc": "",
           "span": 496
         },
         {
           "name": "start",
-          "line": 2234,
+          "line": 2295,
           "doc": "",
           "span": 18
         },
         {
           "name": "waveInAddBuffer",
-          "line": 2252,
+          "line": 2313,
           "doc": "",
           "span": 12
         },
         {
           "name": "poll",
-          "line": 2264,
+          "line": 2325,
           "doc": "",
           "span": 18
         },
         {
           "name": "stop",
-          "line": 2282,
+          "line": 2343,
           "doc": "",
           "span": 19
         },
         {
           "name": "run_win32_windowed",
-          "line": 2301,
+          "line": 2362,
           "doc": "",
           "span": 319
         },
         {
           "name": "apply_x11_fullscreen",
-          "line": 2620,
+          "line": 2681,
           "doc": "",
           "span": 31
         },
         {
           "name": "apply_x11_resolution",
-          "line": 2651,
+          "line": 2712,
           "doc": "",
           "span": 10
         },
         {
           "name": "run_x11_windowed",
-          "line": 2661,
+          "line": 2722,
           "doc": "",
           "span": 576
         },
         {
           "name": "main",
-          "line": 3237,
+          "line": 3298,
           "doc": "",
           "span": 198
         }
@@ -9322,9 +9360,9 @@
     {
       "path": "tests/core_tests.cpp",
       "module": "tests",
-      "lines": 4223,
+      "lines": 4452,
       "ext": ".cpp",
-      "symbol_count": 53,
+      "symbol_count": 55,
       "symbols": [
         {
           "name": "expect",
@@ -9639,10 +9677,22 @@
           "span": 95
         },
         {
-          "name": "main",
+          "name": "test_v0963_physics_and_map_hotfix",
           "line": 4167,
           "doc": "",
-          "span": 57
+          "span": 123
+        },
+        {
+          "name": "test_v097_multiplayer_and_cs_overhaul",
+          "line": 4290,
+          "doc": "",
+          "span": 104
+        },
+        {
+          "name": "main",
+          "line": 4394,
+          "doc": "",
+          "span": 59
         }
       ],
       "deps": [
@@ -10004,6 +10054,208 @@
     }
   ],
   "releases": [
+    {
+      "tag": "v0.9.7",
+      "date": "2026-12-13",
+      "title": "v0.9.7 \u2014 Multiplayer, Friends & CS 1.6 Overhaul",
+      "prev_tag": "v0.9.6.3",
+      "summary": "21 files changed, 435 insertions(+), 105 deletions(-)",
+      "commits": [
+        "0598876 v0.9.7: Multiplayer, Friends & CS 1.6 Overhaul",
+        "d055980 docs: add v0.11.0 Next-Gen Smart Bots Overhaul to ROADMAP and align milestones"
+      ],
+      "touched_files": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.yml",
+          "changes": "2 +-"
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/map_compatibility.yml",
+          "changes": "2 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "8 ++"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "2 +-"
+        },
+        {
+          "file": "README.md",
+          "changes": "21 ++--"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "30 +++++-"
+        },
+        {
+          "file": "engine/net/include/gsr/net/server.hpp",
+          "changes": "2 +"
+        },
+        {
+          "file": "engine/net/src/server.cpp",
+          "changes": "10 ++"
+        },
+        {
+          "file": "engine/physics/src/player_move.cpp",
+          "changes": "22 +++-"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "4 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine.cpp",
+          "changes": "64 ++++++++++--"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
+          "changes": "4 +-"
+        },
+        {
+          "file": "engine/ui/src/hud_renderer.cpp",
+          "changes": "23 +++--"
+        },
+        {
+          "file": "engine/world/include/gsr/world/cs_match.hpp",
+          "changes": "3 +"
+        },
+        {
+          "file": "engine/world/src/cs_match.cpp",
+          "changes": "141 ++++++++++++++++----------"
+        },
+        {
+          "file": "engine/world/src/mod_weapons.cpp",
+          "changes": "30 ++++++"
+        },
+        {
+          "file": "platform/android/app/build.gradle.kts",
+          "changes": "4 +-"
+        },
+        {
+          "file": "platform/desktop/main.cpp",
+          "changes": "56 ++++++++--"
+        },
+        {
+          "file": "platform/desktop/main_macos.mm",
+          "changes": "2 +-"
+        },
+        {
+          "file": "tests/core_tests.cpp",
+          "changes": "108 +++++++++++++++++++-"
+        }
+      ]
+    },
+    {
+      "tag": "v0.9.6.3",
+      "date": "2026-12-13",
+      "title": "v0.9.6.3 \u2014 Physics & Map Hotfix",
+      "prev_tag": "v0.9.6.2",
+      "summary": "23 files changed, 583 insertions(+), 195 deletions(-)",
+      "commits": [
+        "70822af v0.9.6.3: Physics & Map Hotfix",
+        "1261921 Docs & Org: slim README updates with collapsible history, add CHANGELOG & PLAYTEST_CHECKLIST"
+      ],
+      "touched_files": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.yml",
+          "changes": "4 +-"
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/map_compatibility.yml",
+          "changes": "2 +-"
+        },
+        {
+          "file": "AGENTS.md",
+          "changes": "6 +"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "170 ++++++++++++++++++++"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "2 +-"
+        },
+        {
+          "file": "README.md",
+          "changes": "176 +++------------------"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "6 +-"
+        },
+        {
+          "file": "docs/PLAYTEST_CHECKLIST.md",
+          "changes": "21 +++"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "5 +"
+        },
+        {
+          "file": "PRE_V090_PLAN.md => docs/archive/PRE_V090_PLAN.md",
+          "changes": "0"
+        },
+        {
+          "file": "engine/physics/include/gsr/physics/player_move.hpp",
+          "changes": "29 ++++"
+        },
+        {
+          "file": "engine/physics/src/player_move.cpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "4 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine.cpp",
+          "changes": "24 ++-"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/world/include/gsr/world/cs_match.hpp",
+          "changes": "11 ++"
+        },
+        {
+          "file": ".../world/include/gsr/world/world_simulation.hpp",
+          "changes": "13 +-"
+        },
+        {
+          "file": "engine/world/src/cs_match.cpp",
+          "changes": "33 +++-"
+        },
+        {
+          "file": "engine/world/src/world_simulation.cpp",
+          "changes": "112 +++++++++++--"
+        },
+        {
+          "file": "platform/android/app/build.gradle.kts",
+          "changes": "4 +-"
+        },
+        {
+          "file": "platform/desktop/main.cpp",
+          "changes": "25 ++-"
+        },
+        {
+          "file": "platform/desktop/main_macos.mm",
+          "changes": "2 +-"
+        },
+        {
+          "file": "tests/core_tests.cpp",
+          "changes": "125 ++++++++++++++-"
+        }
+      ]
+    },
     {
       "tag": "v0.9.6.2",
       "date": "2026-12-13",
@@ -10783,10 +11035,21 @@
       "tag": "v0.8.21",
       "date": "2026-12-12",
       "title": "GoldSrc Reborn v0.8.21 \u2014 Major Performance & Optimization Pass",
-      "prev_tag": "v0.8.20",
+      "prev_tag": "",
       "summary": "12 files changed, 1161 insertions(+), 159 deletions(-)",
       "commits": [
-        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI"
+        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
+        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
+        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
+        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
+        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17",
+        "97a5974 v0.8.17: Offline CS bots, bomb/hostage objectives, grenades, buyzones & voice chat",
+        "ed8042f v0.8.16: Auto-Audio, CS Round Spawn Reset, Authentic CS Movement, Raw Input & Android Mod Auto-Detect",
+        "c36a2c3 docs: update README.md with v0.8.15 original HL1 & CS 1.6 UI highlights",
+        "687cad7 v0.8.15: Original Half-Life 1 & Counter-Strike 1.6 VGUI2 & HUD Sprite UI",
+        "8c128cc v0.8.14: Universal GoldSrc Mod Auto-Loader, MDL-Driven Weapons & Counter-Strike 1.6 Runtime",
+        "ee701bc v0.8.13: Upgraded Multiplayer System + v0.8.14 Friends/Invites Roots",
+        "61486ef docs & fix(v0.8.12): upgrade GitHub README and unify all version strings via CMake GSR_VERSION_LABEL"
       ],
       "touched_files": [
         {
@@ -10836,189 +11099,6 @@
         {
           "file": "tests/core_tests.cpp",
           "changes": "83 ++-"
-        }
-      ]
-    },
-    {
-      "tag": "v0.8.20",
-      "date": "2026-12-12",
-      "title": "GoldSrc Reborn v0.8.20 \u2014 Dedicated Bot Models & Tactical AI, Graphics Settings & Desktop Fullscreen",
-      "prev_tag": "v0.8.19",
-      "summary": "12 files changed, 1643 insertions(+), 188 deletions(-)",
-      "commits": [
-        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen"
-      ],
-      "touched_files": [
-        {
-          "file": "CMakeLists.txt",
-          "changes": "2 +-"
-        },
-        {
-          "file": "README.md",
-          "changes": "17 +-"
-        },
-        {
-          "file": "engine/rhi/include/gsr/rhi/rhi_device.hpp",
-          "changes": "3 +"
-        },
-        {
-          "file": "engine/rhi/src/vulkan/vk_device.cpp",
-          "changes": "127 +++-"
-        },
-        {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "344 +++++++---"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "48 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match.cpp",
-          "changes": "748 +++++++++++++++++++--"
-        },
-        {
-          "file": "platform/android/app/build.gradle.kts",
-          "changes": "4 +-"
-        },
-        {
-          "file": ".../java/com/goldsrcreborn/app/MainActivity.kt",
-          "changes": "74 +-"
-        },
-        {
-          "file": "platform/desktop/main.cpp",
-          "changes": "366 +++++++++-"
-        },
-        {
-          "file": "tests/core_tests.cpp",
-          "changes": "97 ++-"
-        }
-      ]
-    },
-    {
-      "tag": "v0.8.19",
-      "date": "2026-12-12",
-      "title": "GoldSrc Reborn v0.8.19",
-      "prev_tag": "",
-      "summary": "33 files changed, 2075 insertions(+), 547 deletions(-)",
-      "commits": [
-        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
-        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
-        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17",
-        "97a5974 v0.8.17: Offline CS bots, bomb/hostage objectives, grenades, buyzones & voice chat",
-        "ed8042f v0.8.16: Auto-Audio, CS Round Spawn Reset, Authentic CS Movement, Raw Input & Android Mod Auto-Detect",
-        "c36a2c3 docs: update README.md with v0.8.15 original HL1 & CS 1.6 UI highlights",
-        "687cad7 v0.8.15: Original Half-Life 1 & Counter-Strike 1.6 VGUI2 & HUD Sprite UI",
-        "8c128cc v0.8.14: Universal GoldSrc Mod Auto-Loader, MDL-Driven Weapons & Counter-Strike 1.6 Runtime",
-        "ee701bc v0.8.13: Upgraded Multiplayer System + v0.8.14 Friends/Invites Roots",
-        "61486ef docs & fix(v0.8.12): upgrade GitHub README and unify all version strings via CMake GSR_VERSION_LABEL",
-        "77ba588 feat(v0.8.12): Campaign & Hazard Course transition, tram physics, range, and entity fixes",
-        "47adf00 feat(v0.8.11): Hazard Course & campaign entity, audio, Long Jump, and crank fixes"
-      ],
-      "touched_files": [
-        {
-          "file": "CMakeLists.txt",
-          "changes": "2 +-"
-        },
-        {
-          "file": "README.md",
-          "changes": "19 +-"
-        },
-        {
-          "file": "engine/audio/include/gsr/audio/audio_engine.hpp",
-          "changes": "15 +-"
-        },
-        {
-          "file": "engine/audio/src/audio_engine.cpp",
-          "changes": "223 +++++++++----"
-        },
-        {
-          "file": "engine/compat/include/gsr/compat/client_bridge.hpp",
-          "changes": "9 +"
-        },
-        {
-          "file": "engine/compat/src/client_bridge.cpp",
-          "changes": "58 +++-"
-        },
-        {
-          "file": "engine/compat/src/server_bridge.cpp",
-          "changes": "77 ++++-"
-        },
-        {
-          "file": ".../formats/include/gsr/formats/vgui_resources.hpp",
-          "changes": "189 +++++++++--"
-        },
-        {
-          "file": "engine/formats/src/bsp30.cpp",
-          "changes": "14 +-"
-        },
-        {
-          "file": "engine/formats/src/mdl10.cpp",
-          "changes": "15 +-"
-        },
-        {
-          "file": "engine/formats/src/spr.cpp",
-          "changes": "22 +-"
-        },
-        {
-          "file": "engine/formats/src/tga.cpp",
-          "changes": "17 +"
-        },
-        {
-          "file": "engine/formats/src/wad3.cpp",
-          "changes": "22 +-"
-        },
-        {
-          "file": "engine/net/src/client.cpp",
-          "changes": "19 +-"
-        },
-        {
-          "file": "engine/net/src/server.cpp",
-          "changes": "23 +-"
-        },
-        {
-          "file": "engine/physics/src/bsp_collision.cpp",
-          "changes": "10 +"
-        },
-        {
-          "file": "engine/physics/src/player_move.cpp",
-          "changes": "56 +++-"
-        },
-        {
-          "file": "engine/rhi/src/vulkan/vk_device.cpp",
-          "changes": "152 ++++++---"
-        },
-        {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "3 +"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "348 ++++++++++++++-------"
-        },
-        {
-          "file": "engine/ui/src/hud_renderer.cpp",
-          "changes": "323 ++++++++++++++-----"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "37 ++-"
-        },
-        {
-          "file": "engine/world/include/gsr/world/mod_weapons.hpp",
-          "changes": "5 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match.cpp",
-          "changes": "265 +++++++++++++---"
-        },
-        {
-          "file": "engine/world/src/mod_weapons.cpp",
-          "changes": "110 +++++--"
         }
       ]
     }
