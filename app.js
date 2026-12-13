@@ -54,10 +54,33 @@
     if (tab === "health") renderHealth();
   }
 
-  function openFileXray(path) {
+  function openFileXray(path, line = null) {
     selectedFile = path;
+    selectedLine = line ? Number(line) : null;
     $("global-search").value = "";
     switchTab("xray");
+  }
+
+  function highlightMatch(text, query) {
+    const safe = esc(text);
+    if (!query) return safe;
+    const re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    return safe.replace(re, '<mark class="match-hl">$1</mark>');
+  }
+
+  function renderCodeSnippet(path, targetLine, radius = 16) {
+    const src = sources[path];
+    if (!src || !targetLine) return "";
+    const lines = src.split(/\r?\n/);
+    const start = Math.max(1, targetLine - radius);
+    const end = Math.min(lines.length, targetLine + radius);
+    let html = `<div class="section-label" style="margin-bottom:6px">Code Preview around Line ${targetLine}</div><div class="code-preview">`;
+    for (let ln = start; ln <= end; ln++) {
+      const cls = ln === targetLine ? "code-line hl" : "code-line";
+      html += `<div class="${cls}"><span class="code-ln">${ln}</span><span class="code-txt">${esc(lines[ln - 1] ?? "")}</span></div>`;
+    }
+    html += "</div>";
+    return html;
   }
 
   function renderArchitecture() {
@@ -126,12 +149,13 @@
               ${fObj.deps.map((d) => `<span class="chip dep">uses ${esc(d)}</span>`).join("")}
             </div>
           ` : ""}
+          ${selectedLine ? renderCodeSnippet(fObj.path, selectedLine) : ""}
           ${fObj.symbols.length ? `
             <table class="symbol-table">
               <thead><tr><th>Line</th><th>Function / Method</th><th>Size</th><th>Context</th></tr></thead>
               <tbody>
                 ${fObj.symbols.map((s) => `
-                  <tr>
+                  <tr class="line-jump" data-file="${esc(fObj.path)}" data-line="${s.line}" style="cursor:pointer">
                     <td class="mono" style="color:var(--accent)">L${s.line}</td>
                     <td class="mono">${esc(s.name)}</td>
                     <td>
@@ -152,6 +176,12 @@
     $("file-filter").addEventListener("input", (e) => renderXray(e.target.value));
     el.querySelectorAll(".file-row").forEach((r) => r.addEventListener("click", () => {
       selectedFile = r.dataset.file;
+      selectedLine = null;
+      renderXray($("file-filter").value);
+    }));
+    el.querySelectorAll(".line-jump").forEach((r) => r.addEventListener("click", () => {
+      selectedFile = r.dataset.file;
+      selectedLine = Number(r.dataset.line);
       renderXray($("file-filter").value);
     }));
   }
@@ -262,10 +292,25 @@
     const traceHits = data.traces.filter((t) =>
       t.title.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q)
     );
+    const lineHits = [];
+    if (q.length >= 2) {
+      for (const f of data.files) {
+        const src = sources[f.path];
+        if (!src) continue;
+        const lines = src.split(/\r?\n/);
+        for (let i = 0; i < lines.length; i++) {
+          if (lines[i].toLowerCase().includes(q)) {
+            lineHits.push({ file: f.path, line: i + 1, text: lines[i].trim().slice(0, 140) });
+            if (lineHits.length >= 80) break;
+          }
+        }
+        if (lineHits.length >= 80) break;
+      }
+    }
 
     el.innerHTML = `
       <h2 class="view-title">Search Results for "${esc(q)}"</h2>
-      <p class="view-sub">${fileHits.length} files · ${symHits.length} functions · ${traceHits.length} feature traces</p>
+      <p class="view-sub">${fileHits.length} files · ${symHits.length} functions · ${lineHits.length}${lineHits.length >= 80 ? "+" : ""} code lines · ${traceHits.length} feature traces</p>
       <div class="grid-2">
         <div class="card">
           <h3>Matching Files</h3>
@@ -285,7 +330,7 @@
             <thead><tr><th>Function</th><th>File</th><th>Line</th><th>Context</th></tr></thead>
             <tbody>
               ${symHits.map((s) => `
-                <tr class="file-jump" data-file="${esc(s.file)}" style="cursor:pointer">
+                <tr class="file-jump" data-file="${esc(s.file)}" data-line="${s.line}" style="cursor:pointer">
                   <td class="mono">${esc(s.name)}</td>
                   <td class="mono" style="color:var(--blue)">${esc(s.file)}</td>
                   <td class="mono" style="color:var(--accent)">L${s.line}</td>
@@ -296,8 +341,25 @@
           </table>
         ` : "<p>No matching symbols.</p>"}
       </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Matching Code Lines &amp; Comments (Full-Text Search)</h3>
+        ${lineHits.length ? `
+          <table class="symbol-table">
+            <thead><tr><th>File</th><th>Line</th><th>Code</th></tr></thead>
+            <tbody>
+              ${lineHits.map((h) => `
+                <tr class="file-jump" data-file="${esc(h.file)}" data-line="${h.line}" style="cursor:pointer">
+                  <td class="mono" style="color:var(--blue)">${esc(h.file)}</td>
+                  <td class="mono" style="color:var(--accent)">L${h.line}</td>
+                  <td class="mono" style="color:#e6edf3">${highlightMatch(h.text, q)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        ` : (q.length < 2 ? "<p>Type at least 2 characters to search inside all code lines.</p>" : "<p>No matching code lines.</p>")}
+      </div>
     `;
-    el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file)));
+    el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file, c.dataset.line || null)));
   });
 
   document.addEventListener("keydown", (e) => {

@@ -306,6 +306,7 @@ def main():
         "deps": set(),
     })
     all_files = []
+    source_map = {}
 
     for root, dirs, files in os.walk(repo):
         dirs[:] = [d for d in sorted(dirs) if d not in SKIP_DIRS]
@@ -333,6 +334,7 @@ def main():
                 "symbols": symbols[:120],
                 "deps": deps,
             }
+            source_map[file_entry["path"]] = "\n".join(lines)
             all_files.append(file_entry)
             modules[mod]["files"].append(file_entry["path"])
             modules[mod]["total_lines"] += loc
@@ -390,10 +392,15 @@ def main():
 
     json_path = out_dir / "codemap.json"
     js_path = out_dir / "codemap_data.js"
+    lines_js_path = out_dir / "codemap_lines.js"
     raw = json.dumps(payload, indent=2)
     json_path.write_text(raw, encoding="utf-8")
     js_path.write_text("window.CODEMAP_DATA = " + raw + ";\n", encoding="utf-8")
-    print(f"Indexed {payload['totals']['files']} files ({payload['totals']['lines']:,} lines, {payload['totals']['symbols']} symbols) -> {json_path}")
+    lines_js_path.write_text(
+        "window.CODEMAP_SOURCES = " + json.dumps(source_map, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Indexed {payload['totals']['files']} files ({payload['totals']['lines']:,} lines, {payload['totals']['symbols']} symbols) -> {json_path} + {lines_js_path}")
 
 
 if __name__ == "__main__":

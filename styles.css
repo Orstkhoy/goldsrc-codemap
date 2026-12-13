@@ -211,3 +211,40 @@ body {
   .sidebar { position: static; height: auto; }
   .xray-layout { grid-template-columns: 1fr; }
 }
+
+.code-preview {
+  background: #0b0f17;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 0;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.code-line {
+  display: flex;
+  padding: 0 12px;
+  white-space: pre;
+}
+.code-line.hl {
+  background: rgba(245, 156, 30, 0.18);
+  border-left: 3px solid var(--accent);
+}
+.code-ln {
+  min-width: 48px;
+  color: var(--muted);
+  user-select: none;
+  text-align: right;
+  padding-right: 12px;
+}
+.code-txt {
+  color: #e6edf3;
+}
+mark.match-hl {
+  background: rgba(245, 156, 30, 0.35);
+  color: #fff;
+  border-radius: 3px;
+  padding: 0 2px;
+}
