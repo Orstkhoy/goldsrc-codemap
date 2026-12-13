@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldSrc CodeMap — Interactive Architecture & Code Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">λ</div>
+        <div>
+          <h1>GoldSrc CodeMap</h1>
+          <p id="meta-sub">Loading index…</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="global-search" type="text" placeholder="Search files, functions, features… (/)" autocomplete="off" />
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="architecture">Architecture Map</button>
+        <button class="nav-btn" data-tab="xray">File X-Ray</button>
+        <button class="nav-btn" data-tab="traces">Feature Tracer</button>
+        <button class="nav-btn" data-tab="releases">Release Explorer</button>
+        <button class="nav-btn" data-tab="health">Codebase Health</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-label">Hotspot Files</div>
+        <div id="hotspot-list" class="hotspot-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="stats-row" id="stats-row"></div>
+        <div class="topbar-tag" id="topbar-tag"></div>
+      </header>
+
+      <section id="view-search" class="view hidden"></section>
+      <section id="view-architecture" class="view"></section>
+      <section id="view-xray" class="view hidden"></section>
+      <section id="view-traces" class="view hidden"></section>
+      <section id="view-releases" class="view hidden"></section>
+      <section id="view-health" class="view hidden"></section>
+    </main>
+  </div>
+
+  <script src="data/codemap_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
