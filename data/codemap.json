@@ -1,13 +1,13 @@
 {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-14 21:04 UTC",
-  "head_sha": "83e52f5",
-  "latest_tag": "v0.10.1",
+  "generated_at": "2026-12-14 21:38 UTC",
+  "head_sha": "172500f",
+  "latest_tag": "v0.10.2",
   "totals": {
-    "files": 166,
-    "lines": 85029,
+    "files": 167,
+    "lines": 87678,
     "modules": 21,
-    "symbols": 1742
+    "symbols": 1786
   },
   "cmake_graph": {
     "layers": [
@@ -273,7 +273,7 @@
       "layer": "Gameplay",
       "summary": "Interactive BSP brush entities (doors, buttons, trams, trigger_hurt, multi_manager), 11 HL1 weapons (Crowbar to Gluon Gun/Satchel/Snark), CS 1.6 weapon arsenal, projectiles, round/economy/C4/hostage logic.",
       "file_count": 8,
-      "total_lines": 12926,
+      "total_lines": 13477,
       "files": [
         "engine/world/include/gsr/world/cs_match.hpp",
         "engine/world/include/gsr/world/mod_weapons.hpp",
@@ -394,6 +394,43 @@
       ]
     },
     {
+      "id": "engine/ai",
+      "title": "Smart Bots Core (gsr_ai)",
+      "layer": "AI",
+      "summary": "Shared AI core powering CS 1.6 and HL1 Deathmatch bots: NavGraph pathfinding, sensory PerceptionSystem, HumanMotor look/lead-aim, UtilityAI, SquadBlackboard, personalities, and tactical/arena adapters.",
+      "file_count": 19,
+      "total_lines": 6139,
+      "files": [
+        "engine/ai/include/gsr/ai/ai_agent.hpp",
+        "engine/ai/include/gsr/ai/cs_tactical_adapter.hpp",
+        "engine/ai/include/gsr/ai/dm_arena_adapter.hpp",
+        "engine/ai/include/gsr/ai/human_motor.hpp",
+        "engine/ai/include/gsr/ai/nav_graph.hpp",
+        "engine/ai/include/gsr/ai/perception.hpp",
+        "engine/ai/include/gsr/ai/personality.hpp",
+        "engine/ai/include/gsr/ai/squad_blackboard.hpp",
+        "engine/ai/include/gsr/ai/utility_ai.hpp",
+        "engine/ai/include/gsr/ai/world_view.hpp",
+        "engine/ai/src/ai_agent.cpp",
+        "engine/ai/src/cs_tactical_adapter.cpp",
+        "engine/ai/src/dm_arena_adapter.cpp",
+        "engine/ai/src/human_motor.cpp",
+        "engine/ai/src/nav_graph.cpp",
+        "engine/ai/src/perception.cpp",
+        "engine/ai/src/personality.cpp",
+        "engine/ai/src/squad_blackboard.cpp",
+        "engine/ai/src/utility_ai.cpp"
+      ],
+      "depends_on": [
+        "engine/core",
+        "engine/physics"
+      ],
+      "used_by": [
+        "engine/world",
+        "tests"
+      ]
+    },
+    {
       "id": "engine/formats",
       "title": "GoldSrc Asset Parsers (BSP30, MDL10, WAD3, SPR)",
       "layer": "Assets",
@@ -428,6 +465,39 @@
         "tests",
         "tools"
       ]
+    },
+    {
+      "id": "platform/android",
+      "title": "Android Jetpack Compose Launcher & Touch Controls",
+      "layer": "Platform",
+      "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
+      "file_count": 17,
+      "total_lines": 5662,
+      "files": [
+        "platform/android/build.gradle.kts",
+        "platform/android/gradle.properties",
+        "platform/android/settings.gradle.kts",
+        "platform/android/app/build.gradle.kts",
+        "platform/android/app/src/main/AndroidManifest.xml",
+        "platform/android/app/src/main/cpp/android_main.cpp",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/MainActivity.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/audio/VoiceCaptureManager.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/Models.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/PreferencesRepository.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/SafRepository.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/input/GamepadHandler.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/ingame/GameHostScreen.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherHub.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/theme/GoldSrcTheme.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/viewmodel/LauncherViewModel.kt",
+        "platform/android/app/src/main/res/values/themes.xml"
+      ],
+      "depends_on": [
+        "engine/core",
+        "engine/formats",
+        "engine/runtime"
+      ],
+      "used_by": []
     },
     {
       "id": "platform/desktop",
@@ -472,76 +542,6 @@
       "used_by": []
     },
     {
-      "id": "platform/android",
-      "title": "Android Jetpack Compose Launcher & Touch Controls",
-      "layer": "Platform",
-      "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
-      "file_count": 17,
-      "total_lines": 5465,
-      "files": [
-        "platform/android/build.gradle.kts",
-        "platform/android/gradle.properties",
-        "platform/android/settings.gradle.kts",
-        "platform/android/app/build.gradle.kts",
-        "platform/android/app/src/main/AndroidManifest.xml",
-        "platform/android/app/src/main/cpp/android_main.cpp",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/MainActivity.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/audio/VoiceCaptureManager.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/Models.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/PreferencesRepository.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/SafRepository.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/input/GamepadHandler.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/ingame/GameHostScreen.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherHub.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/theme/GoldSrcTheme.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/viewmodel/LauncherViewModel.kt",
-        "platform/android/app/src/main/res/values/themes.xml"
-      ],
-      "depends_on": [
-        "engine/core",
-        "engine/formats",
-        "engine/runtime"
-      ],
-      "used_by": []
-    },
-    {
-      "id": "engine/ai",
-      "title": "Smart Bots Core (gsr_ai)",
-      "layer": "AI",
-      "summary": "Shared AI core powering CS 1.6 and HL1 Deathmatch bots: NavGraph pathfinding, sensory PerceptionSystem, HumanMotor look/lead-aim, UtilityAI, SquadBlackboard, personalities, and tactical/arena adapters.",
-      "file_count": 19,
-      "total_lines": 4511,
-      "files": [
-        "engine/ai/include/gsr/ai/ai_agent.hpp",
-        "engine/ai/include/gsr/ai/cs_tactical_adapter.hpp",
-        "engine/ai/include/gsr/ai/dm_arena_adapter.hpp",
-        "engine/ai/include/gsr/ai/human_motor.hpp",
-        "engine/ai/include/gsr/ai/nav_graph.hpp",
-        "engine/ai/include/gsr/ai/perception.hpp",
-        "engine/ai/include/gsr/ai/personality.hpp",
-        "engine/ai/include/gsr/ai/squad_blackboard.hpp",
-        "engine/ai/include/gsr/ai/utility_ai.hpp",
-        "engine/ai/include/gsr/ai/world_view.hpp",
-        "engine/ai/src/ai_agent.cpp",
-        "engine/ai/src/cs_tactical_adapter.cpp",
-        "engine/ai/src/dm_arena_adapter.cpp",
-        "engine/ai/src/human_motor.cpp",
-        "engine/ai/src/nav_graph.cpp",
-        "engine/ai/src/perception.cpp",
-        "engine/ai/src/personality.cpp",
-        "engine/ai/src/squad_blackboard.cpp",
-        "engine/ai/src/utility_ai.cpp"
-      ],
-      "depends_on": [
-        "engine/core",
-        "engine/physics"
-      ],
-      "used_by": [
-        "engine/world",
-        "tests"
-      ]
-    },
-    {
       "id": "engine/ui",
       "title": "HUD Renderer & VGUI2 Multiplayer Dialogs",
       "layer": "UI",
@@ -565,6 +565,28 @@
       ]
     },
     {
+      "id": "platform/windows",
+      "title": "Windows Rust Launcher (eframe + Direct FFI)",
+      "layer": "Platform",
+      "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, UDP A2S_INFO server browser, and Safe Mode recovery.",
+      "file_count": 10,
+      "total_lines": 2296,
+      "files": [
+        "platform/windows/launcher/Cargo.toml",
+        "platform/windows/launcher/build.rs",
+        "platform/windows/launcher/.cargo/config.toml",
+        "platform/windows/launcher/src/ffi.rs",
+        "platform/windows/launcher/src/main.rs",
+        "platform/windows/launcher/src/profile.rs",
+        "platform/windows/launcher/src/server_browser.rs",
+        "platform/windows/launcher/src/steam_discovery.rs",
+        "platform/windows/launcher/src/theme.rs",
+        "platform/windows/launcher/src/ui.rs"
+      ],
+      "depends_on": [],
+      "used_by": []
+    },
+    {
       "id": "engine/compat",
       "title": "GoldSrc Mod Compatibility Bridges",
       "layer": "Compatibility",
@@ -585,27 +607,6 @@
         "engine/runtime",
         "tests"
       ]
-    },
-    {
-      "id": "platform/windows",
-      "title": "Windows Rust Launcher (eframe + Direct FFI)",
-      "layer": "Platform",
-      "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, UDP A2S_INFO server browser, and Safe Mode recovery.",
-      "file_count": 9,
-      "total_lines": 2047,
-      "files": [
-        "platform/windows/launcher/Cargo.toml",
-        "platform/windows/launcher/build.rs",
-        "platform/windows/launcher/src/ffi.rs",
-        "platform/windows/launcher/src/main.rs",
-        "platform/windows/launcher/src/profile.rs",
-        "platform/windows/launcher/src/server_browser.rs",
-        "platform/windows/launcher/src/steam_discovery.rs",
-        "platform/windows/launcher/src/theme.rs",
-        "platform/windows/launcher/src/ui.rs"
-      ],
-      "depends_on": [],
-      "used_by": []
     },
     {
       "id": "engine/physics",
@@ -695,7 +696,7 @@
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 6,
-      "total_lines": 1186,
+      "total_lines": 1208,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -736,7 +737,7 @@
       "layer": "Docs",
       "summary": "Architecture notes, compatibility/playability status, roadmap, friends/invites specification, and pre-release checklists.",
       "file_count": 7,
-      "total_lines": 534,
+      "total_lines": 536,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/BOT_AI_DESIGN.md",
@@ -825,16 +826,16 @@
       "symbol_count": 88
     },
     {
+      "path": "engine/world/src/cs_match.cpp",
+      "module": "engine/world",
+      "lines": 4036,
+      "symbol_count": 73
+    },
+    {
       "path": "platform/desktop/main.cpp",
       "module": "platform/desktop",
       "lines": 3669,
       "symbol_count": 50
-    },
-    {
-      "path": "engine/world/src/cs_match.cpp",
-      "module": "engine/world",
-      "lines": 3605,
-      "symbol_count": 67
     },
     {
       "path": "engine/rhi/src/dx12/dx12_device.cpp",
@@ -904,7 +905,7 @@
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 265,
+      "lines": 281,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -913,7 +914,7 @@
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 514,
+      "lines": 518,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -940,7 +941,7 @@
     {
       "path": "README.md",
       "module": "(root)",
-      "lines": 232,
+      "lines": 234,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1066,7 +1067,7 @@
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 248,
+      "lines": 250,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1096,7 +1097,7 @@
     {
       "path": "engine/ai/include/gsr/ai/cs_tactical_adapter.hpp",
       "module": "engine/ai",
-      "lines": 124,
+      "lines": 191,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -1108,7 +1109,7 @@
     {
       "path": "engine/ai/include/gsr/ai/dm_arena_adapter.hpp",
       "module": "engine/ai",
-      "lines": 97,
+      "lines": 205,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -1120,7 +1121,7 @@
     {
       "path": "engine/ai/include/gsr/ai/human_motor.hpp",
       "module": "engine/ai",
-      "lines": 154,
+      "lines": 203,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -1132,15 +1133,15 @@
     {
       "path": "engine/ai/include/gsr/ai/nav_graph.hpp",
       "module": "engine/ai",
-      "lines": 172,
+      "lines": 252,
       "ext": ".hpp",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "operator",
-          "line": 138,
+          "line": 215,
           "doc": "",
-          "span": 35
+          "span": 38
         }
       ],
       "deps": [
@@ -1151,13 +1152,13 @@
     {
       "path": "engine/ai/include/gsr/ai/perception.hpp",
       "module": "engine/ai",
-      "lines": 129,
+      "lines": 137,
       "ext": ".hpp",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "threats",
-          "line": 112,
+          "line": 120,
           "doc": "",
           "span": 18
         }
@@ -1181,7 +1182,7 @@
     {
       "path": "engine/ai/include/gsr/ai/squad_blackboard.hpp",
       "module": "engine/ai",
-      "lines": 185,
+      "lines": 278,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -1211,7 +1212,7 @@
     {
       "path": "engine/ai/include/gsr/ai/world_view.hpp",
       "module": "engine/ai",
-      "lines": 116,
+      "lines": 122,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -1246,141 +1247,148 @@
     {
       "path": "engine/ai/src/cs_tactical_adapter.cpp",
       "module": "engine/ai",
-      "lines": 661,
+      "lines": 810,
       "ext": ".cpp",
-      "symbol_count": 20,
+      "symbol_count": 21,
       "symbols": [
         {
           "name": "rand_unit",
-          "line": 11,
+          "line": 12,
           "doc": "",
           "span": 38
         },
         {
           "name": "in_const_one",
-          "line": 49,
+          "line": 50,
           "doc": "Utility AI input extractors (zero-allocation function pointers).",
           "span": 4
         },
         {
           "name": "in_health_norm",
-          "line": 53,
+          "line": 54,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_health_and_armor",
-          "line": 57,
+          "line": 58,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_ammo_norm",
-          "line": 61,
+          "line": 62,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_threat_awareness",
-          "line": 65,
+          "line": 66,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_threat_distance",
-          "line": 69,
+          "line": 70,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_mid_range_proximity",
-          "line": 73,
+          "line": 74,
           "doc": "",
           "span": 10
         },
         {
           "name": "in_objective_urgency",
-          "line": 83,
+          "line": 84,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_pickup_utility",
-          "line": 87,
+          "line": 88,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_trade_urgency",
-          "line": 91,
+          "line": 92,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_aggression",
-          "line": 95,
+          "line": 96,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_safety_margin",
-          "line": 99,
+          "line": 100,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_sound_curiosity",
-          "line": 103,
+          "line": 104,
           "doc": "",
           "span": 11
         },
         {
           "name": "in_retreat_pressure",
-          "line": 114,
+          "line": 115,
           "doc": "",
           "span": 10
         },
         {
           "name": "in_low_threat",
-          "line": 124,
+          "line": 125,
           "doc": "",
           "span": 4
         },
         {
           "name": "in_objective_or_baseline",
-          "line": 128,
+          "line": 129,
           "doc": "",
           "span": 297
         },
         {
           "name": "try_spend",
-          "line": 425,
+          "line": 426,
           "doc": "",
           "span": 120
         },
         {
           "name": "cs_tactical_actions",
-          "line": 545,
+          "line": 546,
           "doc": "",
           "span": 101
         },
         {
-          "name": "map_cs_bark_text",
-          "line": 646,
+          "name": "compute_lane_exposure_score",
+          "line": 647,
           "doc": "",
-          "span": 16
+          "span": 142
+        },
+        {
+          "name": "map_cs_bark_text",
+          "line": 789,
+          "doc": "",
+          "span": 22
         }
       ],
       "deps": [
-        "engine/ai"
+        "engine/ai",
+        "engine/core"
       ]
     },
     {
       "path": "engine/ai/src/dm_arena_adapter.cpp",
       "module": "engine/ai",
-      "lines": 587,
+      "lines": 844,
       "ext": ".cpp",
-      "symbol_count": 21,
+      "symbol_count": 29,
       "symbols": [
         {
           "name": "dist3d",
@@ -1404,107 +1412,155 @@
           "name": "is_avoided_entity",
           "line": 48,
           "doc": "",
-          "span": 14
+          "span": 9
+        },
+        {
+          "name": "default_respawn_for_category",
+          "line": 57,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "categorize_pickup",
+          "line": 70,
+          "doc": "",
+          "span": 13
         },
         {
           "name": "weapon_range_band",
-          "line": 62,
+          "line": 83,
           "doc": "",
           "span": 48
         },
         {
           "name": "input_constant_one",
-          "line": 110,
+          "line": 131,
           "doc": "Utility AI input functions (zero allocation, noexcept).",
           "span": 4
         },
         {
           "name": "input_low_threat",
-          "line": 114,
+          "line": 135,
           "doc": "",
           "span": 4
         },
         {
           "name": "input_threat_awareness",
-          "line": 118,
+          "line": 139,
           "doc": "",
           "span": 4
         },
         {
           "name": "input_active_threat",
-          "line": 122,
+          "line": 143,
           "doc": "",
           "span": 4
         },
         {
           "name": "input_hazard_shelter",
-          "line": 126,
+          "line": 147,
           "doc": "",
           "span": 7
         },
         {
           "name": "input_bounty_urgency",
-          "line": 133,
+          "line": 154,
           "doc": "",
           "span": 7
         },
         {
           "name": "input_combat_readiness",
-          "line": 140,
+          "line": 161,
           "doc": "",
           "span": 5
         },
         {
           "name": "input_low_effective_hp",
-          "line": 145,
+          "line": 166,
           "doc": "",
           "span": 11
         },
         {
           "name": "input_health_armor_need",
-          "line": 156,
+          "line": 177,
           "doc": "",
           "span": 10
         },
         {
           "name": "input_pickup_utility",
-          "line": 166,
+          "line": 187,
           "doc": "",
           "span": 4
         },
         {
           "name": "input_health_norm",
-          "line": 170,
+          "line": 191,
           "doc": "",
           "span": 4
         },
         {
           "name": "input_aggression",
-          "line": 174,
+          "line": 195,
           "doc": "",
           "span": 4
         },
         {
           "name": "input_safe_distance",
-          "line": 178,
+          "line": 199,
           "doc": "",
-          "span": 233
+          "span": 10
+        },
+        {
+          "name": "DmItemTimerTracker::reset",
+          "line": 209,
+          "doc": "============================================================================",
+          "span": 36
+        },
+        {
+          "name": "DmItemTimerTracker::sync_from_pickups",
+          "line": 245,
+          "doc": "",
+          "span": 72
+        },
+        {
+          "name": "DmItemTimerTracker::tracked_count",
+          "line": 317,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "HazardMonitor::reset",
+          "line": 329,
+          "doc": "============================================================================",
+          "span": 19
+        },
+        {
+          "name": "HazardMonitor::clear_siren",
+          "line": 348,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "HazardMonitor::is_siren_active",
+          "line": 353,
+          "doc": "",
+          "span": 315
         },
         {
           "name": "dm_arena_actions",
-          "line": 411,
+          "line": 668,
           "doc": "",
           "span": 129
         },
         {
           "name": "find_active_shelter_goal",
-          "line": 540,
+          "line": 797,
           "doc": "",
           "span": 32
         },
         {
           "name": "format_bounty_callout",
-          "line": 572,
+          "line": 829,
           "doc": "",
           "span": 16
         }
@@ -1517,9 +1573,9 @@
     {
       "path": "engine/ai/src/human_motor.cpp",
       "module": "engine/ai",
-      "lines": 332,
+      "lines": 471,
       "ext": ".cpp",
-      "symbol_count": 10,
+      "symbol_count": 11,
       "symbols": [
         {
           "name": "wrap_angle_deg",
@@ -1555,29 +1611,35 @@
           "name": "HumanMotor::reset",
           "line": 55,
           "doc": "",
-          "span": 17
+          "span": 19
         },
         {
           "name": "HumanMotor::push_target_sample",
-          "line": 72,
+          "line": 74,
           "doc": "",
           "span": 14
         },
         {
           "name": "HumanMotor::sample_lagged_target",
-          "line": 86,
+          "line": 88,
           "doc": "",
           "span": 75
         },
         {
           "name": "HumanMotor::counter_strafe_ready",
-          "line": 161,
+          "line": 163,
           "doc": "",
           "span": 13
         },
         {
           "name": "HumanMotor::compute_lead_aim",
-          "line": 174,
+          "line": 176,
+          "doc": "",
+          "span": 137
+        },
+        {
+          "name": "HumanMotor::apply_tactical_movement",
+          "line": 313,
           "doc": "",
           "span": 159
         }
@@ -1590,133 +1652,152 @@
     {
       "path": "engine/ai/src/nav_graph.cpp",
       "module": "engine/ai",
-      "lines": 591,
+      "lines": 999,
       "ext": ".cpp",
-      "symbol_count": 19,
+      "symbol_count": 22,
       "symbols": [
         {
           "name": "dist3d",
-          "line": 12,
+          "line": 14,
           "doc": "",
           "span": 7
         },
         {
           "name": "dist2d",
-          "line": 19,
+          "line": 21,
           "doc": "",
-          "span": 8
+          "span": 6
+        },
+        {
+          "name": "sector_kind_name",
+          "line": 27,
+          "doc": "",
+          "span": 14
         },
         {
           "name": "NavGraph::clear",
-          "line": 27,
+          "line": 41,
           "doc": "",
-          "span": 8
+          "span": 10
         },
         {
           "name": "NavGraph::to_cell",
-          "line": 35,
+          "line": 51,
           "doc": "",
           "span": 9
         },
         {
           "name": "NavGraph::rebuild_spatial_hash",
-          "line": 44,
+          "line": 60,
           "doc": "",
           "span": 7
         },
         {
           "name": "NavGraph::add_node",
-          "line": 51,
+          "line": 67,
           "doc": "",
           "span": 8
         },
         {
           "name": "NavGraph::add_edge",
-          "line": 59,
+          "line": 75,
           "doc": "",
           "span": 18
         },
         {
           "name": "NavGraph::finalize_csr",
-          "line": 77,
+          "line": 93,
           "doc": "",
           "span": 24
         },
         {
           "name": "NavGraph::edges_from",
-          "line": 101,
+          "line": 117,
           "doc": "",
           "span": 9
         },
         {
-          "name": "NavGraph::build_from_bsp",
-          "line": 110,
+          "name": "NavGraph::has_walkable_edge_flags",
+          "line": 126,
           "doc": "",
-          "span": 102
+          "span": 10
+        },
+        {
+          "name": "NavGraph::build_from_bsp",
+          "line": 136,
+          "doc": "",
+          "span": 140
         },
         {
           "name": "nearest_node",
-          "line": 212,
+          "line": 276,
           "doc": "",
-          "span": 81
+          "span": 115
         },
         {
           "name": "NavGraph::nearest_node",
-          "line": 293,
+          "line": 391,
           "doc": "",
           "span": 60
         },
         {
-          "name": "NavGraph::find_path",
-          "line": 353,
+          "name": "NavGraph::smooth_path",
+          "line": 451,
           "doc": "",
-          "span": 91
+          "span": 90
+        },
+        {
+          "name": "NavGraph::find_path",
+          "line": 541,
+          "doc": "",
+          "span": 103
         },
         {
           "name": "NavGraph::record_death_danger",
-          "line": 444,
+          "line": 644,
           "doc": "",
           "span": 48
         },
         {
           "name": "NavGraph::decay_danger",
-          "line": 492,
+          "line": 692,
           "doc": "",
           "span": 11
         },
         {
           "name": "NavGraph::reserve_path",
-          "line": 503,
+          "line": 703,
           "doc": "",
           "span": 10
         },
         {
           "name": "NavGraph::decay_reservations",
-          "line": 513,
+          "line": 713,
           "doc": "",
           "span": 11
         },
         {
           "name": "NavGraph::analyze_tactical_heuristics",
-          "line": 524,
+          "line": 724,
           "doc": "",
-          "span": 40
+          "span": 248
         },
         {
           "name": "NavGraph::collect_debug_edges",
-          "line": 564,
+          "line": 972,
           "doc": "",
           "span": 28
         }
       ],
       "deps": [
-        "engine/ai"
+        "engine/ai",
+        "engine/core"
       ]
     },
     {
       "path": "engine/ai/src/perception.cpp",
       "module": "engine/ai",
-      "lines": 421,
+      "lines": 442,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -1754,17 +1835,17 @@
           "name": "PerceptionSystem::select_primary_target",
           "line": 349,
           "doc": "",
-          "span": 42
+          "span": 63
         },
         {
           "name": "PerceptionSystem::extrapolate_lkp",
-          "line": 391,
+          "line": 412,
           "doc": "",
           "span": 18
         },
         {
           "name": "PerceptionSystem::strongest_recent_sound",
-          "line": 409,
+          "line": 430,
           "doc": "",
           "span": 13
         }
@@ -1831,79 +1912,110 @@
     {
       "path": "engine/ai/src/squad_blackboard.cpp",
       "module": "engine/ai",
-      "lines": 332,
+      "lines": 575,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 16,
       "symbols": [
         {
           "name": "dist3d",
-          "line": 10,
+          "line": 11,
           "doc": "",
-          "span": 9
+          "span": 7
+        },
+        {
+          "name": "wrap_angle_deg",
+          "line": 18,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "yaw_deg_between",
+          "line": 24,
+          "doc": "",
+          "span": 11
         },
         {
           "name": "SquadBlackboard::reset",
-          "line": 19,
+          "line": 35,
           "doc": "",
-          "span": 56
+          "span": 58
         },
         {
           "name": "SquadBlackboard::collect_deliverable_threats",
-          "line": 75,
+          "line": 93,
           "doc": "",
           "span": 54
         },
         {
           "name": "SquadBlackboard::bot_slot",
-          "line": 129,
+          "line": 147,
           "doc": "",
           "span": 9
         },
         {
           "name": "SquadBlackboard::is_grenade_flush_ready",
-          "line": 138,
+          "line": 156,
           "doc": "",
           "span": 11
         },
         {
           "name": "SquadBlackboard::record_teammate_death",
-          "line": 149,
+          "line": 167,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "dist3d",
+          "line": 174,
           "doc": "",
           "span": 7
         },
         {
           "name": "SquadBlackboard::has_trade_opportunity",
-          "line": 156,
+          "line": 181,
           "doc": "",
-          "span": 35
+          "span": 93
+        },
+        {
+          "name": "SquadBlackboard::is_node_recently_punished",
+          "line": 274,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "SquadBlackboard::active_death_memory_count",
+          "line": 298,
+          "doc": "",
+          "span": 128
         },
         {
           "name": "SquadBlackboard::update_dm_bounty_coalition",
-          "line": 191,
+          "line": 426,
           "doc": "",
           "span": 65
         },
         {
           "name": "SquadBlackboard::report_cleared_sector",
-          "line": 256,
+          "line": 491,
           "doc": "",
           "span": 40
         },
         {
           "name": "SquadBlackboard::collect_cleared_sectors",
-          "line": 296,
+          "line": 531,
           "doc": "",
           "span": 14
         },
         {
           "name": "SquadBlackboard::tick_prune",
-          "line": 310,
+          "line": 545,
           "doc": "",
-          "span": 23
+          "span": 31
         }
       ],
       "deps": [
-        "engine/ai"
+        "engine/ai",
+        "engine/core"
       ]
     },
     {
@@ -9407,39 +9519,57 @@
     {
       "path": "engine/world/include/gsr/world/cs_match.hpp",
       "module": "engine/world",
-      "lines": 568,
+      "lines": 688,
       "ext": ".hpp",
-      "symbol_count": 5,
+      "symbol_count": 8,
       "symbols": [
         {
+          "name": "bot_tactical_intent_name",
+          "line": 37,
+          "doc": "",
+          "span": 298
+        },
+        {
           "name": "clear",
-          "line": 241,
+          "line": 335,
           "doc": "",
           "span": 129
         },
         {
           "name": "nav_node_count",
-          "line": 370,
+          "line": 464,
           "doc": "",
           "span": 4
         },
         {
           "name": "ai_squad",
-          "line": 374,
+          "line": 468,
           "doc": "",
-          "span": 4
+          "span": 3
+        },
+        {
+          "name": "set_dm_pickups",
+          "line": 471,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "trigger_dm_crossfire_siren",
+          "line": 476,
+          "doc": "",
+          "span": 17
         },
         {
           "name": "set_player_match_stats",
-          "line": 378,
+          "line": 493,
           "doc": "",
           "span": 70
         },
         {
           "name": "teleport_bot",
-          "line": 448,
+          "line": 563,
           "doc": "",
-          "span": 121
+          "span": 126
         }
       ],
       "deps": [
@@ -9509,9 +9639,9 @@
     {
       "path": "engine/world/src/cs_match.cpp",
       "module": "engine/world",
-      "lines": 3605,
+      "lines": 4036,
       "ext": ".cpp",
-      "symbol_count": 67,
+      "symbol_count": 73,
       "symbols": [
         {
           "name": "to_lower_ascii",
@@ -9649,271 +9779,307 @@
           "name": "CsMatchSystem::clear",
           "line": 369,
           "doc": "============================================================================",
-          "span": 26
+          "span": 31
         },
         {
           "name": "CsMatchSystem::next_rand",
-          "line": 395,
+          "line": 400,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::rand_unit",
-          "line": 404,
+          "line": 409,
           "doc": "",
           "span": 4
         },
         {
           "name": "CsMatchSystem::rand_range",
-          "line": 408,
+          "line": 413,
           "doc": "",
           "span": 4
         },
         {
           "name": "CsMatchSystem::find_bot",
-          "line": 412,
+          "line": 417,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::find_bot",
-          "line": 421,
+          "line": 426,
           "doc": "",
           "span": 13
         },
         {
           "name": "CsMatchSystem::load_from_world",
-          "line": 434,
+          "line": 439,
           "doc": "============================================================================",
           "span": 4
         },
         {
           "name": "CsMatchSystem::load_from_bsp_entities",
-          "line": 438,
+          "line": 443,
           "doc": "",
           "span": 157
         },
         {
           "name": "CsMatchSystem::is_in_bomb_site",
-          "line": 595,
+          "line": 600,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::bomb_site_label",
-          "line": 604,
+          "line": 609,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::is_in_buyzone",
-          "line": 613,
+          "line": 618,
           "doc": "",
           "span": 32
         },
         {
           "name": "CsMatchSystem::is_in_rescue_zone",
-          "line": 645,
+          "line": 650,
           "doc": "",
           "span": 13
         },
         {
           "name": "CsMatchSystem::set_c4_timer_duration",
-          "line": 658,
+          "line": 663,
           "doc": "============================================================================",
           "span": 7
         },
         {
           "name": "CsMatchSystem::reset_bomb_state",
-          "line": 665,
+          "line": 670,
           "doc": "",
           "span": 6
         },
         {
           "name": "CsMatchSystem::detonate_c4",
-          "line": 671,
+          "line": 676,
           "doc": "",
           "span": 156
         },
         {
           "name": "CsMatchSystem::try_use_hostage",
-          "line": 827,
+          "line": 832,
           "doc": "============================================================================",
           "span": 126
         },
         {
           "name": "CsMatchSystem::damage_hostage",
-          "line": 953,
+          "line": 958,
           "doc": "",
           "span": 376
         },
         {
           "name": "CsMatchSystem::is_line_blocked_by_smoke",
-          "line": 1329,
+          "line": 1334,
           "doc": "",
           "span": 15
         },
         {
           "name": "CsMatchSystem::build_nav_graph",
-          "line": 1344,
+          "line": 1349,
           "doc": "============================================================================",
           "span": 209
         },
         {
           "name": "CsMatchSystem::find_nav_path",
-          "line": 1553,
+          "line": 1558,
           "doc": "",
           "span": 121
         },
         {
           "name": "CsMatchSystem::assign_bot_goal",
-          "line": 1674,
+          "line": 1679,
           "doc": "",
           "span": 15
         },
         {
           "name": "CsMatchSystem::alert_sound",
-          "line": 1689,
+          "line": 1694,
           "doc": "",
           "span": 20
         },
         {
           "name": "CsMatchSystem::try_play_radio",
-          "line": 1709,
+          "line": 1714,
           "doc": "",
           "span": 12
         },
         {
           "name": "CsMatchSystem::weapon_stats_for",
-          "line": 1721,
+          "line": 1726,
           "doc": "",
           "span": 78
         },
         {
           "name": "CsMatchSystem::set_bot_difficulty",
-          "line": 1799,
+          "line": 1804,
           "doc": "",
           "span": 10
         },
         {
           "name": "CsMatchSystem::resolve_bot_sound",
-          "line": 1809,
+          "line": 1814,
           "doc": "",
           "span": 24
         },
         {
           "name": "CsMatchSystem::pick_dm_spawn",
-          "line": 1833,
+          "line": 1838,
           "doc": "",
           "span": 30
         },
         {
           "name": "CsMatchSystem::pick_spawn_for_team",
-          "line": 1863,
+          "line": 1868,
           "doc": "",
           "span": 19
         },
         {
           "name": "CsMatchSystem::equip_bot_for_round",
-          "line": 1882,
+          "line": 1887,
           "doc": "",
-          "span": 89
+          "span": 96
         },
         {
           "name": "CsMatchSystem::add_bot",
-          "line": 1971,
+          "line": 1983,
           "doc": "",
           "span": 69
         },
         {
           "name": "CsMatchSystem::set_bot_quota",
-          "line": 2040,
+          "line": 2052,
           "doc": "",
           "span": 24
         },
         {
           "name": "CsMatchSystem::kick_bots",
-          "line": 2064,
+          "line": 2076,
           "doc": "",
           "span": 42
         },
         {
           "name": "CsMatchSystem::kill_all_bots",
-          "line": 2106,
+          "line": 2118,
           "doc": "",
           "span": 153
         },
         {
           "name": "CsMatchSystem::pick_bot_goal",
-          "line": 2259,
+          "line": 2271,
           "doc": "",
           "span": 25
         },
         {
           "name": "vec_dist_xy",
-          "line": 2284,
+          "line": 2296,
           "doc": "",
           "span": 190
         },
         {
           "name": "CsMatchSystem::drop_bot_gear",
-          "line": 2474,
+          "line": 2486,
           "doc": "",
           "span": 91
         },
         {
           "name": "vec_dist",
-          "line": 2565,
+          "line": 2577,
           "doc": "",
-          "span": 286
+          "span": 333
         },
         {
           "name": "has_line_of_sight",
-          "line": 2851,
+          "line": 2910,
           "doc": "",
           "span": 22
         },
         {
           "name": "has_line_of_sight",
-          "line": 2873,
+          "line": 2932,
           "doc": "",
           "span": 70
         },
         {
           "name": "vec_dist",
-          "line": 2943,
+          "line": 3002,
           "doc": "",
           "span": 24
         },
         {
           "name": "vec_dist",
-          "line": 2967,
+          "line": 3026,
           "doc": "",
-          "span": 311
+          "span": 533
         },
         {
           "name": "vec_dist_xy",
-          "line": 3278,
+          "line": 3559,
           "doc": "",
           "span": 46
         },
         {
           "name": "vec_dist_xy",
-          "line": 3324,
+          "line": 3605,
           "doc": "",
-          "span": 261
+          "span": 267
         },
         {
           "name": "CsMatchSystem::alive_ct_bots",
-          "line": 3585,
+          "line": 3872,
           "doc": "",
           "span": 10
         },
         {
           "name": "CsMatchSystem::alive_t_bots",
-          "line": 3595,
+          "line": 3882,
           "doc": "",
-          "span": 11
+          "span": 10
+        },
+        {
+          "name": "CsMatchSystem::map_learning_stats",
+          "line": 3892,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "CsMatchSystem::sector_callouts",
+          "line": 3909,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "std::sort",
+          "line": 3928,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "CsMatchSystem::collect_bot_debug_edges",
+          "line": 3937,
+          "doc": "",
+          "span": 37
+        },
+        {
+          "name": "CsMatchSystem::collect_bot_brain_inspectors",
+          "line": 3974,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "CsMatchSystem::build_bot_debug_lines",
+          "line": 3991,
+          "doc": "",
+          "span": 46
         }
       ],
       "deps": [
@@ -10857,7 +11023,7 @@
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/data/Models.kt",
       "module": "platform/android",
-      "lines": 143,
+      "lines": 152,
       "ext": ".kt",
       "symbol_count": 1,
       "symbols": [
@@ -10865,7 +11031,7 @@
           "name": "LauncherTab",
           "line": 6,
           "doc": "",
-          "span": 138
+          "span": 147
         }
       ],
       "deps": []
@@ -10873,9 +11039,9 @@
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/data/PreferencesRepository.kt",
       "module": "platform/android",
-      "lines": 107,
+      "lines": 127,
       "ext": ".kt",
-      "symbol_count": 6,
+      "symbol_count": 7,
       "symbols": [
         {
           "name": "PreferencesRepository",
@@ -10887,29 +11053,35 @@
           "name": "saveGameOptions",
           "line": 33,
           "doc": "",
-          "span": 37
+          "span": 36
+        },
+        {
+          "name": "saveBotConfig",
+          "line": 69,
+          "doc": "",
+          "span": 21
         },
         {
           "name": "saveTouchLayoutConfig",
-          "line": 70,
+          "line": 90,
           "doc": "",
           "span": 14
         },
         {
           "name": "setSavedValveTreeUri",
-          "line": 84,
+          "line": 104,
           "doc": "",
           "span": 8
         },
         {
           "name": "setSelectedModSubdir",
-          "line": 92,
+          "line": 112,
           "doc": "",
           "span": 8
         },
         {
           "name": "setVoicePttEnabled",
-          "line": 100,
+          "line": 120,
           "doc": "",
           "span": 8
         }
@@ -11243,409 +11415,445 @@
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherHub.kt",
       "module": "platform/android",
-      "lines": 1035,
+      "lines": 1151,
       "ext": ".kt",
-      "symbol_count": 67,
+      "symbol_count": 73,
       "symbols": [
         {
           "name": "Surface",
-          "line": 126,
+          "line": 134,
           "doc": "",
           "span": 4
         },
         {
           "name": "Row",
-          "line": 130,
+          "line": 138,
           "doc": "",
           "span": 14
         },
         {
           "name": "when",
-          "line": 144,
+          "line": 152,
           "doc": "",
-          "span": 63
+          "span": 65
         },
         {
           "name": "Column",
-          "line": 207,
+          "line": 217,
           "doc": "",
           "span": 19
         },
         {
           "name": "Spacer",
-          "line": 226,
+          "line": 236,
           "doc": "",
           "span": 58
         },
         {
           "name": "Row",
-          "line": 284,
+          "line": 294,
           "doc": "Header Row",
           "span": 17
         },
         {
           "name": "Row",
-          "line": 301,
+          "line": 311,
           "doc": "",
           "span": 1
         },
         {
           "name": "OutlinedButton",
-          "line": 302,
+          "line": 312,
           "doc": "",
           "span": 1
         },
         {
           "name": "Icon",
-          "line": 303,
+          "line": 313,
           "doc": "",
           "span": 5
         },
         {
           "name": "Icon",
-          "line": 308,
+          "line": 318,
           "doc": "",
           "span": 5
         },
         {
           "name": "IconButton",
-          "line": 313,
+          "line": 323,
           "doc": "",
           "span": 9
         },
         {
           "name": "ElevatedCard",
-          "line": 322,
+          "line": 332,
           "doc": "",
           "span": 4
         },
         {
           "name": "Column",
-          "line": 326,
+          "line": 336,
           "doc": "",
           "span": 19
         },
         {
           "name": "Row",
-          "line": 345,
+          "line": 355,
           "doc": "Primary Launch Actions",
           "span": 28
         },
         {
           "name": "Icon",
-          "line": 373,
+          "line": 383,
           "doc": "",
           "span": 18
         },
         {
           "name": "Card",
-          "line": 391,
+          "line": 401,
           "doc": "Mod Card & Switcher",
           "span": 4
         },
         {
           "name": "Column",
-          "line": 395,
+          "line": 405,
           "doc": "",
           "span": 1
         },
         {
           "name": "Row",
-          "line": 396,
+          "line": 406,
           "doc": "",
           "span": 17
         },
         {
           "name": "LazyRow",
-          "line": 413,
+          "line": 423,
           "doc": "",
           "span": 15
         },
         {
           "name": "Text",
-          "line": 428,
+          "line": 438,
           "doc": "",
           "span": 34
         },
         {
           "name": "Column",
-          "line": 462,
+          "line": 472,
           "doc": "",
           "span": 1
         },
         {
           "name": "Row",
-          "line": 463,
+          "line": 473,
           "doc": "",
           "span": 20
         },
         {
           "name": "OutlinedButton",
-          "line": 483,
+          "line": 493,
           "doc": "",
           "span": 8
         },
         {
           "name": "Box",
-          "line": 491,
+          "line": 501,
           "doc": "",
           "span": 1
         },
         {
           "name": "Text",
-          "line": 492,
+          "line": 502,
           "doc": "",
           "span": 10
         },
         {
           "name": "LazyColumn",
-          "line": 502,
+          "line": 512,
           "doc": "",
           "span": 22
         },
         {
           "name": "Column",
-          "line": 524,
+          "line": 534,
           "doc": "",
           "span": 50
         },
         {
           "name": "Card",
-          "line": 574,
+          "line": 584,
           "doc": "Status + Host + Disconnect",
           "span": 8
         },
         {
           "name": "Column",
-          "line": 582,
+          "line": 592,
           "doc": "",
           "span": 8
         },
         {
           "name": "Row",
-          "line": 590,
+          "line": 600,
           "doc": "",
           "span": 1
         },
         {
           "name": "Button",
-          "line": 591,
+          "line": 601,
           "doc": "",
           "span": 4
         },
         {
           "name": "Text",
-          "line": 595,
+          "line": 605,
           "doc": "",
           "span": 10
         },
         {
           "name": "Row",
-          "line": 605,
+          "line": 615,
           "doc": "Player Name & Voice PTT",
           "span": 4
         },
         {
           "name": "Card",
-          "line": 609,
+          "line": 619,
           "doc": "",
           "span": 4
         },
         {
           "name": "Row",
-          "line": 613,
+          "line": 623,
           "doc": "",
           "span": 18
         },
         {
           "name": "Card",
-          "line": 631,
+          "line": 641,
           "doc": "",
           "span": 11
         },
         {
           "name": "Row",
-          "line": 642,
+          "line": 652,
           "doc": "",
           "span": 27
         },
         {
           "name": "Card",
-          "line": 669,
+          "line": 679,
           "doc": "Direct Connect",
           "span": 26
         },
         {
           "name": "Card",
-          "line": 695,
+          "line": 705,
           "doc": "LAN Server Browser",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 696,
+          "line": 706,
           "doc": "",
           "span": 1
         },
         {
           "name": "Row",
-          "line": 697,
+          "line": 707,
           "doc": "",
           "span": 5
         },
         {
           "name": "Row",
-          "line": 702,
+          "line": 712,
           "doc": "",
           "span": 1
         },
         {
           "name": "Icon",
-          "line": 703,
+          "line": 713,
           "doc": "",
           "span": 28
         },
         {
           "name": "Column",
-          "line": 731,
+          "line": 741,
           "doc": "",
           "span": 20
         },
         {
           "name": "ControlsTab",
-          "line": 751,
+          "line": 761,
           "doc": "",
           "span": 10
         },
         {
           "name": "Row",
-          "line": 761,
+          "line": 771,
           "doc": "",
           "span": 5
         },
         {
           "name": "Row",
-          "line": 766,
+          "line": 776,
           "doc": "",
           "span": 11
         },
         {
           "name": "Card",
-          "line": 777,
+          "line": 787,
           "doc": "",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 778,
+          "line": 788,
           "doc": "",
           "span": 48
         },
         {
           "name": "Card",
-          "line": 826,
+          "line": 836,
           "doc": "",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 827,
+          "line": 837,
           "doc": "",
           "span": 1
         },
         {
           "name": "Row",
-          "line": 828,
+          "line": 838,
           "doc": "",
-          "span": 40
+          "span": 43
         },
         {
           "name": "Card",
-          "line": 868,
+          "line": 881,
           "doc": "Quick Toggles & Sliders",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 869,
+          "line": 882,
           "doc": "",
           "span": 33
         },
         {
           "name": "Row",
-          "line": 902,
+          "line": 915,
           "doc": "",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 903,
+          "line": 916,
           "doc": "",
           "span": 5
         },
         {
           "name": "Column",
-          "line": 908,
+          "line": 921,
           "doc": "",
           "span": 11
         },
         {
           "name": "Card",
-          "line": 919,
+          "line": 932,
+          "doc": "Bots & AI",
+          "span": 1
+        },
+        {
+          "name": "Column",
+          "line": 933,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "Row",
+          "line": 934,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "Row",
+          "line": 939,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "Text",
+          "line": 958,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "LazyRow",
+          "line": 981,
+          "doc": "",
+          "span": 54
+        },
+        {
+          "name": "Card",
+          "line": 1035,
           "doc": "Console Runner",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 920,
+          "line": 1036,
           "doc": "",
           "span": 1
         },
         {
           "name": "Row",
-          "line": 921,
+          "line": 1037,
           "doc": "",
           "span": 1
         },
         {
           "name": "Icon",
-          "line": 922,
+          "line": 1038,
           "doc": "",
           "span": 14
         },
         {
           "name": "onRunConsoleCommand",
-          "line": 936,
+          "line": 1052,
           "doc": "",
           "span": 6
         },
         {
           "name": "Spacer",
-          "line": 942,
+          "line": 1058,
           "doc": "",
           "span": 18
         },
         {
           "name": "Card",
-          "line": 960,
+          "line": 1076,
           "doc": "Diagnostics & Logs",
           "span": 1
         },
         {
           "name": "Column",
-          "line": 961,
+          "line": 1077,
           "doc": "",
           "span": 39
         },
         {
           "name": "Row",
-          "line": 1000,
+          "line": 1116,
           "doc": "",
           "span": 20
         },
         {
           "name": "LabeledSwitch",
-          "line": 1020,
+          "line": 1136,
           "doc": "",
           "span": 16
         }
@@ -11671,289 +11879,307 @@
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/viewmodel/LauncherViewModel.kt",
       "module": "platform/android",
-      "lines": 630,
+      "lines": 682,
       "ext": ".kt",
-      "symbol_count": 47,
+      "symbol_count": 50,
       "symbols": [
         {
           "name": "LauncherViewModel",
-          "line": 64,
+          "line": 66,
           "doc": "",
-          "span": 24
+          "span": 25
         },
         {
           "name": "attachEngine",
-          "line": 88,
+          "line": 91,
           "doc": "",
           "span": 26
         },
         {
           "name": "scanFolder",
-          "line": 114,
+          "line": 117,
           "doc": "",
           "span": 7
         },
         {
           "name": "updateMicPermission",
-          "line": 121,
+          "line": 124,
           "doc": "",
           "span": 4
         },
         {
           "name": "selectTab",
-          "line": 125,
+          "line": 128,
           "doc": "",
           "span": 4
         },
         {
           "name": "setMenuVisible",
-          "line": 129,
+          "line": 132,
           "doc": "",
           "span": 19
         },
         {
           "name": "onSurfaceCreated",
-          "line": 148,
+          "line": 151,
           "doc": "",
-          "span": 24
+          "span": 25
         },
         {
           "name": "onSurfaceChanged",
-          "line": 172,
+          "line": 176,
           "doc": "",
           "span": 4
         },
         {
           "name": "onSurfaceDestroyed",
-          "line": 176,
+          "line": 180,
           "doc": "",
           "span": 19
         },
         {
           "name": "startTelemetryLoop",
-          "line": 195,
+          "line": 199,
           "doc": "",
           "span": 40
         },
         {
           "name": "onTreeUriPicked",
-          "line": 235,
+          "line": 239,
           "doc": "",
           "span": 15
         },
         {
           "name": "rescanGameFolder",
-          "line": 250,
+          "line": 254,
           "doc": "",
           "span": 9
         },
         {
           "name": "scanFolder",
-          "line": 259,
+          "line": 263,
           "doc": "",
           "span": 5
         },
         {
           "name": "appendLog",
-          "line": 264,
+          "line": 268,
           "doc": "",
           "span": 25
         },
         {
           "name": "selectMod",
-          "line": 289,
+          "line": 293,
           "doc": "",
           "span": 13
         },
         {
           "name": "setMapSearchQuery",
-          "line": 302,
-          "doc": "",
-          "span": 4
-        },
-        {
-          "name": "loadMap",
           "line": 306,
           "doc": "",
           "span": 4
         },
         {
-          "name": "loadBspUri",
+          "name": "loadMap",
           "line": 310,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "loadBspUri",
+          "line": 314,
           "doc": "",
           "span": 32
         },
         {
           "name": "loadMapByName",
-          "line": 342,
+          "line": 346,
           "doc": "",
           "span": 14
         },
         {
           "name": "startNewGame",
-          "line": 356,
+          "line": 360,
           "doc": "",
           "span": 3
         },
         {
           "name": "showStatus",
-          "line": 359,
+          "line": 363,
           "doc": "",
           "span": 15
         },
         {
           "name": "startHazardCourse",
-          "line": 374,
+          "line": 378,
           "doc": "",
           "span": 10
         },
         {
           "name": "resumeGame",
-          "line": 384,
+          "line": 388,
           "doc": "",
           "span": 6
         },
         {
           "name": "updateGameOptions",
-          "line": 390,
+          "line": 394,
           "doc": "",
           "span": 7
         },
         {
           "name": "applyOptionsToEngine",
-          "line": 397,
+          "line": 401,
           "doc": "",
           "span": 33
         },
         {
+          "name": "updateBotConfig",
+          "line": 434,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "applyBotConfigToEngine",
+          "line": 448,
+          "doc": "",
+          "span": 21
+        },
+        {
+          "name": "pushBotConfigToEngine",
+          "line": 469,
+          "doc": "",
+          "span": 13
+        },
+        {
           "name": "updateTouchConfig",
-          "line": 430,
+          "line": 482,
           "doc": "",
           "span": 6
         },
         {
           "name": "setVoicePttEnabled",
-          "line": 436,
+          "line": 488,
           "doc": "",
           "span": 5
         },
         {
           "name": "setVoicePttActive",
-          "line": 441,
+          "line": 493,
           "doc": "",
           "span": 5
         },
         {
           "name": "toggleNoclip",
-          "line": 446,
+          "line": 498,
           "doc": "",
           "span": 6
         },
         {
           "name": "toggleSprint",
-          "line": 452,
+          "line": 504,
           "doc": "",
           "span": 6
         },
         {
           "name": "toggleCrouch",
-          "line": 458,
+          "line": 510,
           "doc": "",
           "span": 6
         },
         {
           "name": "toggleFullbright",
-          "line": 464,
+          "line": 516,
           "doc": "",
           "span": 6
         },
         {
           "name": "quickSave",
-          "line": 470,
+          "line": 522,
           "doc": "",
           "span": 5
         },
         {
           "name": "quickLoad",
-          "line": 475,
+          "line": 527,
           "doc": "",
           "span": 5
         },
         {
           "name": "runConsoleCommand",
-          "line": 480,
+          "line": 532,
           "doc": "",
           "span": 7
         },
         {
           "name": "updateDirectConnectAddress",
-          "line": 487,
+          "line": 539,
           "doc": "",
           "span": 4
         },
         {
           "name": "hostLanMatch",
-          "line": 491,
+          "line": 543,
           "doc": "",
           "span": 4
         },
         {
           "name": "loadBspUri",
-          "line": 495,
+          "line": 547,
           "doc": "",
           "span": 3
         },
         {
           "name": "showStatus",
-          "line": 498,
+          "line": 550,
           "doc": "",
           "span": 12
         },
         {
           "name": "scanLanServers",
-          "line": 510,
+          "line": 562,
           "doc": "",
           "span": 48
         },
         {
           "name": "connectToServer",
-          "line": 558,
+          "line": 610,
           "doc": "",
           "span": 6
         },
         {
           "name": "runConsoleCommand",
-          "line": 564,
+          "line": 616,
           "doc": "",
           "span": 7
         },
         {
           "name": "disconnectMultiplayer",
-          "line": 571,
+          "line": 623,
           "doc": "",
           "span": 5
         },
         {
           "name": "sendChatMessage",
-          "line": 576,
+          "line": 628,
           "doc": "",
           "span": 11
         },
         {
           "name": "showStatus",
-          "line": 587,
+          "line": 639,
           "doc": "",
           "span": 4
         },
         {
           "name": "clearStatusMessage",
-          "line": 591,
+          "line": 643,
           "doc": "",
           "span": 4
         },
         {
           "name": "appendLog",
-          "line": 595,
+          "line": 647,
           "doc": "",
           "span": 36
         }
@@ -12447,6 +12673,15 @@
       "deps": []
     },
     {
+      "path": "platform/windows/launcher/.cargo/config.toml",
+      "module": "platform/windows",
+      "lines": 2,
+      "ext": ".toml",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
       "path": "platform/windows/launcher/src/ffi.rs",
       "module": "platform/windows",
       "lines": 244,
@@ -12458,34 +12693,71 @@
     {
       "path": "platform/windows/launcher/src/main.rs",
       "module": "platform/windows",
-      "lines": 26,
+      "lines": 110,
       "ext": ".rs",
-      "symbol_count": 0,
-      "symbols": [],
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "append_log",
+          "line": 22,
+          "doc": "",
+          "span": 2
+        },
+        {
+          "name": "Ok",
+          "line": 24,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "show_error_dialog",
+          "line": 31,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "show_error_dialog",
+          "line": 61,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "main",
+          "line": 65,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "Box::new",
+          "line": 100,
+          "doc": "",
+          "span": 11
+        }
+      ],
       "deps": []
     },
     {
       "path": "platform/windows/launcher/src/profile.rs",
       "module": "platform/windows",
-      "lines": 80,
+      "lines": 106,
       "ext": ".rs",
       "symbol_count": 3,
       "symbols": [
         {
           "name": "Some",
-          "line": 47,
+          "line": 73,
           "doc": "",
           "span": 5
         },
         {
           "name": "Some",
-          "line": 52,
+          "line": 78,
           "doc": "",
           "span": 19
         },
         {
           "name": "Some",
-          "line": 71,
+          "line": 97,
           "doc": "",
           "span": 10
         }
@@ -12621,139 +12893,145 @@
     {
       "path": "platform/windows/launcher/src/ui.rs",
       "module": "platform/windows",
-      "lines": 1016,
+      "lines": 1153,
       "ext": ".rs",
-      "symbol_count": 22,
+      "symbol_count": 23,
       "symbols": [
         {
           "name": "Some",
-          "line": 54,
+          "line": 55,
           "doc": "",
           "span": 27
         },
         {
           "name": "rescan_mods",
-          "line": 81,
+          "line": 82,
           "doc": "",
           "span": 36
         },
         {
           "name": "set_status",
-          "line": 117,
+          "line": 118,
           "doc": "",
           "span": 59
         },
         {
           "name": "refresh_log_contents",
-          "line": 176,
+          "line": 177,
           "doc": "",
-          "span": 15
+          "span": 43
         },
         {
           "name": "Some",
-          "line": 191,
+          "line": 220,
           "doc": "",
-          "span": 16
-        },
-        {
-          "name": "Some",
-          "line": 207,
-          "doc": "",
-          "span": 53
+          "span": 65
         },
         {
           "name": "spawn_server_refresh",
-          "line": 260,
+          "line": 285,
           "doc": "",
           "span": 17
         },
         {
           "name": "poll_background_tasks",
-          "line": 277,
+          "line": 302,
           "doc": "",
           "span": 2
         },
         {
           "name": "Ok",
-          "line": 279,
+          "line": 304,
           "doc": "",
           "span": 27
         },
         {
           "name": "Ok",
-          "line": 306,
+          "line": 331,
           "doc": "",
           "span": 9
         },
         {
           "name": "render_header",
-          "line": 315,
+          "line": 340,
           "doc": "",
           "span": 32
         },
         {
           "name": "Some",
-          "line": 347,
+          "line": 372,
           "doc": "",
           "span": 9
         },
         {
           "name": "Some",
-          "line": 356,
+          "line": 381,
           "doc": "",
-          "span": 36
+          "span": 37
         },
         {
           "name": "render_play_and_mods",
-          "line": 392,
+          "line": 418,
           "doc": "",
           "span": 135
         },
         {
           "name": "theme::accent_button",
-          "line": 527,
+          "line": 553,
           "doc": "",
           "span": 61
         },
         {
           "name": "render_multiplayer",
-          "line": 588,
+          "line": 614,
           "doc": "",
           "span": 13
         },
         {
           "name": "theme::accent_button",
-          "line": 601,
+          "line": 627,
           "doc": "",
           "span": 191
         },
         {
+          "name": "render_bots_and_ai",
+          "line": 818,
+          "doc": "",
+          "span": 84
+        },
+        {
+          "name": "theme::accent_button",
+          "line": 902,
+          "doc": "",
+          "span": 26
+        },
+        {
           "name": "render_graphics_and_config",
-          "line": 792,
+          "line": 928,
           "doc": "",
           "span": 60
         },
         {
           "name": "theme::accent_button",
-          "line": 852,
+          "line": 988,
           "doc": "",
           "span": 21
         },
         {
           "name": "render_diagnostics_and_logs",
-          "line": 873,
+          "line": 1009,
           "doc": "",
           "span": 78
         },
         {
           "name": "update",
-          "line": 951,
+          "line": 1087,
           "doc": "",
-          "span": 62
+          "span": 63
         },
         {
           "name": "on_exit",
-          "line": 1013,
+          "line": 1150,
           "doc": "",
           "span": 4
         }
@@ -13494,6 +13772,119 @@
     }
   ],
   "releases": [
+    {
+      "tag": "v0.10.2",
+      "date": "2026-12-14",
+      "title": "Release v0.10.2: Smart Bots, Detailed Map Learning & Windows Launcher Startup Fix",
+      "prev_tag": "v0.10.1",
+      "summary": "33 files changed, 2763 insertions(+), 97 deletions(-)",
+      "commits": [
+        "172500f feat(ai,launcher): v0.10.2 better bot paths, detailed map learning, tactical AI & Windows launcher startup fix",
+        "83e52f5 docs: update README, CHANGELOG, ROADMAP, compatibility, and templates for v0.10.1"
+      ],
+      "touched_files": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.yml",
+          "changes": "2 +-"
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/map_compatibility.yml",
+          "changes": "2 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "28 ++"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "6 +-"
+        },
+        {
+          "file": "README.md",
+          "changes": "26 +-"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "19 +-"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/cs_tactical_adapter.hpp",
+          "changes": "67 +++"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/dm_arena_adapter.hpp",
+          "changes": "108 +++++"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/human_motor.hpp",
+          "changes": "49 +++"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/nav_graph.hpp",
+          "changes": "110 ++++-"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/perception.hpp",
+          "changes": "8 +"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/squad_blackboard.hpp",
+          "changes": "99 ++++-"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/world_view.hpp",
+          "changes": "8 +-"
+        },
+        {
+          "file": "engine/ai/src/cs_tactical_adapter.cpp",
+          "changes": "149 +++++++"
+        },
+        {
+          "file": "engine/ai/src/dm_arena_adapter.cpp",
+          "changes": "257 +++++++++++"
+        },
+        {
+          "file": "engine/ai/src/human_motor.cpp",
+          "changes": "139 ++++++"
+        },
+        {
+          "file": "engine/ai/src/nav_graph.cpp",
+          "changes": "448 +++++++++++++++++++-"
+        },
+        {
+          "file": "engine/ai/src/perception.cpp",
+          "changes": "21 +"
+        },
+        {
+          "file": "engine/ai/src/squad_blackboard.cpp",
+          "changes": "243 +++++++++++"
+        },
+        {
+          "file": "engine/world/include/gsr/world/cs_match.hpp",
+          "changes": "122 +++++-"
+        },
+        {
+          "file": "engine/world/src/cs_match.cpp",
+          "changes": "471 ++++++++++++++++++++-"
+        },
+        {
+          "file": "platform/android/app/build.gradle.kts",
+          "changes": "4 +-"
+        },
+        {
+          "file": ".../main/java/com/goldsrcreborn/app/data/Models.kt",
+          "changes": "9 +"
+        },
+        {
+          "file": ".../app/data/PreferencesRepository.kt",
+          "changes": "20 +"
+        }
+      ]
+    },
     {
       "tag": "v0.10.1",
       "date": "2026-12-14",
