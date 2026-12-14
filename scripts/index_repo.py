@@ -88,6 +88,7 @@ MODULE_DESCRIPTIONS = {
     "platform/windows": {
         "title": "Windows Rust Launcher (eframe + Direct FFI)",
         "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, UDP A2S_INFO server browser, and Safe Mode recovery.",
+        "layer": "Platform",
     },
     "platform/desktop": {
         "title": "Desktop Launcher & Windowing (Win32 / X11 / Cocoa)",
@@ -95,8 +96,8 @@ MODULE_DESCRIPTIONS = {
         "layer": "Platform",
     },
     "platform/android": {
-        "title": "Android App & Touch Controls",
-        "summary": "Kotlin/JNI Android host activity, Gradle build configuration, Vulkan surface lifecycle, SAF game-folder picker, and mobile touch overlay targeting arm64-v8a.",
+        "title": "Android Jetpack Compose Launcher & Touch Controls",
+        "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
         "layer": "Platform",
     },
     "tests": {
