@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoldSrc CodeMap — Interactive Architecture & Code Explorer</title>
+  <title>GoldSrc CodeMap — Interactive Architecture &amp; Code Explorer</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,10 +18,11 @@
       </div>
 
       <div class="search-box">
-        <input id="global-search" type="text" placeholder="Search files, functions, or any code line… (/)" autocomplete="off" />
+        <input id="global-search" type="text" placeholder="Search files, symbols, or code… (/)" autocomplete="off" />
+        <button id="search-clear" class="search-clear hidden" type="button" title="Clear search (Esc)">×</button>
       </div>
 
-      <nav class="nav">
+      <nav class="nav" aria-label="Main navigation">
         <button class="nav-btn active" data-tab="architecture">Architecture Map</button>
         <button class="nav-btn" data-tab="xray">File X-Ray</button>
         <button class="nav-btn" data-tab="traces">Feature Tracer</button>
@@ -29,16 +30,30 @@
         <button class="nav-btn" data-tab="health">Codebase Health</button>
       </nav>
 
+      <div class="sidebar-section" id="pinned-section">
+        <div class="section-label">Pinned Files</div>
+        <div id="pinned-list" class="hotspot-list"></div>
+      </div>
+
       <div class="sidebar-section">
         <div class="section-label">Hotspot Files</div>
         <div id="hotspot-list" class="hotspot-list"></div>
+      </div>
+
+      <div class="sidebar-hints">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Clear</span>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
         <div class="stats-row" id="stats-row"></div>
-        <div class="topbar-tag" id="topbar-tag"></div>
+        <div class="topbar-actions">
+          <button id="copy-link-btn" class="btn-ghost" type="button" title="Copy shareable deep link">Copy Link</button>
+          <div class="topbar-tag" id="topbar-tag"></div>
+        </div>
       </header>
 
       <section id="view-search" class="view hidden"></section>

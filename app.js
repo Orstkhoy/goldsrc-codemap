@@ -1,15 +1,268 @@
 (() => {
+  "use strict";
+
   const data = window.CODEMAP_DATA;
+  const sources = window.CODEMAP_SOURCES || {};
   if (!data) {
-    document.body.innerHTML = "<p style='padding:24px'>Missing data/codemap_data.js — run <code>python3 scripts/index_repo.py</code>.</p>";
+    document.body.innerHTML = "<p style='padding:24px;color:#e6edf6'>Missing data/codemap_data.js — run <code>python3 scripts/index_repo.py</code>.</p>";
     return;
   }
 
+  const PINS_KEY = "goldsrc_codemap_pins_v1";
   let currentTab = "architecture";
   let selectedFile = data.hotspots[0]?.path || data.files[0]?.path || "";
+  let selectedLine = null;
+  let selectedLayerNode = null;
+  let selectedModuleFilter = null;
+  let xrayShowFullFile = false;
+  let lastSearchQuery = "";
+  let searchNavIndex = -1;
+  let isApplyingHash = false;
 
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[c]));
+
+  // Safe match highlighting: matches on raw text, escapes each slice individually
+  function highlightMatch(text, query) {
+    const raw = String(text ?? "");
+    if (!query) return esc(raw);
+    const escapedRe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(escapedRe, "ig");
+    let out = "";
+    let lastIdx = 0;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      if (m[0].length === 0) break;
+      out += esc(raw.slice(lastIdx, m.index));
+      out += `<mark class="match-hl">${esc(m[0])}</mark>`;
+      lastIdx = m.index + m[0].length;
+    }
+    out += esc(raw.slice(lastIdx));
+    return out;
+  }
+
+  // Lightweight, XSS-safe syntax tokenizer for C++, Kotlin, GLSL/HLSL, CMake
+  const CPP_KEYWORDS = new Set([
+    "alignas", "alignof", "and", "auto", "bool", "break", "case", "catch", "char",
+    "class", "const", "constexpr", "consteval", "continue", "co_await", "co_return",
+    "decltype", "default", "delete", "do", "double", "else", "enum", "explicit",
+    "export", "extern", "false", "float", "for", "friend", "goto", "if", "inline",
+    "int", "long", "mutable", "namespace", "new", "noexcept", "nullptr", "operator",
+    "override", "private", "protected", "public", "register", "return", "short",
+    "signed", "sizeof", "static", "static_assert", "static_cast", "struct", "switch",
+    "template", "this", "throw", "true", "try", "typedef", "typename", "union",
+    "unsigned", "using", "virtual", "void", "volatile", "while", "fun", "val", "var",
+    "when", "object", "package", "import", "in", "out", "inout", "uniform", "layout",
+    "discard", "precision", "highp", "mediump", "lowp",
+  ]);
+  const CPP_TYPES = new Set([
+    "uint8_t", "uint16_t", "uint32_t", "uint64_t", "int8_t", "int16_t", "int32_t",
+    "int64_t", "size_t", "ptrdiff_t", "string", "string_view", "vector", "array",
+    "unordered_map", "map", "set", "optional", "span", "unique_ptr", "shared_ptr",
+    "vec2", "vec3", "vec4", "mat3", "mat4", "float2", "float3", "float4", "float4x4",
+    "sampler2D", "Texture2D", "SamplerState", "VkDevice", "VkBuffer", "VkImage",
+    "ID3D12Device", "String", "Boolean", "Int", "Float", "Unit",
+  ]);
+
+  function tokenizeCodeLine(line, ext) {
+    const raw = String(line ?? "");
+    const trimmed = raw.trimStart();
+    if (trimmed.startsWith("#") && ext !== ".md") {
+      return [{ type: "prep", text: raw }];
+    }
+    const tokens = [];
+    const tokenRe = /(\/\/.*$|\/\*.*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?[uUlLfF]*\b|\b[A-Za-z_]\w*\b)/g;
+    let lastIdx = 0;
+    let m;
+    while ((m = tokenRe.exec(raw)) !== null) {
+      if (m.index > lastIdx) {
+        tokens.push({ type: null, text: raw.slice(lastIdx, m.index) });
+      }
+      const tok = m[0];
+      let type = null;
+      if (tok.startsWith("//") || tok.startsWith("/*")) type = "com";
+      else if (tok.startsWith('"') || tok.startsWith("'")) type = "str";
+      else if (/^(0x|\d)/.test(tok)) type = "num";
+      else if (CPP_KEYWORDS.has(tok)) type = "kw";
+      else if (CPP_TYPES.has(tok)) type = "type";
+      tokens.push({ type, text: tok });
+      lastIdx = m.index + tok.length;
+    }
+    if (lastIdx < raw.length) {
+      tokens.push({ type: null, text: raw.slice(lastIdx) });
+    }
+    return tokens;
+  }
+
+  function renderHighlightedCodeLine(line, ext, query) {
+    const tokens = tokenizeCodeLine(line, ext);
+    return tokens
+      .map((t) => {
+        const inner = highlightMatch(t.text, query);
+        return t.type ? `<span class="tok-${t.type}">${inner}</span>` : inner;
+      })
+      .join("");
+  }
+
+  // Bookmarks / Pinned files persisted in localStorage
+  function loadPins() {
+    try {
+      const raw = localStorage.getItem(PINS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter((p) => typeof p === "string") : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function savePins(pins) {
+    try {
+      localStorage.setItem(PINS_KEY, JSON.stringify(pins));
+    } catch {
+      // Ignore storage quota or private mode errors
+    }
+  }
+
+  function isPinned(path) {
+    return loadPins().includes(path);
+  }
+
+  function togglePin(path) {
+    const pins = loadPins();
+    const idx = pins.indexOf(path);
+    if (idx >= 0) pins.splice(idx, 1);
+    else pins.unshift(path);
+    savePins(pins);
+    renderPinnedList();
+    if (currentTab === "xray") renderXray($("file-filter")?.value || "");
+  }
+
+  function renderPinnedList() {
+    const el = $("pinned-list");
+    const pins = loadPins();
+    if (!pins.length) {
+      el.innerHTML = `<p class="empty-hint">No pinned files yet. Click ★ Pin in File X-Ray.</p>`;
+      return;
+    }
+    el.innerHTML = pins
+      .map((p) => {
+        const fObj = data.files.find((f) => f.path === p);
+        const loc = fObj ? `${fObj.lines.toLocaleString()} L` : "";
+        return `
+          <div class="hotspot-item pinned-item" data-file="${esc(p)}" title="${esc(p)}">
+            <span class="mono">★ ${esc(p.split("/").pop())}</span>
+            <span style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+              ${loc ? `<span class="loc">${loc}</span>` : ""}
+              <button class="unpin-btn" type="button" data-unpin="${esc(p)}" title="Unpin">×</button>
+            </span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // Deep-linking via URL hash
+  function syncHash() {
+    if (isApplyingHash) return;
+    const params = new URLSearchParams();
+    const q = $("global-search").value.trim();
+    if (q) {
+      params.set("q", q);
+    } else {
+      if (currentTab && currentTab !== "architecture") params.set("tab", currentTab);
+      if (currentTab === "xray" && selectedFile) {
+        params.set("file", selectedFile);
+        if (selectedLine) params.set("line", String(selectedLine));
+      }
+      if (currentTab === "architecture" && selectedModuleFilter) {
+        params.set("module", selectedModuleFilter);
+      }
+    }
+    const nextHash = params.toString() ? "#" + params.toString() : "";
+    if (window.location.hash !== nextHash) {
+      try {
+        history.replaceState(null, "", nextHash || window.location.pathname + window.location.search);
+      } catch {
+        window.location.hash = nextHash;
+      }
+    }
+  }
+
+  function applyHash() {
+    isApplyingHash = true;
+    try {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) {
+        switchTab("architecture");
+        return;
+      }
+      const params = new URLSearchParams(rawHash);
+      const q = params.get("q");
+      if (q) {
+        $("global-search").value = q;
+        runGlobalSearch(q);
+        return;
+      }
+      const file = params.get("file");
+      const line = params.get("line");
+      const mod = params.get("module");
+      const tab = params.get("tab") || (file ? "xray" : "architecture");
+      if (file) {
+        selectedFile = file;
+        selectedLine = line ? Number(line) : null;
+        xrayShowFullFile = false;
+        switchTab("xray");
+        return;
+      }
+      if (mod) {
+        selectedModuleFilter = mod;
+        const node = data.cmake_graph?.nodes?.find((n) => n.module === mod);
+        selectedLayerNode = node ? node.id : null;
+      }
+      switchTab(["architecture", "xray", "traces", "releases", "health"].includes(tab) ? tab : "architecture");
+    } finally {
+      isApplyingHash = false;
+    }
+  }
+
+  // Copy helper
+  function copyText(text, btnEl, defaultLabel) {
+    const done = () => {
+      if (!btnEl) return;
+      btnEl.textContent = "Copied!";
+      setTimeout(() => {
+        btnEl.textContent = defaultLabel;
+      }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      onDone();
+    } catch {
+      // ignore
+    }
+    document.body.removeChild(ta);
+  }
 
   // Header & sidebar metadata
   $("meta-sub").textContent = `${data.repo_name} · ${data.latest_tag} (${data.head_sha})`;
@@ -19,15 +272,39 @@
     ["Lines", data.totals.lines.toLocaleString()],
     ["Modules", data.totals.modules],
     ["Indexed Functions", data.totals.symbols.toLocaleString()],
-  ].map(([k, v]) => `<div class="stat-pill"><strong>${v}</strong> ${k}</div>`).join("");
+  ]
+    .map(([k, v]) => `<div class="stat-pill"><strong>${esc(v)}</strong> ${esc(k)}</div>`)
+    .join("");
 
-  // Hotspot shortcuts in sidebar
-  $("hotspot-list").innerHTML = data.hotspots.slice(0, 7).map((h) => `
-    <div class="hotspot-item" data-file="${esc(h.path)}">
+  $("copy-link-btn").addEventListener("click", () => {
+    syncHash();
+    copyText(window.location.href, $("copy-link-btn"), "Copy Link");
+  });
+
+  // Pinned & Hotspot shortcuts in sidebar
+  renderPinnedList();
+  $("pinned-list").addEventListener("click", (e) => {
+    const unpinBtn = e.target.closest("[data-unpin]");
+    if (unpinBtn) {
+      e.stopPropagation();
+      togglePin(unpinBtn.dataset.unpin);
+      return;
+    }
+    const item = e.target.closest(".pinned-item");
+    if (item) openFileXray(item.dataset.file);
+  });
+
+  $("hotspot-list").innerHTML = data.hotspots
+    .slice(0, 7)
+    .map(
+      (h) => `
+    <div class="hotspot-item" data-file="${esc(h.path)}" title="${esc(h.path)}">
       <span class="mono">${esc(h.path.split("/").pop())}</span>
       <span class="loc">${h.lines.toLocaleString()} L</span>
     </div>
-  `).join("");
+  `
+    )
+    .join("");
   $("hotspot-list").addEventListener("click", (e) => {
     const item = e.target.closest(".hotspot-item");
     if (item) openFileXray(item.dataset.file);
@@ -37,6 +314,7 @@
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       $("global-search").value = "";
+      $("search-clear").classList.add("hidden");
       switchTab(btn.dataset.tab);
     });
   });
@@ -52,45 +330,120 @@
     if (tab === "traces") renderTraces();
     if (tab === "releases") renderReleases();
     if (tab === "health") renderHealth();
+    syncHash();
   }
 
-  function openFileXray(path, line = null) {
+  function openFileXray(path, line = null, highlightQuery = "") {
     selectedFile = path;
     selectedLine = line ? Number(line) : null;
+    xrayShowFullFile = false;
+    if (highlightQuery) lastSearchQuery = highlightQuery;
     $("global-search").value = "";
+    $("search-clear").classList.add("hidden");
     switchTab("xray");
   }
 
-  function highlightMatch(text, query) {
-    const safe = esc(text);
-    if (!query) return safe;
-    const re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
-    return safe.replace(re, '<mark class="match-hl">$1</mark>');
-  }
-
-  function renderCodeSnippet(path, targetLine, radius = 16) {
+  function renderCodeSnippet(path, ext, targetLine, fullFile = false, query = "") {
     const src = sources[path];
-    if (!src || !targetLine) return "";
+    if (!src) return "";
     const lines = src.split(/\r?\n/);
-    const start = Math.max(1, targetLine - radius);
-    const end = Math.min(lines.length, targetLine + radius);
-    let html = `<div class="section-label" style="margin-bottom:6px">Code Preview around Line ${targetLine}</div><div class="code-preview">`;
+    const total = lines.length;
+    const start = fullFile ? 1 : Math.max(1, (targetLine || 1) - 16);
+    const end = fullFile ? total : Math.min(total, (targetLine || 1) + 16);
+    const snippetLines = lines.slice(start - 1, end);
+
+    let html = `
+      <div class="code-toolbar">
+        <div class="section-label" style="margin:0">
+          ${fullFile ? `Full File (${total.toLocaleString()} lines)` : `Code Preview · Lines ${start}–${end} of ${total.toLocaleString()}`}
+        </div>
+        <div class="code-toolbar-actions">
+          <button class="btn-sm ${fullFile ? "active" : ""}" type="button" id="toggle-full-code">
+            ${fullFile ? "Context (±16L)" : "Show Full File"}
+          </button>
+          <button class="btn-sm" type="button" id="copy-snippet-btn">Copy Snippet</button>
+        </div>
+      </div>
+      <div class="code-preview" id="code-preview-box">
+    `;
     for (let ln = start; ln <= end; ln++) {
-      const cls = ln === targetLine ? "code-line hl" : "code-line";
-      html += `<div class="${cls}"><span class="code-ln">${ln}</span><span class="code-txt">${esc(lines[ln - 1] ?? "")}</span></div>`;
+      const cls = targetLine && ln === targetLine ? "code-line hl" : "code-line";
+      const rendered = renderHighlightedCodeLine(lines[ln - 1] ?? "", ext, query);
+      html += `<div class="${cls}" data-ln="${ln}"><span class="code-ln">${ln}</span><span class="code-txt">${rendered}</span></div>`;
     }
     html += "</div>";
+    // Store current snippet text for copy button
+    renderCodeSnippet._lastSnippet = snippetLines.join("\n");
     return html;
   }
 
   function renderArchitecture() {
     const el = $("view-architecture");
+    const graph = data.cmake_graph;
+    const activeNode = graph?.nodes?.find((n) => n.id === selectedLayerNode) || null;
+    const upstreamSet = new Set(activeNode ? activeNode.depends_on : []);
+    const downstreamSet = new Set(activeNode ? activeNode.used_by : []);
+
+    const visibleModules = selectedModuleFilter
+      ? data.modules.filter((m) => m.id === selectedModuleFilter)
+      : data.modules;
+
     el.innerHTML = `
       <h2 class="view-title">Architecture Map</h2>
-      <p class="view-sub">Every subsystem in <strong>${esc(data.repo_name)}</strong>, what it owns, what it depends on, and which files live inside it.</p>
+      <p class="view-sub">Every subsystem in <strong>${esc(data.repo_name)}</strong> (${esc(data.latest_tag)}), its strict acyclic CMake dependency layer, and the files inside it.</p>
+
+      ${graph && graph.layers ? `
+        <div class="card layer-explorer">
+          <div class="layer-header">
+            <div>
+              <h3 style="margin:0">CMake Dependency Layer Explorer</h3>
+              <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted)">Click any target to inspect its upstream dependencies, downstream consumers, and filter modules below.</p>
+            </div>
+            <div class="layer-legend">
+              <span><span class="legend-dot" style="background:var(--accent)"></span>Selected</span>
+              <span><span class="legend-dot" style="background:var(--blue)"></span>Depends On</span>
+              <span><span class="legend-dot" style="background:var(--green)"></span>Used By</span>
+            </div>
+          </div>
+          <div class="layer-stack">
+            ${graph.layers
+              .map((layer) => `
+                <div class="layer-row">
+                  <div class="layer-label"><span>L${layer.level}</span>${esc(layer.name)}</div>
+                  <div class="layer-nodes">
+                    ${layer.nodes
+                      .map((nid) => {
+                        const n = graph.nodes.find((x) => x.id === nid);
+                        let cls = "layer-node";
+                        if (activeNode) {
+                          if (nid === activeNode.id) cls += " active";
+                          else if (upstreamSet.has(nid)) cls += " upstream";
+                          else if (downstreamSet.has(nid)) cls += " downstream";
+                          else cls += " dimmed";
+                        }
+                        return `<button class="${cls}" type="button" data-node="${esc(nid)}" data-mod="${esc(n?.module || nid)}">${esc(nid)}</button>`;
+                      })
+                      .join("")}
+                  </div>
+                </div>
+              `)
+              .join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      ${selectedModuleFilter ? `
+        <div class="filter-banner">
+          <span>Filtering modules by <strong>${esc(selectedModuleFilter)}</strong>${activeNode ? ` (<code>${esc(activeNode.id)}</code>)` : ""}</span>
+          <button class="btn-sm" type="button" id="clear-module-filter">Show All Modules</button>
+        </div>
+      ` : ""}
+
       <div class="grid-2">
-        ${data.modules.map((m) => `
-          <div class="card">
+        ${visibleModules
+          .map(
+            (m) => `
+          <div class="card ${selectedModuleFilter === m.id ? "card-focus" : ""}">
             <h3>
               <span>${esc(m.id)}</span>
               <span class="badge">${esc(m.layer)} · ${m.total_lines.toLocaleString()} L</span>
@@ -98,121 +451,236 @@
             <p><strong>${esc(m.title)}:</strong> ${esc(m.summary)}</p>
             ${m.depends_on.length ? `
               <div class="section-label">Depends On</div>
-              <div class="chip-row">${m.depends_on.map((d) => `<span class="chip dep">${esc(d)}</span>`).join("")}</div>
+              <div class="chip-row">${m.depends_on.map((d) => `<span class="chip dep mod-jump" data-mod="${esc(d)}">${esc(d)}</span>`).join("")}</div>
             ` : ""}
             ${m.used_by.length ? `
               <div class="section-label" style="margin-top:10px">Used By</div>
-              <div class="chip-row">${m.used_by.map((u) => `<span class="chip rev">${esc(u)}</span>`).join("")}</div>
+              <div class="chip-row">${m.used_by.map((u) => `<span class="chip rev mod-jump" data-mod="${esc(u)}">${esc(u)}</span>`).join("")}</div>
             ` : ""}
             <div class="section-label" style="margin-top:10px">Files (${m.file_count})</div>
             <div class="chip-row">
-              ${m.files.slice(0, 10).map((f) => `<span class="chip file-jump" data-file="${esc(f)}">${esc(f.split("/").pop())}</span>`).join("")}
-              ${m.files.length > 10 ? `<span class="chip">+${m.files.length - 10} more</span>` : ""}
+              ${m.files.slice(0, 12).map((f) => `<span class="chip file-jump" data-file="${esc(f)}">${esc(f.split("/").pop())}</span>`).join("")}
+              ${m.files.length > 12 ? `<span class="chip static">+${m.files.length - 12} more</span>` : ""}
             </div>
           </div>
-        `).join("")}
+        `
+          )
+          .join("")}
       </div>
     `;
+
+    el.querySelectorAll(".layer-node").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (selectedLayerNode === btn.dataset.node) {
+          selectedLayerNode = null;
+          selectedModuleFilter = null;
+        } else {
+          selectedLayerNode = btn.dataset.node;
+          selectedModuleFilter = btn.dataset.mod;
+        }
+        syncHash();
+        renderArchitecture();
+      })
+    );
+    el.querySelectorAll(".mod-jump").forEach((c) =>
+      c.addEventListener("click", () => {
+        const mod = c.dataset.mod;
+        selectedModuleFilter = selectedModuleFilter === mod ? null : mod;
+        const node = data.cmake_graph?.nodes?.find((n) => n.module === selectedModuleFilter);
+        selectedLayerNode = node ? node.id : null;
+        syncHash();
+        renderArchitecture();
+      })
+    );
+    const clearBtn = $("clear-module-filter");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        selectedLayerNode = null;
+        selectedModuleFilter = null;
+        syncHash();
+        renderArchitecture();
+      });
+    }
     el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file)));
+  }
+
+  function renderXrayFileList(filterText = "") {
+    const listEl = $("file-list");
+    if (!listEl) return;
+    const fObj = data.files.find((f) => f.path === selectedFile) || data.files[0];
+    const q = filterText.trim().toLowerCase();
+    const filteredFiles = data.files.filter((f) => !q || f.path.toLowerCase().includes(q));
+    listEl.innerHTML = filteredFiles.length
+      ? filteredFiles
+          .map(
+            (f) => `
+        <div class="file-row ${fObj && f.path === fObj.path ? "active" : ""}" data-file="${esc(f.path)}" title="${esc(f.path)}">
+          <span>${esc(f.path)}</span>
+          <span>${f.lines}</span>
+        </div>
+      `
+          )
+          .join("")
+      : `<p class="empty-hint" style="padding:6px 4px">No files match "${esc(filterText)}".</p>`;
+
+    listEl.querySelectorAll(".file-row").forEach((r) =>
+      r.addEventListener("click", () => {
+        selectedFile = r.dataset.file;
+        selectedLine = null;
+        xrayShowFullFile = false;
+        renderXray($("file-filter")?.value || "");
+        syncHash();
+      })
+    );
   }
 
   function renderXray(filterText = "") {
     const el = $("view-xray");
-    const fObj = data.files.find((f) => f.path === selectedFile) || data.files[0];
+    const exactMatch = data.files.find((f) => f.path === selectedFile);
+    const fObj = exactMatch || data.files[0];
+    if (!fObj) {
+      el.innerHTML = `<div class="card"><p>No indexed files found.</p></div>`;
+      return;
+    }
     const maxSpan = Math.max(1, ...(fObj.symbols || []).map((s) => s.span));
-    const filteredFiles = data.files.filter((f) =>
-      !filterText || f.path.toLowerCase().includes(filterText.toLowerCase())
-    );
+    const pinned = isPinned(fObj.path);
+    const shouldShowPreview = Boolean(selectedLine || xrayShowFullFile || !fObj.symbols.length);
 
     el.innerHTML = `
       <h2 class="view-title">File X-Ray</h2>
-      <p class="view-sub">Inspect any file's function outline, line numbers, and module dependencies without scrolling through thousands of lines.</p>
+      <p class="view-sub">Inspect any file's function outline, line numbers, syntax-highlighted preview, and module dependencies.</p>
       <div class="xray-layout">
         <div class="file-picker">
-          <input id="file-filter" type="text" placeholder="Filter files…" value="${esc(filterText)}" />
-          <div id="file-list">
-            ${filteredFiles.map((f) => `
-              <div class="file-row ${f.path === fObj.path ? "active" : ""}" data-file="${esc(f.path)}">
-                <span>${esc(f.path)}</span>
-                <span>${f.lines}</span>
-              </div>
-            `).join("")}
-          </div>
+          <input id="file-filter" type="text" placeholder="Filter ${data.files.length} files…" value="${esc(filterText)}" />
+          <div id="file-list"></div>
         </div>
         <div class="card">
+          ${!exactMatch && selectedFile ? `<p style="color:var(--red);margin-bottom:10px">Note: <code>${esc(selectedFile)}</code> is not in the current index; showing <code>${esc(fObj.path)}</code>.</p>` : ""}
           <h3>
-            <span class="mono">${esc(fObj.path)}</span>
-            <span class="badge">${fObj.lines.toLocaleString()} lines · ${fObj.symbol_count} symbols</span>
+            <span class="mono" style="word-break:break-all">${esc(fObj.path)}</span>
+            <div class="xray-header-actions">
+              <button class="btn-sm ${pinned ? "active" : ""}" type="button" id="pin-file-btn">${pinned ? "★ Pinned" : "☆ Pin"}</button>
+              <span class="badge">${fObj.lines.toLocaleString()} lines · ${fObj.symbol_count} symbols</span>
+            </div>
           </h3>
           ${fObj.deps.length ? `
             <div class="chip-row" style="margin-bottom:12px">
               ${fObj.deps.map((d) => `<span class="chip dep">uses ${esc(d)}</span>`).join("")}
             </div>
           ` : ""}
-          ${selectedLine ? renderCodeSnippet(fObj.path, selectedLine) : ""}
+          ${shouldShowPreview ? renderCodeSnippet(fObj.path, fObj.ext, selectedLine, xrayShowFullFile, lastSearchQuery) : ""}
           ${fObj.symbols.length ? `
-            <table class="symbol-table">
-              <thead><tr><th>Line</th><th>Function / Method</th><th>Size</th><th>Context</th></tr></thead>
-              <tbody>
-                ${fObj.symbols.map((s) => `
-                  <tr class="line-jump" data-file="${esc(fObj.path)}" data-line="${s.line}" style="cursor:pointer">
-                    <td class="mono" style="color:var(--accent)">L${s.line}</td>
-                    <td class="mono">${esc(s.name)}</td>
-                    <td>
-                      <div class="bar-wrap" title="~${s.span} lines">
-                        <div class="bar-fill" style="width:${Math.min(100, Math.round((s.span / maxSpan) * 100))}%"></div>
-                      </div>
-                    </td>
-                    <td style="color:var(--muted)">${esc(s.doc || "—")}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          ` : `<p>No C++/Kotlin function definitions extracted for this file (header, config, shader, or documentation).</p>`}
+            <div class="table-wrap">
+              <table class="symbol-table">
+                <thead><tr><th>Line</th><th>Function / Method</th><th>Size</th><th>Context</th></tr></thead>
+                <tbody>
+                  ${fObj.symbols
+                    .map(
+                      (s) => `
+                    <tr class="line-jump" data-file="${esc(fObj.path)}" data-line="${s.line}" style="cursor:pointer">
+                      <td class="mono" style="color:var(--accent)">L${s.line}</td>
+                      <td class="mono">${esc(s.name)}</td>
+                      <td>
+                        <div class="bar-wrap" title="~${s.span} lines">
+                          <div class="bar-fill" style="width:${Math.min(100, Math.round((s.span / maxSpan) * 100))}%"></div>
+                        </div>
+                      </td>
+                      <td style="color:var(--muted)">${esc(s.doc || "—")}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<p style="margin-top:8px">No C++/Kotlin function definitions extracted for this file (header, shader, config, or documentation). Use the preview above to read it.</p>`}
         </div>
       </div>
     `;
 
-    $("file-filter").addEventListener("input", (e) => renderXray(e.target.value));
-    el.querySelectorAll(".file-row").forEach((r) => r.addEventListener("click", () => {
-      selectedFile = r.dataset.file;
-      selectedLine = null;
-      renderXray($("file-filter").value);
-    }));
-    el.querySelectorAll(".line-jump").forEach((r) => r.addEventListener("click", () => {
-      selectedFile = r.dataset.file;
-      selectedLine = Number(r.dataset.line);
-      renderXray($("file-filter").value);
-    }));
+    renderXrayFileList(filterText);
+
+    // Preserve focus & cursor position in #file-filter by only updating #file-list
+    $("file-filter").addEventListener("input", (e) => renderXrayFileList(e.target.value));
+    $("pin-file-btn").addEventListener("click", () => togglePin(fObj.path));
+
+    const toggleFullBtn = $("toggle-full-code");
+    if (toggleFullBtn) {
+      toggleFullBtn.addEventListener("click", () => {
+        xrayShowFullFile = !xrayShowFullFile;
+        renderXray($("file-filter")?.value || "");
+      });
+    }
+    const copyBtn = $("copy-snippet-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        copyText(renderCodeSnippet._lastSnippet || "", copyBtn, "Copy Snippet");
+      });
+    }
+
+    el.querySelectorAll(".line-jump").forEach((r) =>
+      r.addEventListener("click", () => {
+        selectedFile = r.dataset.file;
+        selectedLine = Number(r.dataset.line);
+        lastSearchQuery = "";
+        renderXray($("file-filter")?.value || "");
+        syncHash();
+      })
+    );
+
+    // Scroll highlighted line into view inside code-preview-box
+    const hlLine = el.querySelector("#code-preview-box .code-line.hl");
+    if (hlLine) {
+      requestAnimationFrame(() => hlLine.scrollIntoView({ block: "center", behavior: "smooth" }));
+    }
+  }
+
+  function findSymbolLine(filePath, symbolHint) {
+    const fObj = data.files.find((f) => f.path === filePath);
+    if (!fObj || !fObj.symbols || !symbolHint) return null;
+    const lower = symbolHint.toLowerCase();
+    const sym = fObj.symbols.find((s) => lower.includes(s.name.toLowerCase()) || s.name.toLowerCase().includes(lower));
+    return sym ? sym.line : null;
   }
 
   function renderTraces() {
     const el = $("view-traces");
     el.innerHTML = `
       <h2 class="view-title">Feature-to-Code Tracer</h2>
-      <p class="view-sub">Follow how major gameplay and engine features travel from input to screen. Click any step to open that file in File X-Ray.</p>
-      ${data.traces.map((tr) => `
-        <div class="card trace-card">
+      <p class="view-sub">Follow how major gameplay, AI, and engine features travel from input to screen. Click any step to open that file &amp; symbol in File X-Ray.</p>
+      ${data.traces
+        .map(
+          (tr) => `
+        <div class="card trace-card" id="trace-${esc(tr.id)}">
           <h3>
             <span>${esc(tr.title)}</span>
             <span class="badge">${esc(tr.category)}</span>
           </h3>
           <p>${esc(tr.summary)}</p>
           <div class="trace-steps">
-            ${tr.steps.map((st, i) => `
-              <div class="trace-step" data-file="${esc(st.file)}">
+            ${tr.steps
+              .map((st, i) => {
+                const ln = findSymbolLine(st.file, st.symbol);
+                return `
+              <div class="trace-step" data-file="${esc(st.file)}" ${ln ? `data-line="${ln}"` : ""}>
                 <div class="step-num">${i + 1}</div>
                 <div>
-                  <div><strong>${esc(st.symbol)}</strong> · <span class="mono" style="color:var(--blue);font-size:12px">${esc(st.file)}</span></div>
+                  <div><strong>${esc(st.symbol)}</strong> · <span class="mono" style="color:var(--blue);font-size:12px">${esc(st.file)}${ln ? `:${ln}` : ""}</span></div>
                   <div style="color:var(--muted);font-size:12.5px;margin-top:2px">${esc(st.role)}</div>
                 </div>
               </div>
-            `).join("")}
+            `;
+              })
+              .join("")}
           </div>
         </div>
-      `).join("")}
+      `
+        )
+        .join("")}
     `;
-    el.querySelectorAll(".trace-step").forEach((s) => s.addEventListener("click", () => openFileXray(s.dataset.file)));
+    el.querySelectorAll(".trace-step").forEach((s) =>
+      s.addEventListener("click", () => openFileXray(s.dataset.file, s.dataset.line || null))
+    );
   }
 
   function renderReleases() {
@@ -220,7 +688,9 @@
     el.innerHTML = `
       <h2 class="view-title">Release Diff Explorer</h2>
       <p class="view-sub">Every tagged release, its commits, and the exact files it touched.</p>
-      ${data.releases.map((r) => `
+      ${data.releases
+        .map(
+          (r) => `
         <div class="card trace-card">
           <h3>
             <span>${esc(r.tag)} — ${esc(r.title)}</span>
@@ -232,7 +702,9 @@
             ${r.touched_files.map((tf) => `<span class="chip file-jump" data-file="${esc(tf.file)}">${esc(tf.file)} (${esc(tf.changes)})</span>`).join("")}
           </div>
         </div>
-      `).join("")}
+      `
+        )
+        .join("")}
     `;
     el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file)));
   }
@@ -241,42 +713,55 @@
     const el = $("view-health");
     const maxLoc = Math.max(1, ...data.hotspots.map((h) => h.lines));
     el.innerHTML = `
-      <h2 class="view-title">Codebase Health & Size Hotspots</h2>
+      <h2 class="view-title">Codebase Health &amp; Size Hotspots</h2>
       <p class="view-sub">Largest source files to watch for modular splitting and refactoring.</p>
       <div class="card">
-        <table class="symbol-table">
-          <thead><tr><th>File</th><th>Module</th><th>Lines</th><th>Functions</th><th>Relative Size</th></tr></thead>
-          <tbody>
-            ${data.hotspots.map((h) => `
-              <tr class="file-jump" data-file="${esc(h.path)}" style="cursor:pointer">
-                <td class="mono" style="color:var(--blue)">${esc(h.path)}</td>
-                <td class="mono">${esc(h.module)}</td>
-                <td class="mono" style="color:var(--accent)">${h.lines.toLocaleString()}</td>
-                <td class="mono">${h.symbol_count}</td>
-                <td>
-                  <div class="bar-wrap" style="width:140px">
-                    <div class="bar-fill" style="width:${Math.round((h.lines / maxLoc) * 100)}%"></div>
-                  </div>
-                </td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="symbol-table">
+            <thead><tr><th>File</th><th>Module</th><th>Lines</th><th>Functions</th><th>Relative Size</th></tr></thead>
+            <tbody>
+              ${data.hotspots
+                .map(
+                  (h) => `
+                <tr class="file-jump" data-file="${esc(h.path)}" style="cursor:pointer">
+                  <td class="mono" style="color:var(--blue)">${esc(h.path)}</td>
+                  <td class="mono">${esc(h.module)}</td>
+                  <td class="mono" style="color:var(--accent)">${h.lines.toLocaleString()}</td>
+                  <td class="mono">${h.symbol_count}</td>
+                  <td>
+                    <div class="bar-wrap" style="width:140px">
+                      <div class="bar-fill" style="width:${Math.round((h.lines / maxLoc) * 100)}%"></div>
+                    </div>
+                  </td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
       </div>
     `;
     el.querySelectorAll(".file-jump").forEach((r) => r.addEventListener("click", () => openFileXray(r.dataset.file)));
   }
 
   // Global search
-  $("global-search").addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
+  function runGlobalSearch(rawQuery) {
+    const rawTrimmed = rawQuery.trim();
+    const q = rawTrimmed.toLowerCase();
+    $("search-clear").classList.toggle("hidden", !rawTrimmed);
+    searchNavIndex = -1;
+
     if (!q) {
+      lastSearchQuery = "";
       switchTab(currentTab);
       return;
     }
+    lastSearchQuery = rawTrimmed;
     ["architecture", "xray", "traces", "releases", "health"].forEach((t) => $(`view-${t}`).classList.add("hidden"));
     const el = $("view-search");
     el.classList.remove("hidden");
+    syncHash();
 
     const fileHits = data.files.filter((f) => f.path.toLowerCase().includes(q)).slice(0, 15);
     const symHits = [];
@@ -289,8 +774,11 @@
       }
       if (symHits.length >= 30) break;
     }
-    const traceHits = data.traces.filter((t) =>
-      t.title.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q)
+    const traceHits = data.traces.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.summary.toLowerCase().includes(q) ||
+        t.steps.some((st) => st.symbol.toLowerCase().includes(q) || st.role.toLowerCase().includes(q))
     );
     const lineHits = [];
     if (q.length >= 2) {
@@ -309,65 +797,145 @@
     }
 
     el.innerHTML = `
-      <h2 class="view-title">Search Results for "${esc(q)}"</h2>
-      <p class="view-sub">${fileHits.length} files · ${symHits.length} functions · ${lineHits.length}${lineHits.length >= 80 ? "+" : ""} code lines · ${traceHits.length} feature traces</p>
+      <h2 class="view-title">Search Results for "${esc(rawTrimmed)}"</h2>
+      <p class="view-sub">${fileHits.length} files · ${symHits.length} functions · ${lineHits.length}${lineHits.length >= 80 ? "+" : ""} code lines · ${traceHits.length} feature traces (use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to jump)</p>
       <div class="grid-2">
         <div class="card">
           <h3>Matching Files</h3>
           <div class="chip-row">
-            ${fileHits.length ? fileHits.map((f) => `<span class="chip file-jump" data-file="${esc(f.path)}">${esc(f.path)} (${f.lines} L)</span>`).join("") : "<p>No matching files.</p>"}
+            ${fileHits.length ? fileHits.map((f) => `<span class="chip file-jump search-nav-item" data-file="${esc(f.path)}">${highlightMatch(f.path, rawTrimmed)} (${f.lines} L)</span>`).join("") : "<p>No matching files.</p>"}
           </div>
         </div>
         <div class="card">
           <h3>Matching Feature Traces</h3>
-          ${traceHits.length ? traceHits.map((t) => `<p><strong>${esc(t.title)}:</strong> ${esc(t.summary)}</p>`).join("") : "<p>No matching feature traces.</p>"}
+          ${traceHits.length ? traceHits.map((t) => `<p class="trace-jump search-nav-item" data-trace="${esc(t.id)}" style="cursor:pointer;padding:4px 6px;border-radius:6px"><strong>${highlightMatch(t.title, rawTrimmed)}:</strong> ${highlightMatch(t.summary, rawTrimmed)}</p>`).join("") : "<p>No matching feature traces.</p>"}
         </div>
       </div>
       <div class="card" style="margin-top:14px">
         <h3>Matching Functions / Methods</h3>
         ${symHits.length ? `
-          <table class="symbol-table">
-            <thead><tr><th>Function</th><th>File</th><th>Line</th><th>Context</th></tr></thead>
-            <tbody>
-              ${symHits.map((s) => `
-                <tr class="file-jump" data-file="${esc(s.file)}" data-line="${s.line}" style="cursor:pointer">
-                  <td class="mono">${esc(s.name)}</td>
-                  <td class="mono" style="color:var(--blue)">${esc(s.file)}</td>
-                  <td class="mono" style="color:var(--accent)">L${s.line}</td>
-                  <td style="color:var(--muted)">${esc(s.doc || "—")}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="symbol-table">
+              <thead><tr><th>Function</th><th>File</th><th>Line</th><th>Context</th></tr></thead>
+              <tbody>
+                ${symHits
+                  .map(
+                    (s) => `
+                  <tr class="file-jump search-nav-item" data-file="${esc(s.file)}" data-line="${s.line}" style="cursor:pointer">
+                    <td class="mono">${highlightMatch(s.name, rawTrimmed)}</td>
+                    <td class="mono" style="color:var(--blue)">${esc(s.file)}</td>
+                    <td class="mono" style="color:var(--accent)">L${s.line}</td>
+                    <td style="color:var(--muted)">${highlightMatch(s.doc || "—", rawTrimmed)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
         ` : "<p>No matching symbols.</p>"}
       </div>
       <div class="card" style="margin-top:14px">
         <h3>Matching Code Lines &amp; Comments (Full-Text Search)</h3>
         ${lineHits.length ? `
-          <table class="symbol-table">
-            <thead><tr><th>File</th><th>Line</th><th>Code</th></tr></thead>
-            <tbody>
-              ${lineHits.map((h) => `
-                <tr class="file-jump" data-file="${esc(h.file)}" data-line="${h.line}" style="cursor:pointer">
-                  <td class="mono" style="color:var(--blue)">${esc(h.file)}</td>
-                  <td class="mono" style="color:var(--accent)">L${h.line}</td>
-                  <td class="mono" style="color:#e6edf3">${highlightMatch(h.text, q)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        ` : (q.length < 2 ? "<p>Type at least 2 characters to search inside all code lines.</p>" : "<p>No matching code lines.</p>")}
+          <div class="table-wrap">
+            <table class="symbol-table">
+              <thead><tr><th>File</th><th>Line</th><th>Code</th></tr></thead>
+              <tbody>
+                ${lineHits
+                  .map(
+                    (h) => `
+                  <tr class="file-jump search-nav-item" data-file="${esc(h.file)}" data-line="${h.line}" style="cursor:pointer">
+                    <td class="mono" style="color:var(--blue)">${esc(h.file)}</td>
+                    <td class="mono" style="color:var(--accent)">L${h.line}</td>
+                    <td class="mono" style="color:#e6edf3">${highlightMatch(h.text, rawTrimmed)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : q.length < 2 ? "<p>Type at least 2 characters to search inside all code lines.</p>" : "<p>No matching code lines.</p>"}
       </div>
     `;
-    el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file, c.dataset.line || null)));
+
+    el.querySelectorAll(".file-jump").forEach((c) =>
+      c.addEventListener("click", () => openFileXray(c.dataset.file, c.dataset.line || null, rawTrimmed))
+    );
+    el.querySelectorAll(".trace-jump").forEach((t) =>
+      t.addEventListener("click", () => {
+        $("global-search").value = "";
+        $("search-clear").classList.add("hidden");
+        switchTab("traces");
+        const target = $(`trace-${t.dataset.trace}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      })
+    );
+  }
+
+  $("global-search").addEventListener("input", (e) => runGlobalSearch(e.target.value));
+  $("search-clear").addEventListener("click", () => {
+    $("global-search").value = "";
+    runGlobalSearch("");
+    $("global-search").focus();
   });
 
+  // Keyboard shortcuts: / to focus search, Esc to clear/close, ArrowUp/ArrowDown + Enter to navigate search results
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement !== $("global-search")) {
+    const activeEl = document.activeElement;
+    const isTypingElsewhere =
+      activeEl &&
+      (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA") &&
+      activeEl !== $("global-search");
+
+    if (e.key === "/" && !isTypingElsewhere && activeEl !== $("global-search")) {
       e.preventDefault();
       $("global-search").focus();
+      $("global-search").select();
+      return;
+    }
+
+    if (e.key === "Escape") {
+      if ($("global-search").value.trim() || !$("view-search").classList.contains("hidden")) {
+        e.preventDefault();
+        $("global-search").value = "";
+        $("global-search").blur();
+        runGlobalSearch("");
+        return;
+      }
+      if (currentTab === "architecture" && selectedModuleFilter) {
+        selectedLayerNode = null;
+        selectedModuleFilter = null;
+        syncHash();
+        renderArchitecture();
+      }
+      return;
+    }
+
+    const searchVisible = !$("view-search").classList.contains("hidden");
+    if (searchVisible && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter")) {
+      const items = Array.from($("view-search").querySelectorAll(".search-nav-item"));
+      if (!items.length) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        searchNavIndex = Math.min(items.length - 1, searchNavIndex + 1);
+        items.forEach((it, idx) => it.classList.toggle("kb-active", idx === searchNavIndex));
+        items[searchNavIndex].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        searchNavIndex = Math.max(0, searchNavIndex - 1);
+        items.forEach((it, idx) => it.classList.toggle("kb-active", idx === searchNavIndex));
+        items[searchNavIndex].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter" && activeEl === $("global-search")) {
+        e.preventDefault();
+        const target = items[searchNavIndex >= 0 ? searchNavIndex : 0];
+        if (target) target.click();
+      }
     }
   });
 
-  switchTab("architecture");
+  window.addEventListener("hashchange", applyHash);
+  applyHash();
 })();

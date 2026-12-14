@@ -4,6 +4,7 @@ GoldSrc CodeMap Indexer
 Scans a C++/CMake repository (default: ../goldsrc-reborn) and generates:
   - data/codemap.json      (raw JSON for tooling)
   - data/codemap_data.js   (window.CODEMAP_DATA for 1-click offline index.html viewing)
+  - data/codemap_lines.js  (window.CODEMAP_SOURCES for full-text search & code preview)
 """
 import argparse
 import json
@@ -16,14 +17,17 @@ from pathlib import Path
 
 SOURCE_EXTS = {
     ".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java",
-    ".glsl", ".hlsl", ".metal", ".cmake", ".md", ".yml", ".yaml"
+    ".glsl", ".hlsl", ".metal", ".vert", ".frag", ".comp", ".geom", ".tesc", ".tese",
+    ".cmake", ".kts", ".xml", ".properties", ".gradle", ".json",
+    ".md", ".yml", ".yaml", ".sh", ".ps1", ".bat",
 }
-SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_modules"}
+CODE_EXTS = {".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java"}
+SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_modules", "bug_reports"}
 
 MODULE_DESCRIPTIONS = {
     "engine/runtime": {
         "title": "Engine Runtime & Main Loop",
-        "summary": "Central orchestrator tying together input, fixed-step physics, world simulation, CS 1.6 match state, multiplayer client/server sync, audio, HUD, and RHI frame submission.",
+        "summary": "Central orchestrator tying together input, fixed-step physics, world simulation, CS 1.6 match state, Smart Bots AI, multiplayer client/server sync, audio, 5-bucket HUD, and RHI frame submission.",
         "layer": "Core Runtime",
     },
     "engine/rhi": {
@@ -33,8 +37,13 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/world": {
         "title": "World Simulation, Weapons & CS 1.6 Match",
-        "summary": "Interactive BSP brush entities (doors, buttons, trams, trigger_hurt, multi_manager), HL1/CS 1.6 weapon arsenals, projectiles, CS 1.6 round/economy/C4/hostage/bot logic.",
+        "summary": "Interactive BSP brush entities (doors, buttons, trams, trigger_hurt, multi_manager), 11 HL1 weapons (Crowbar to Gluon Gun/Satchel/Snark), CS 1.6 weapon arsenal, projectiles, round/economy/C4/hostage logic.",
         "layer": "Gameplay",
+    },
+    "engine/ai": {
+        "title": "Smart Bots Core (gsr_ai)",
+        "summary": "Shared AI core powering CS 1.6 and HL1 Deathmatch bots: NavGraph pathfinding, sensory PerceptionSystem, HumanMotor look/lead-aim, UtilityAI, SquadBlackboard, personalities, and tactical/arena adapters.",
+        "layer": "AI",
     },
     "engine/net": {
         "title": "Multiplayer Netcode, Server Browser & Friends",
@@ -53,7 +62,7 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/ui": {
         "title": "HUD Renderer & VGUI2 Multiplayer Dialogs",
-        "summary": "Crisp anti-aliased stroke font atlas, HL1/CS 1.6 HUD, buy menu, scoreboard, net_graph, and classic tabbed Create Server / Find Servers / Friends VGUI2 dialogs.",
+        "summary": "Crisp anti-aliased stroke font atlas, 5-bucket HL1 weapon HUD, CS 1.6 HUD, buy menu, scoreboard, net_graph, and classic tabbed Create Server / Find Servers / Friends VGUI2 dialogs.",
         "layer": "UI",
     },
     "engine/audio": {
@@ -71,6 +80,11 @@ MODULE_DESCRIPTIONS = {
         "summary": "Foundational types, virtual filesystem (mod overlay + PAK/loose files), console cvar/command registry, thread pool job system, and structured logging.",
         "layer": "Foundation",
     },
+    "shaders": {
+        "title": "GPU Shaders (GLSL / HLSL)",
+        "summary": "Vertex and fragment/pixel shaders for BSP world geometry, translucent surfaces, skyboxes, sprites, and 2D HUD rendering.",
+        "layer": "Graphics",
+    },
     "platform/desktop": {
         "title": "Desktop Launcher & Windowing (Win32 / X11 / Cocoa)",
         "summary": "Native 4-tab dark-slate Launcher (Library, Friends, Graphics, Bug Report), Steam Half-Life auto-detection, window/input loops for Windows, Linux X11, and macOS Cocoa.",
@@ -78,17 +92,17 @@ MODULE_DESCRIPTIONS = {
     },
     "platform/android": {
         "title": "Android App & Touch Controls",
-        "summary": "Kotlin/JNI Android host activity, Vulkan surface lifecycle, SAF game-folder picker, and mobile touch overlay targeting arm64-v8a.",
+        "summary": "Kotlin/JNI Android host activity, Gradle build configuration, Vulkan surface lifecycle, SAF game-folder picker, and mobile touch overlay targeting arm64-v8a.",
         "layer": "Platform",
     },
     "tests": {
         "title": "Automated Regression & Unit Test Suite",
-        "summary": "Fast (<1s) C++20 CTest suite verifying BSP/MDL parsing, physics parity, CS 1.6 & HL1 DM gameplay rules, multiplayer netcode, and hotfix regressions.",
+        "summary": "Fast (<1s) C++20 CTest suite verifying BSP/MDL parsing, physics parity, Smart Bots AI, CS 1.6 & HL1 DM gameplay rules, multiplayer netcode, and hotfix regressions.",
         "layer": "Quality",
     },
     "tools": {
-        "title": "Standalone Tools (`gsr_relay`, Test Map Exporter)",
-        "summary": "Zero-dependency self-hostable UDP relay & friends presence server (`gsr_relay`) and synthetic BSP test map generator.",
+        "title": "Standalone Tools (gsr_relay, Test Map Exporter)",
+        "summary": "Zero-dependency self-hostable UDP relay & friends presence server (gsr_relay) and synthetic BSP test map generator.",
         "layer": "Tools",
     },
     "docs": {
@@ -96,9 +110,69 @@ MODULE_DESCRIPTIONS = {
         "summary": "Architecture notes, compatibility/playability status, roadmap, friends/invites specification, and pre-release checklists.",
         "layer": "Docs",
     },
+    "cmake": {
+        "title": "CMake Build Modules",
+        "summary": "Toolchain helpers, compiler flags, and build system configuration modules.",
+        "layer": "Build",
+    },
 }
 
+CMAKE_TARGET_TO_MODULE = {
+    "gsr_core": "engine/core",
+    "gsr_formats": "engine/formats",
+    "gsr_physics": "engine/physics",
+    "gsr_rhi": "engine/rhi",
+    "gsr_audio": "engine/audio",
+    "gsr_compat": "engine/compat",
+    "gsr_ai": "engine/ai",
+    "gsr_world": "engine/world",
+    "gsr_net": "engine/net",
+    "gsr_ui": "engine/ui",
+    "gsr_runtime": "engine/runtime",
+    "goldsrc_reborn": "platform/desktop",
+    "goldsrc_reborn_android": "platform/android",
+}
+
+DEFAULT_CMAKE_LAYERS = [
+    {"level": 0, "name": "Foundation", "nodes": ["gsr_core"]},
+    {"level": 1, "name": "Asset Formats", "nodes": ["gsr_formats"]},
+    {"level": 2, "name": "Simulation & Hardware", "nodes": ["gsr_physics", "gsr_rhi", "gsr_audio"]},
+    {"level": 3, "name": "AI & Mod Compat", "nodes": ["gsr_ai", "gsr_compat"]},
+    {"level": 4, "name": "World & Gameplay", "nodes": ["gsr_world"]},
+    {"level": 5, "name": "Networking & UI", "nodes": ["gsr_net", "gsr_ui"]},
+    {"level": 6, "name": "Engine Runtime", "nodes": ["gsr_runtime"]},
+    {"level": 7, "name": "Platform Hosts", "nodes": ["goldsrc_reborn", "goldsrc_reborn_android"]},
+]
+
 FEATURE_TRACES = [
+    {
+        "id": "smart-bots-ai",
+        "title": "Smart Bots Core (gsr_ai) — Perception, NavGraph & Utility AI",
+        "category": "AI & Bots (v0.10.0.1)",
+        "summary": "Shared human-like bot architecture for CS 1.6 and HL1 Deathmatch with sensory memory, A* nav graphs, lead aiming, squad coordination, and personality profiles.",
+        "steps": [
+            {"file": "engine/ai/src/perception.cpp", "symbol": "PerceptionSystem::update", "role": "Tracks visual LOS threats, heard footsteps/gunfire, and decaying threat memory."},
+            {"file": "engine/ai/src/nav_graph.cpp", "symbol": "NavGraph::find_path", "role": "Builds waypoint graphs from BSP geometry and computes A* paths with jump/crouch edges."},
+            {"file": "engine/ai/src/utility_ai.cpp", "symbol": "UtilityScorer::select_best", "role": "Scores competing combat, objective, pickup, and retreat actions via personality weights."},
+            {"file": "engine/ai/src/human_motor.cpp", "symbol": "HumanMotor::step", "role": "Drives smooth spring-damped aim, projectile lead prediction, strafing, and stuck recovery."},
+            {"file": "engine/ai/src/squad_blackboard.cpp", "symbol": "SquadBlackboard", "role": "Coordinates team threat sharing, slot reservations, trade-frags, and DM anti-leader coalitions."},
+            {"file": "engine/ai/src/cs_tactical_adapter.cpp", "symbol": "CsTacticalAdapter", "role": "Translates CS 1.6 economy, C4 bomb sites, and hostage state into tactical bot goals."},
+            {"file": "engine/ai/src/dm_arena_adapter.cpp", "symbol": "DmArenaAdapter", "role": "Selects HL1 weapon/health/armor pickups, ALT-fire modes, and arena combat movement."},
+        ],
+    },
+    {
+        "id": "hl1-weapons-hud",
+        "title": "HL1 11-Weapon Arsenal & 5-Bucket HUD",
+        "category": "Gameplay & UI (v0.10.0.1)",
+        "summary": "Full Half-Life 1 weapon progression across 5 HUD buckets (Melee, Sidearms, Rifles, Heavy/Energy, Explosives) with primary and ALT-fire modes.",
+        "steps": [
+            {"file": "engine/world/include/gsr/world/weapons.hpp", "symbol": "WeaponId & WeaponSpec", "role": "Defines all 11 HL1 weapons (Crowbar, 9mm Handgun/AR, Magnum, Shotgun, Crossbow, RPG, Tau, Gluon, Frag, Satchel, Tripmine, Snark)."},
+            {"file": "engine/world/src/weapons.cpp", "symbol": "WeaponArsenal", "role": "Implements fire rates, spread, reload timings, bucket/slot ordering, and ALT-fire behaviors."},
+            {"file": "engine/world/src/world_simulation.cpp", "symbol": "WorldSimulation::step", "role": "Simulates world weapon pickups, Satchel detonation, Tripmines, Snarks, and projectile impacts."},
+            {"file": "engine/ui/src/hud_renderer.cpp", "symbol": "HudRenderer::draw_weapon_buckets", "role": "Renders the 5-bucket HL1 weapon selection bar, ammo counters, and active weapon highlight."},
+            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::step_simulation", "role": "Wires weapon switching (1-5 / scroll), primary/ALT fire input, viewmodel animations, and 3D sounds."},
+        ],
+    },
     {
         "id": "mp-movement",
         "title": "Multiplayer Movement & High-FPS Physics",
@@ -107,9 +181,9 @@ FEATURE_TRACES = [
         "steps": [
             {"file": "platform/desktop/main.cpp", "symbol": "Win32 / X11 Input Loop", "role": "Captures raw mouse deltas and WASD/Jump/Crouch/Shift keys into MoveCommand."},
             {"file": "engine/physics/src/player_move.cpp", "symbol": "PlayerMove::step", "role": "Runs 100 Hz (10 ms) fixed-step local prediction with GoldSrc friction, air-accel, and swept BSP collision."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::step_simulation (Multiplayer Client Sync)", "role": "Accumulates frame dt in 10 ms slices with transient button latching and calls net_client_.send_user_cmd()."},
+            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::step_simulation", "role": "Accumulates frame dt in 10 ms slices with transient button latching and calls net_client_.send_user_cmd()."},
             {"file": "engine/net/src/client.cpp", "symbol": "NetClient::send_user_cmd", "role": "Encodes UserCmd into UDP packet, stores it in pred_ring_ for replay, and transmits."},
-            {"file": "engine/net/src/server.cpp", "symbol": "NetServer (MsgType::UserCmd)", "role": "Validates burst cap, steps authoritative ClientSlot::move, records lag-comp history, and broadcasts snapshots."},
+            {"file": "engine/net/src/server.cpp", "symbol": "NetServer", "role": "Validates burst cap, steps authoritative ClientSlot::move, records lag-comp history, and broadcasts snapshots."},
             {"file": "engine/net/src/client.cpp", "symbol": "NetClient::reconcile_local_player", "role": "Compares server snapshot vs local state; replays unacked commands if drift > 4u and smooths visual offset."},
         ],
     },
@@ -130,8 +204,9 @@ FEATURE_TRACES = [
         "id": "cs16-bots-round",
         "title": "CS 1.6 Match Loop, Buy Menu & Bots",
         "category": "Gameplay",
-        "summary": "Offline and bot-assisted Counter-Strike 1.6 round timers, economy, C4 planting/defusing, hostages, and bot combat.",
+        "summary": "Offline and bot-assisted Counter-Strike 1.6 round timers, economy, C4 planting/defusing, hostages, and Smart Bot tactical combat.",
         "steps": [
+            {"file": "engine/ai/src/cs_tactical_adapter.cpp", "symbol": "CsTacticalAdapter", "role": "Computes CS 1.6 bot buy plans, bomb site rotations, defuse priorities, and fire discipline."},
             {"file": "engine/world/src/cs_match.cpp", "symbol": "CsMatchSystem::step_bots", "role": "Drives bot navigation, enemy targeting, gunfire, reload, and death/respawn timers."},
             {"file": "engine/world/src/cs_match.cpp", "symbol": "CsMatchSystem::raycast_hit_bot_or_hostage", "role": "Performs hitscan ray vs bot/hostage hitboxes (including 2x headshot multiplier and friendly-fire rules)."},
             {"file": "engine/world/src/mod_weapons.cpp", "symbol": "CsWeaponArsenal", "role": "Handles CS 1.6 weapon stats, recoil, spread, buy prices, and ammo."},
@@ -156,10 +231,10 @@ FEATURE_TRACES = [
         "category": "Platform & Social",
         "summary": "How the 4-tab Desktop Launcher detects Steam games, manages persistent identity/friends, and encodes GSR invite codes.",
         "steps": [
-            {"file": "platform/desktop/main.cpp", "symbol": "Desktop Launcher UI (Library / Friends / Graphics / Bug Report)", "role": "Renders the dark-slate native launcher tabs, Steam auto-detect, and F10 bug report link."},
-            {"file": "engine/net/src/friends.cpp", "symbol": "RelayFriendService & encode/decode_invite_code", "role": "Persists gsr_identity.json & gsr_friends.json and encodes/decodes Crockford Base32 GSR-XXXX-XXXX-XXXXX codes."},
-            {"file": "tools/gsr_relay.cpp", "symbol": "gsr_relay UDP Server", "role": "Lightweight relay for online presence heartbeats, friend requests, and lobby invite routing."},
-            {"file": "engine/ui/src/multiplayer_dialogs.cpp", "symbol": "Create Server / Find Servers / Friends VGUI2 Dialogs", "role": "In-game classic CS 1.6 dialogs wired to NetServer, NetClient, and Friends."},
+            {"file": "platform/desktop/main.cpp", "symbol": "Desktop Launcher UI", "role": "Renders the dark-slate native launcher tabs, Steam auto-detect, and F10 bug report link."},
+            {"file": "engine/net/src/friends.cpp", "symbol": "RelayFriendService", "role": "Persists gsr_identity.json & gsr_friends.json and encodes/decodes Crockford Base32 GSR-XXXX-XXXX-XXXXX codes."},
+            {"file": "tools/gsr_relay.cpp", "symbol": "gsr_relay", "role": "Lightweight relay for online presence heartbeats, friend requests, and lobby invite routing."},
+            {"file": "engine/ui/src/multiplayer_dialogs.cpp", "symbol": "MultiplayerDialogs", "role": "In-game classic CS 1.6 Create Server / Find Servers / Friends dialogs wired to NetServer, NetClient, and Friends."},
         ],
     },
     {
@@ -168,7 +243,7 @@ FEATURE_TRACES = [
         "category": "Graphics",
         "summary": "How one engine frame renders across Windows DirectX 12, Vulkan (Windows/Linux/Android), and Apple Metal.",
         "steps": [
-            {"file": "engine/rhi/include/gsr/rhi/device.hpp", "symbol": "gsr::rhi::Device", "role": "Abstract RHI interface for uploading BSP worlds, dynamic entities, viewmodels, and HUD quads."},
+            {"file": "engine/rhi/include/gsr/rhi/rhi_device.hpp", "symbol": "gsr::rhi::RhiDevice", "role": "Abstract RHI interface for uploading BSP worlds, dynamic entities, viewmodels, and HUD quads."},
             {"file": "engine/rhi/src/rhi_factory.cpp", "symbol": "create_rhi_device", "role": "Selects DX12, Vulkan, Metal, or Null based on r_backend cvar and platform support."},
             {"file": "engine/rhi/src/dx12/dx12_device.cpp", "symbol": "Dx12Device", "role": "Native Windows DirectX 12 renderer with DXGI 1.6 flip-model tearing and GPU mipmaps."},
             {"file": "engine/rhi/src/vulkan/vk_device.cpp", "symbol": "VulkanDevice", "role": "Cross-platform Vulkan renderer (Windows, Linux, Android) with unified-memory fast path."},
@@ -178,12 +253,16 @@ FEATURE_TRACES = [
 ]
 
 FUNC_RE = re.compile(
-    r"^(?:static\s+|inline\s+|constexpr\s+|virtual\s+)?"
+    r"^(?:static\s+|inline\s+|constexpr\s+|virtual\s+|explicit\s+)?"
     r"(?:[\w:<>,*&\[\]\s]+?)\s+"
     r"((?:[A-Za-z_]\w*::)?[A-Za-z_~]\w*)\s*\([^;{]*\)\s*(?:const\s*)?(?:noexcept\s*)?(?:override\s*)?\{\s*$"
 )
 
-SECTION_COMMENT_RE = re.compile(r"^\s*//\s*(?:===|---|\d+\.\s+|v0\.\d+|[A-Z][A-Za-z0-9 /&-]{4,})")
+NON_FUNC_NAMES = {
+    "if", "for", "while", "switch", "catch", "else", "namespace",
+    "return", "co_return", "sizeof", "alignof", "decltype", "throw",
+    "struct", "class", "enum", "typedef", "using",
+}
 
 
 def classify_module(rel: Path) -> str:
@@ -195,30 +274,107 @@ def classify_module(rel: Path) -> str:
     return parts[0] if len(parts) > 1 else "(root)"
 
 
+def _strip_comments_for_scan(lines):
+    """Return a list of lines with block comments (/* ... */) blanked out for clean symbol scanning."""
+    cleaned = []
+    in_block = False
+    for ln in lines:
+        out = []
+        i = 0
+        n = len(ln)
+        while i < n:
+            if in_block:
+                if ln[i:i + 2] == "*/":
+                    in_block = False
+                    i += 2
+                else:
+                    i += 1
+            else:
+                if ln[i:i + 2] == "/*":
+                    in_block = True
+                    i += 2
+                elif ln[i:i + 2] == "//":
+                    break
+                else:
+                    out.append(ln[i])
+                    i += 1
+        cleaned.append("".join(out))
+    return cleaned
+
+
+def _extract_doc_comment(lines, idx_1based):
+    """Look 1-3 lines above a function for //, ///, or */ doc comments."""
+    for back in (1, 2, 3):
+        pos = idx_1based - 1 - back
+        if pos < 0:
+            break
+        prev = lines[pos].strip()
+        if not prev:
+            continue
+        if prev.startswith("//"):
+            return prev.lstrip("/ ").strip()[:140]
+        if prev.endswith("*/"):
+            txt = prev.rstrip("*/ ").lstrip("/* ").strip()
+            if txt:
+                return txt[:140]
+        break
+    return ""
+
+
 def extract_outline(lines):
-    """Extract functions and major section comments with line spans for X-Ray file reading."""
+    """Extract C++/Kotlin function definitions (single-line and multi-line signatures) with line spans."""
+    cleaned = _strip_comments_for_scan(lines)
     symbols = []
-    for idx, ln in enumerate(lines, 1):
+    n = len(cleaned)
+    i = 0
+    while i < n:
+        ln = cleaned[i]
         stripped = ln.strip()
         if not stripped or stripped.startswith("#"):
+            i += 1
             continue
+
+        # Try single-line match first
         m = FUNC_RE.match(ln)
         if m:
             name = m.group(1)
-            if name in {"if", "for", "while", "switch", "catch", "else", "namespace"}:
+            if name not in NON_FUNC_NAMES:
+                symbols.append({
+                    "name": name,
+                    "line": i + 1,
+                    "doc": _extract_doc_comment(lines, i + 1),
+                })
+            i += 1
+            continue
+
+        # Try multi-line signature (e.g. wrapped parameter list up to 5 lines)
+        if "(" in stripped and ";" not in stripped and "{" not in stripped and not stripped.startswith(("if ", "if(", "for ", "for(", "while ", "while(", "switch ", "switch(")):
+            combined = ln
+            matched = False
+            for extra in range(1, 5):
+                if i + extra >= n:
+                    break
+                nxt = cleaned[i + extra].strip()
+                if not nxt or ";" in nxt:
+                    break
+                combined = combined.rstrip() + " " + nxt
+                if "{" in nxt:
+                    m2 = FUNC_RE.match(combined)
+                    if m2 and m2.group(1) not in NON_FUNC_NAMES:
+                        symbols.append({
+                            "name": m2.group(1),
+                            "line": i + 1,
+                            "doc": _extract_doc_comment(lines, i + 1),
+                        })
+                        i += extra + 1
+                        matched = True
+                    break
+            if matched:
                 continue
-            # Look 1-2 lines above for a doc comment
-            doc = ""
-            for back in (1, 2):
-                if idx - 1 - back >= 0:
-                    prev = lines[idx - 1 - back].strip()
-                    if prev.startswith("//"):
-                        doc = prev.lstrip("/ ").strip()
-                        break
-            symbols.append({"name": name, "line": idx, "doc": doc[:140]})
-    # Compute approximate line spans
-    for i, sym in enumerate(symbols):
-        next_line = symbols[i + 1]["line"] - 1 if i + 1 < len(symbols) else len(lines)
+        i += 1
+
+    for idx, sym in enumerate(symbols):
+        next_line = symbols[idx + 1]["line"] - 1 if idx + 1 < len(symbols) else len(lines)
         sym["span"] = max(1, next_line - sym["line"] + 1)
     return symbols
 
@@ -226,11 +382,46 @@ def extract_outline(lines):
 def extract_includes(lines):
     incs = set()
     for ln in lines:
-        if ln.startswith("#include"):
-            m = re.search(r'"gsr/([^/]+)/', ln)
+        s = ln.lstrip()
+        if s.startswith("#include"):
+            m = re.search(r'"gsr/([^/]+)/', s)
             if m:
                 incs.add(f"engine/{m.group(1)}")
     return sorted(incs)
+
+
+def extract_cmake_graph(repo: Path):
+    """Parse CMakeLists.txt for gsr_* and platform target dependencies."""
+    cmake_path = repo / "CMakeLists.txt"
+    edges = defaultdict(set)
+    if cmake_path.exists():
+        text = cmake_path.read_text(errors="ignore")
+        for m in re.finditer(r"target_link_libraries\(\s*([A-Za-z0-9_]+)\s+([^)]+)\)", text, re.DOTALL):
+            target = m.group(1)
+            if target not in CMAKE_TARGET_TO_MODULE:
+                continue
+            tokens = re.findall(r"\b[A-Za-z0-9_]+\b", m.group(2))
+            for tok in tokens:
+                if tok in CMAKE_TARGET_TO_MODULE and tok != target:
+                    edges[target].add(tok)
+
+    nodes = []
+    rev_edges = defaultdict(set)
+    for t, deps in edges.items():
+        for d in deps:
+            rev_edges[d].add(t)
+
+    for layer in DEFAULT_CMAKE_LAYERS:
+        for node_id in layer["nodes"]:
+            nodes.append({
+                "id": node_id,
+                "module": CMAKE_TARGET_TO_MODULE.get(node_id, node_id),
+                "level": layer["level"],
+                "layer": layer["name"],
+                "depends_on": sorted(edges.get(node_id, set())),
+                "used_by": sorted(rev_edges.get(node_id, set())),
+            })
+    return {"layers": DEFAULT_CMAKE_LAYERS, "nodes": nodes}
 
 
 def collect_releases(repo: Path):
@@ -245,7 +436,7 @@ def collect_releases(repo: Path):
         return releases
 
     tag_list = []
-    for row in tags_raw[:12]:
+    for row in tags_raw[:20]:
         parts = row.split("|", 2)
         if len(parts) == 3:
             tag_list.append((parts[0], parts[1], parts[2]))
@@ -313,7 +504,8 @@ def main():
         for fname in sorted(files):
             p = Path(root) / fname
             rel = p.relative_to(repo)
-            if p.suffix.lower() not in SOURCE_EXTS and fname != "CMakeLists.txt":
+            ext = p.suffix.lower()
+            if ext not in SOURCE_EXTS and fname != "CMakeLists.txt":
                 continue
             try:
                 lines = p.read_text(errors="ignore").splitlines()
@@ -321,7 +513,7 @@ def main():
                 continue
             mod = classify_module(rel)
             loc = len(lines)
-            is_code = p.suffix.lower() in {".cpp", ".hpp", ".h", ".c", ".mm", ".kt"}
+            is_code = ext in CODE_EXTS
             symbols = extract_outline(lines) if is_code else []
             deps = extract_includes(lines) if is_code else []
 
@@ -329,9 +521,9 @@ def main():
                 "path": str(rel).replace("\\", "/"),
                 "module": mod,
                 "lines": loc,
-                "ext": p.suffix.lower() or "cmake",
+                "ext": ext or "cmake",
                 "symbol_count": len(symbols),
-                "symbols": symbols[:120],
+                "symbols": symbols[:150],
                 "deps": deps,
             }
             source_map[file_entry["path"]] = "\n".join(lines)
@@ -342,7 +534,6 @@ def main():
                 if d != mod:
                     modules[mod]["deps"].add(d)
 
-    # Build reverse dependencies
     used_by = defaultdict(set)
     for mod, info in modules.items():
         for d in info["deps"]:
@@ -383,6 +574,7 @@ def main():
             "modules": len(module_list),
             "symbols": sum(f["symbol_count"] for f in all_files),
         },
+        "cmake_graph": extract_cmake_graph(repo),
         "modules": module_list,
         "hotspots": [{"path": f["path"], "module": f["module"], "lines": f["lines"], "symbol_count": f["symbol_count"]} for f in hotspots],
         "files": all_files,
