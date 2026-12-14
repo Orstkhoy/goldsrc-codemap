@@ -16,12 +16,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SOURCE_EXTS = {
-    ".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java",
+    ".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java", ".rs",
     ".glsl", ".hlsl", ".metal", ".vert", ".frag", ".comp", ".geom", ".tesc", ".tese",
-    ".cmake", ".kts", ".xml", ".properties", ".gradle", ".json",
+    ".cmake", ".kts", ".xml", ".properties", ".gradle", ".json", ".toml",
     ".md", ".yml", ".yaml", ".sh", ".ps1", ".bat",
 }
-CODE_EXTS = {".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java"}
+CODE_EXTS = {".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java", ".rs"}
 SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_modules", "bug_reports"}
 
 MODULE_DESCRIPTIONS = {
@@ -85,6 +85,10 @@ MODULE_DESCRIPTIONS = {
         "summary": "Vertex and fragment/pixel shaders for BSP world geometry, translucent surfaces, skyboxes, sprites, and 2D HUD rendering.",
         "layer": "Graphics",
     },
+    "platform/windows": {
+        "title": "Windows Rust Launcher (eframe + Direct FFI)",
+        "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, UDP A2S_INFO server browser, and Safe Mode recovery.",
+    },
     "platform/desktop": {
         "title": "Desktop Launcher & Windowing (Win32 / X11 / Cocoa)",
         "summary": "Native 4-tab dark-slate Launcher (Library, Friends, Graphics, Bug Report), Steam Half-Life auto-detection, window/input loops for Windows, Linux X11, and macOS Cocoa.",
@@ -130,6 +134,7 @@ CMAKE_TARGET_TO_MODULE = {
     "gsr_ui": "engine/ui",
     "gsr_runtime": "engine/runtime",
     "goldsrc_reborn": "platform/desktop",
+    "gsr_engine_ffi": "engine/runtime",
     "goldsrc_reborn_android": "platform/android",
 }
 
