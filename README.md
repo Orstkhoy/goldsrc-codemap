@@ -1,15 +1,14 @@
 # GoldSrc CodeMap
 
-Interactive, zero-dependency **Architecture & Code Explorer** built for reading and understanding `Orstkhoy/goldsrc-reborn` (`v0.10.0.1`) at a glance.
+Interactive, zero-dependency **Architecture & Code Explorer** built for reading and understanding `Orstkhoy/goldsrc-reborn` (`v0.10.3` + modularized `v0.10.4` `main`) at a glance.
 
 ## Features
 - **Architecture & CMake Dependency Layer Explorer:** Interactive visualization of the strict acyclic CMake dependency graph (`gsr_core` → `gsr_formats` → `gsr_physics` / `gsr_rhi` / `gsr_audio` → `gsr_ai` / `gsr_compat` → `gsr_world` → `gsr_net` / `gsr_ui` → `gsr_runtime` → `platform/`). Click any target node to highlight upstream dependencies and downstream consumers and filter module cards.
-- **File X-Ray & Syntax-Highlighted Code Preview:** Inspect any file's function outline, line numbers, relative symbol sizes, and module dependencies. Includes line-numbered C++/Kotlin/GLSL/HLSL syntax highlighting, search match highlighting, a **Full File / Context (±16L)** toggle, and a **Copy Snippet** button.
-- **Feature-to-Code Tracer:** Step-by-step traces for core systems including `v0.10.0.1` **Smart Bots Core (`gsr_ai`)**, **HL1 11-Weapon Arsenal & 5-Bucket HUD**, Multiplayer Movement & High-FPS Physics, CS 1.6 & HL1 Remote Player Rendering, CS 1.6 Match Loop, HL1 World Entities, Desktop Launcher/Friends, and Multi-Backend RHI.
-- **Release Diff Explorer:** Browse tagged releases, commits, and touched files.
-- **Bookmarks / Pinned Files:** Pin frequently visited files in File X-Ray; persisted in `localStorage` for quick sidebar access.
-- **URL Hash Deep-Linking:** Shareable `#tab=...&file=...&line=...&q=...&module=...` state with a one-click **Copy Link** button.
-- **Full-Text Search & Keyboard Shortcuts:** Press `/` to focus global search across file paths, functions, feature traces, and code lines; use `↑`/`↓` + `Enter` to jump to results, and `Esc` to clear.
+- **File X-Ray & Syntax-Highlighted Code Preview:** Inspect any file's function outline, line numbers, relative symbol sizes, and module dependencies across C++20, Objective-C++, Rust, Kotlin, and GLSL/HLSL/MSL shaders. Includes search match highlighting, a **Full File / Context (±16L)** toggle, and a **Copy Snippet** button.
+- **Feature-to-Code Tracer:** Step-by-step traces for core systems including `v0.10.4` **GoldSrc VFS, Flagged CVars, `Cbuf`/`wait` & Live Keybinds**, **Studio MDL v10 Hitboxes/Controllers & BSP30 64-Lightstyles/`R_LightPoint`**, **Smart Bots Core (`gsr_ai`) & Live AI Debug Studio**, **CS 1.6 Match Loop & Modular Bot Locomotion/Combat**, **HL1 11-Weapon Arsenal & 5-Bucket HUD**, **Multiplayer 100 Hz Physics & Lag-Comp Netcode**, **Platform Launchers & Direct FFI**, and **Modular Multi-Backend RHI (Vulkan / DirectX 12 / Metal)**.
+- **Release Diff Explorer:** Browse `Unreleased` commits on `main` alongside every tagged release (`v0.10.3` and earlier), their commits, and touched files.
+- **Codebase Health & Size Hotspots:** Live leaderboard of the largest files across all modules after the 23-monolith decomposition (`PR #67`, all `.cpp`/`.mm` files `<= 1,347` lines).
+- **Bookmarks, Deep-Linking & Global Search:** Pin frequently visited files in `localStorage`, copy `#tab=...&file=...&line=...` links, and press `/` for instant full-text search across every file, symbol, and code line.
 
 ## Quick Start (1-Click Offline)
 1. Clone this repository.
