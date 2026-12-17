@@ -22,37 +22,37 @@ SOURCE_EXTS = {
     ".md", ".yml", ".yaml", ".sh", ".ps1", ".bat",
 }
 CODE_EXTS = {".cpp", ".hpp", ".h", ".c", ".mm", ".m", ".kt", ".java", ".rs"}
-SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_modules", "bug_reports"}
+SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_modules", "bug_reports", "target"}
 
 MODULE_DESCRIPTIONS = {
     "engine/runtime": {
         "title": "Engine Runtime & Main Loop",
-        "summary": "Central orchestrator tying together input, fixed-step physics, world simulation, CS 1.6 match state, Smart Bots AI, multiplayer client/server sync, audio, 5-bucket HUD, and RHI frame submission.",
+        "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_ai_studio, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
         "layer": "Core Runtime",
     },
     "engine/rhi": {
         "title": "Render Hardware Interface (RHI)",
-        "summary": "Multi-backend GPU abstraction with native Vulkan, DirectX 12, Apple Metal, and headless Null implementations for BSP worlds, lightmaps, dynamic MDL entities, viewmodels, and 2D UI.",
+        "summary": "Strictly isolated multi-backend GPU abstraction split into cohesive device, pipeline, resource, upload, and frame-recording modules across Vulkan (volk), DirectX 12, Apple Metal (ARC), and headless Null.",
         "layer": "Graphics",
     },
     "engine/world": {
         "title": "World Simulation, Weapons & CS 1.6 Match",
-        "summary": "Interactive BSP brush entities (doors, buttons, trams, trigger_hurt, multi_manager), 11 HL1 weapons (Crowbar to Gluon Gun/Satchel/Snark), CS 1.6 weapon arsenal, projectiles, round/economy/C4/hostage logic.",
+        "summary": "Modularized BSP brush/trigger/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers), 11 HL1 weapons, CS 1.6 arsenal (mod_weapons_cstrike), and CS/DM match & bot systems.",
         "layer": "Gameplay",
     },
     "engine/ai": {
         "title": "Smart Bots Core (gsr_ai)",
-        "summary": "Shared AI core powering CS 1.6 and HL1 Deathmatch bots: NavGraph pathfinding, sensory PerceptionSystem, HumanMotor look/lead-aim, UtilityAI, SquadBlackboard, personalities, and tactical/arena adapters.",
+        "summary": "Shared C++20 AI core powering CS 1.6 and HL1 Deathmatch bots: BSP NavGraph builder & query solver (nav_graph, nav_graph_query), sensory PerceptionSystem, HumanMotor aim/locomotion, UtilityBrain, SquadBlackboard, and tactical/arena adapters.",
         "layer": "AI",
     },
     "engine/net": {
         "title": "Multiplayer Netcode, Server Browser & Friends",
-        "summary": "Authoritative UDP NetServer and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
+        "summary": "Authoritative UDP NetServer (server, server_gameplay) and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
         "layer": "Networking",
     },
     "engine/formats": {
-        "title": "GoldSrc Asset Parsers (BSP30, MDL10, WAD3, SPR)",
-        "summary": "Clean-room binary parsers for Valve BSP30 maps, StudioMDL v10 skeletal models (including chrome sphere-mapping), WAD3 texture archives, SPR sprites, TGA skyboxes, and VGUI resources.",
+        "title": "GoldSrc Asset Parsers (BSP30, MDL10, WAD3, SPR, Aux)",
+        "summary": "Clean-room parsers for BSP30 (parse, world mesh, 64-lightstyles/R_LightPoint, PVS), StudioMDL v10 (geometry, animations, per-bone OBB hitboxes, controllers, bodygroups, skin families), WAD3 (MIPTEX/QPIC/FONT/decals), SPR, TGA, and materials.txt/titles.txt/skill.cfg.",
         "layer": "Assets",
     },
     "engine/physics": {
@@ -62,7 +62,7 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/ui": {
         "title": "HUD Renderer & VGUI2 Multiplayer Dialogs",
-        "summary": "Crisp anti-aliased stroke font atlas, 5-bucket HL1 weapon HUD, CS 1.6 HUD, buy menu, scoreboard, net_graph, and classic tabbed Create Server / Find Servers / Friends VGUI2 dialogs.",
+        "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs) for 5-bucket HL1 weapon HUD, CS 1.6 HUD/radar/buy menu/scoreboard, console overlay, and tabbed VGUI2 dialogs.",
         "layer": "UI",
     },
     "engine/audio": {
@@ -72,47 +72,47 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/compat": {
         "title": "GoldSrc Mod Compatibility Bridges",
-        "summary": "Client/server ABI bridge scaffolding for Half-Life 1 and Counter-Strike 1.6 mod conventions and cvar/command compatibility.",
+        "summary": "Isolated C-ABI client/server bridge (enginefuncs_t, cl_enginefunc_t) for Half-Life 1 and Counter-Strike 1.6 game shared libraries.",
         "layer": "Compatibility",
     },
     "engine/core": {
-        "title": "Core Utilities (VFS, CVars, Jobs, Logging)",
-        "summary": "Foundational types, virtual filesystem (mod overlay + PAK/loose files), console cvar/command registry, thread pool job system, and structured logging.",
+        "title": "Core Utilities (VFS, CVars/Cbuf, Math, Jobs, Logging)",
+        "summary": "GoldSrc math (Mat3x4, Quaternion, angle_vectors_goldsrc, box_on_plane_side), full VFS search chain (_downloads/_addon/_hd/platform/.pak/SAF), flagged/bounded CVars + Cbuf/wait command queue, job system, and logging.",
         "layer": "Foundation",
     },
     "shaders": {
-        "title": "GPU Shaders (GLSL / HLSL)",
-        "summary": "Vertex and fragment/pixel shaders for BSP world geometry, translucent surfaces, skyboxes, sprites, and 2D HUD rendering.",
+        "title": "GPU Shaders (GLSL 450 -> SPIR-V)",
+        "summary": "GLSL 450 vertex and fragment shaders compiled to embedded SPIR-V headers (with matching HLSL/MSL pipelines in engine/rhi) for opaque/alpha-test/translucent BSP, skybox, sprites, and 2D HUD.",
         "layer": "Graphics",
     },
     "platform/windows": {
         "title": "Windows Rust Launcher (eframe + Direct FFI)",
-        "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, UDP A2S_INFO server browser, and Safe Mode recovery.",
+        "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, live AI Debug Studio, UDP A2S_INFO server browser, and Safe Mode recovery.",
         "layer": "Platform",
     },
     "platform/desktop": {
-        "title": "Desktop Launcher & Windowing (Win32 / X11 / Cocoa)",
-        "summary": "Native 4-tab dark-slate Launcher (Library, Friends, Graphics, Bug Report), Steam Half-Life auto-detection, window/input loops for Windows, Linux X11, and macOS Cocoa.",
+        "title": "Desktop Hosts & Menus (Win32 / X11 / macOS Cocoa)",
+        "summary": "Modularized native desktop hosts (main, desktop_menu, desktop_menu_actions, platform_win32, platform_x11, main_macos, macos_menu) with raw mouse input, live keybind routing, and built-in launcher.",
         "layer": "Platform",
     },
     "platform/android": {
         "title": "Android Jetpack Compose Launcher & Touch Controls",
-        "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
+        "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan pre-rotated surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
         "layer": "Platform",
     },
     "tests": {
         "title": "Automated Regression & Unit Test Suite",
-        "summary": "Fast (<1s) C++20 CTest suite verifying BSP/MDL parsing, physics parity, Smart Bots AI, CS 1.6 & HL1 DM gameplay rules, multiplayer netcode, and hotfix regressions.",
+        "summary": "8 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
         "layer": "Quality",
     },
     "tools": {
-        "title": "Standalone Tools (gsr_relay, Test Map Exporter)",
-        "summary": "Zero-dependency self-hostable UDP relay & friends presence server (gsr_relay) and synthetic BSP test map generator.",
+        "title": "Build, Hygiene & Standalone Tools",
+        "summary": "CI preflight gate (preflight.py), C++/Rust FFI ABI checker (check_ffi_abi.py), lockstep version bumper (bump_version.py), self-hostable UDP relay (gsr_relay), and synthetic BSP exporter.",
         "layer": "Tools",
     },
     "docs": {
         "title": "Project Documentation",
-        "summary": "Architecture notes, compatibility/playability status, roadmap, friends/invites specification, and pre-release checklists.",
+        "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
         "layer": "Docs",
     },
     "cmake": {
@@ -152,122 +152,166 @@ DEFAULT_CMAKE_LAYERS = [
 
 FEATURE_TRACES = [
     {
+        "id": "v0104-spine-vfs-cvar-binds",
+        "title": "GoldSrc VFS Search Chain, Flagged CVars, Cbuf/wait & Live Keybinds",
+        "category": "Engine Spine (v0.10.4)",
+        "summary": "Authentic GoldSrc directory/.pak priority mounting, FCVAR_* flags with numeric bounds, frame-queued Cbuf execution with wait, and live bind/+action hold routing.",
+        "steps": [
+            {"file": "engine/core/src/vfs.cpp", "symbol": "Vfs::mount_goldsrc_search_chain", "role": "Mounts <mod>_downloads, <mod>_addon, <mod>_hd, <mod>, fallback mod (valve), and platform loose + pak0..pakN archives in priority order."},
+            {"file": "engine/core/src/cvar.cpp", "symbol": "Console::register_cvar_bounded", "role": "Registers CVars with FCVAR_ARCHIVE/SERVER/CHEAT/PROTECTED flags, numeric min/max clamping, and Cbuf command queueing."},
+            {"file": "engine/runtime/src/engine_commands.cpp", "symbol": "Engine::register_default_cvars_and_commands", "role": "Wires GoldSrc console commands, exec, alias, wait, map switching, and config persistence."},
+            {"file": "engine/runtime/src/engine_keybinds.cpp", "symbol": "Engine::handle_key_event", "role": "Routes physical key & mouse wheel events through live bind tables, +/- hold actions, and config.cfg serialization."},
+        ],
+    },
+    {
+        "id": "v0104-studio-bsp-formats",
+        "title": "Studio MDL v10 Hitboxes/Controllers, BSP30 64-Lightstyles & Aux Formats",
+        "category": "Formats & Assets (v0.10.4)",
+        "summary": "Per-bone Studio OBB hitboxes, bone controllers/attachments/bodygroups, 4-layer dynamic BSP30 lightmaps + R_LightPoint, WAD3 QPIC/FONT, and materials.txt/titles.txt/skill.cfg.",
+        "steps": [
+            {"file": "engine/formats/src/mdl10.cpp", "symbol": "parse_mdl10", "role": "Parses StudioMDL v10 headers, bones, hitboxes (mstudiobbox_t), bone controllers, attachments, bodyparts, and skin families."},
+            {"file": "engine/formats/src/mdl10_anim.cpp", "symbol": "raycast_mdl10_hitboxes_goldsrc", "role": "Evaluates skeletal poses with controller deltas and intersects rays against per-bone OBB hitboxes with GoldSrc hitgroup multipliers."},
+            {"file": "engine/formats/src/bsp30_lighting.cpp", "symbol": "sample_bsp30_light_point_goldsrc", "role": "Restages 4-layer 0..63 animated lightstyle blocks and samples recursive R_LightPoint ambient + direct world lighting."},
+            {"file": "engine/formats/src/wad3.cpp", "symbol": "decode_goldsrc_qpic", "role": "Decodes WAD3 MIPTEX (0x43), QPIC HUD icons (0x42), bitmap qfont_t fonts (0x46), and index-alpha decals.wad lumps."},
+            {"file": "engine/formats/src/goldsrc_aux.cpp", "symbol": "MaterialSurfaceMap::load_materials_txt", "role": "Parses sound/materials.txt texture-to-surface mappings alongside titles.txt HUD messages and skill.cfg difficulty tables."},
+        ],
+    },
+    {
         "id": "smart-bots-ai",
         "title": "Smart Bots Core (gsr_ai) — Perception, NavGraph & Utility AI",
-        "category": "AI & Bots (v0.10.0.1)",
+        "category": "AI & Bots",
         "summary": "Shared human-like bot architecture for CS 1.6 and HL1 Deathmatch with sensory memory, A* nav graphs, lead aiming, squad coordination, and personality profiles.",
         "steps": [
-            {"file": "engine/ai/src/perception.cpp", "symbol": "PerceptionSystem::update", "role": "Tracks visual LOS threats, heard footsteps/gunfire, and decaying threat memory."},
-            {"file": "engine/ai/src/nav_graph.cpp", "symbol": "NavGraph::find_path", "role": "Builds waypoint graphs from BSP geometry and computes A* paths with jump/crouch edges."},
-            {"file": "engine/ai/src/utility_ai.cpp", "symbol": "UtilityScorer::select_best", "role": "Scores competing combat, objective, pickup, and retreat actions via personality weights."},
-            {"file": "engine/ai/src/human_motor.cpp", "symbol": "HumanMotor::step", "role": "Drives smooth spring-damped aim, projectile lead prediction, strafing, and stuck recovery."},
-            {"file": "engine/ai/src/squad_blackboard.cpp", "symbol": "SquadBlackboard", "role": "Coordinates team threat sharing, slot reservations, trade-frags, and DM anti-leader coalitions."},
-            {"file": "engine/ai/src/cs_tactical_adapter.cpp", "symbol": "CsTacticalAdapter", "role": "Translates CS 1.6 economy, C4 bomb sites, and hostage state into tactical bot goals."},
-            {"file": "engine/ai/src/dm_arena_adapter.cpp", "symbol": "DmArenaAdapter", "role": "Selects HL1 weapon/health/armor pickups, ALT-fire modes, and arena combat movement."},
+            {"file": "engine/ai/src/perception.cpp", "symbol": "PerceptionSystem::update_vision", "role": "Tracks visual LOS threats, smoke attenuation, heard footsteps/gunfire, and decaying threat memory."},
+            {"file": "engine/ai/src/nav_graph.cpp", "symbol": "NavGraph::build_from_bsp", "role": "Samples indoor/outdoor BSP floors, walkable glass, vents, ladders, doors, and jump/crouch links into a tactical waypoint graph."},
+            {"file": "engine/ai/src/nav_graph_query.cpp", "symbol": "NavGraph::find_path", "role": "Solves hazard- and danger-weighted A* paths with edge flags for crouch, jump, ladder, door, and breakable traversal."},
+            {"file": "engine/ai/src/utility_ai.cpp", "symbol": "UtilityBrain::evaluate", "role": "Scores competing combat, objective, scavenging, and retreat actions via response curves and personality weights."},
+            {"file": "engine/ai/src/human_motor.cpp", "symbol": "HumanMotor::step_aim", "role": "Drives smooth spring-damped aim, projectile lead prediction, counter-strafing, and stuck watchdogs."},
+            {"file": "engine/ai/src/squad_blackboard.cpp", "symbol": "SquadBlackboard::report_threat", "role": "Coordinates team threat sharing, slot reservations, trade-frags, cleared sectors, and DM anti-leader coalitions."},
+            {"file": "engine/runtime/src/engine_ai_studio.cpp", "symbol": "Engine::export_ai_studio_snapshot", "role": "Streams live bot utility scores, nav paths, confidence, and free/follow camera controls to the AI Debug Studio."},
+        ],
+    },
+    {
+        "id": "cs16-bots-round",
+        "title": "CS 1.6 Match Loop, Tactical Bot Combat & Locomotion",
+        "category": "Gameplay & AI",
+        "summary": "Modular Counter-Strike 1.6 & HL1 DM bot simulation split across perception/utility decisions, hitscan/projectile combat, and A* obstacle-steering locomotion.",
+        "steps": [
+            {"file": "engine/ai/src/cs_tactical_adapter.cpp", "symbol": "evaluate_cs_fire_discipline", "role": "Computes CS 1.6 bot buy plans, bomb site rotations, defuse priorities, and tap/burst/spray fire discipline."},
+            {"file": "engine/world/src/cs_match_bots.cpp", "symbol": "CsMatchSystem::step_bots", "role": "Steps per-bot perception, squad blackboard sync, scavenging, satchel traps, and weapon firing."},
+            {"file": "engine/world/src/cs_match_bot_locomotion.cpp", "symbol": "CsMatchSystem::step_bot_locomotion", "role": "Executes A* waypoint traversal, proactive Hull-3 vent crouching, ladder climbing, 4-ray obstacle steering, and unstuck recovery."},
+            {"file": "engine/world/src/cs_match_bot_combat.cpp", "symbol": "CsMatchSystem::raycast_hit_bot_or_hostage", "role": "Performs hitscan ray vs bot/hostage hitboxes, damage/armor application, gear drops, and kill-feed emission."},
+            {"file": "engine/world/src/mod_weapons_cstrike.cpp", "symbol": "build_cstrike_weapon_catalog", "role": "Registers CS 1.6 pistols, shotguns, SMGs, rifles, snipers, machine gun, buy prices, recoil, and armor penetration."},
+            {"file": "engine/runtime/src/engine_combat.cpp", "symbol": "Engine::apply_cs_match_events", "role": "Turns bot gunfire, hits, kills, C4 beeps, and round events into 3D audio, killfeed entries, and HUD updates."},
         ],
     },
     {
         "id": "hl1-weapons-hud",
-        "title": "HL1 11-Weapon Arsenal & 5-Bucket HUD",
-        "category": "Gameplay & UI (v0.10.0.1)",
+        "title": "HL1 11-Weapon Arsenal & 5-Bucket GoldSrc HUD",
+        "category": "Gameplay & UI",
         "summary": "Full Half-Life 1 weapon progression across 5 HUD buckets (Melee, Sidearms, Rifles, Heavy/Energy, Explosives) with primary and ALT-fire modes.",
         "steps": [
-            {"file": "engine/world/include/gsr/world/weapons.hpp", "symbol": "WeaponId & WeaponSpec", "role": "Defines all 11 HL1 weapons (Crowbar, 9mm Handgun/AR, Magnum, Shotgun, Crossbow, RPG, Tau, Gluon, Frag, Satchel, Tripmine, Snark)."},
-            {"file": "engine/world/src/weapons.cpp", "symbol": "WeaponArsenal", "role": "Implements fire rates, spread, reload timings, bucket/slot ordering, and ALT-fire behaviors."},
-            {"file": "engine/world/src/world_simulation.cpp", "symbol": "WorldSimulation::step", "role": "Simulates world weapon pickups, Satchel detonation, Tripmines, Snarks, and projectile impacts."},
-            {"file": "engine/ui/src/hud_renderer.cpp", "symbol": "HudRenderer::draw_weapon_buckets", "role": "Renders the 5-bucket HL1 weapon selection bar, ammo counters, and active weapon highlight."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::step_simulation", "role": "Wires weapon switching (1-5 / scroll), primary/ALT fire input, viewmodel animations, and 3D sounds."},
+            {"file": "engine/world/include/gsr/world/weapons.hpp", "symbol": "WeaponId", "role": "Defines all HL1 weapons (Crowbar, 9mm Handgun/AR, .357, Shotgun, Crossbow, RPG, Tau, Gluon, Frag, Satchel, Tripmine, Snark)."},
+            {"file": "engine/world/src/weapons.cpp", "symbol": "WeaponArsenal::select_slot", "role": "Implements fire rates, spread, reload timings, 5-bucket slot ordering, Tau charge, and ALT-fire behaviors."},
+            {"file": "engine/ui/src/hud_goldsrc.cpp", "symbol": "HudRenderer::draw_goldsrc_hud", "role": "Renders the authentic GoldSrc 5-bucket weapon selection bar, ammo counters, crosshair, radar, and damage indicators."},
+            {"file": "engine/runtime/src/engine_frame.cpp", "symbol": "Engine::step_player", "role": "Processes 100 Hz player movement, weapon switching, primary/ALT fire commands, and interaction rays."},
+            {"file": "engine/runtime/src/engine_render.cpp", "symbol": "Engine::render_frame", "role": "Builds PVS-culled world slices, viewmodel poses, HUD batches, and submits the frame to the active RHI device."},
         ],
     },
     {
         "id": "mp-movement",
-        "title": "Multiplayer Movement & High-FPS Physics",
+        "title": "Multiplayer Movement & High-FPS 100 Hz Physics",
         "category": "Multiplayer",
         "summary": "How keyboard/mouse input becomes 100 Hz fixed-step UserCmds, moves the player on the server, and reconciles smoothly on the client at 60–360+ FPS.",
         "steps": [
-            {"file": "platform/desktop/main.cpp", "symbol": "Win32 / X11 Input Loop", "role": "Captures raw mouse deltas and WASD/Jump/Crouch/Shift keys into MoveCommand."},
+            {"file": "platform/desktop/platform_win32.cpp", "symbol": "run_win32_windowed", "role": "Captures raw mouse deltas and keyboard scan codes, routing gameplay binds into MoveCommand."},
             {"file": "engine/physics/src/player_move.cpp", "symbol": "PlayerMove::step", "role": "Runs 100 Hz (10 ms) fixed-step local prediction with GoldSrc friction, air-accel, and swept BSP collision."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::step_simulation", "role": "Accumulates frame dt in 10 ms slices with transient button latching and calls net_client_.send_user_cmd()."},
             {"file": "engine/net/src/client.cpp", "symbol": "NetClient::send_user_cmd", "role": "Encodes UserCmd into UDP packet, stores it in pred_ring_ for replay, and transmits."},
-            {"file": "engine/net/src/server.cpp", "symbol": "NetServer", "role": "Validates burst cap, steps authoritative ClientSlot::move, records lag-comp history, and broadcasts snapshots."},
+            {"file": "engine/net/src/server.cpp", "symbol": "NetServer::start", "role": "Validates burst cap, steps authoritative ClientSlot::move, records lag-comp history, and broadcasts snapshots."},
+            {"file": "engine/net/src/server_gameplay.cpp", "symbol": "NetServer::resolve_hitscan", "role": "Resolves lag-compensated authoritative server hitscan/projectile combat, round rules, and score broadcasts."},
             {"file": "engine/net/src/client.cpp", "symbol": "NetClient::reconcile_local_player", "role": "Compares server snapshot vs local state; replays unacked commands if drift > 4u and smooths visual offset."},
         ],
     },
     {
         "id": "remote-models",
-        "title": "CS 1.6 & HL1 Remote Player Rendering",
+        "title": "CS 1.6 & HL1 Dynamic StudioMDL Entity Rendering",
         "category": "Graphics & Multiplayer",
-        "summary": "How connected players are interpolated and rendered with mod- and team-appropriate StudioMDL models.",
+        "summary": "How remote players, bots, hostages, NPCs, dropped weapons, and 3D projectiles are posed and batched for GPU rendering.",
         "steps": [
             {"file": "engine/net/src/client.cpp", "symbol": "NetClient::sample_remote_players", "role": "Interpolates remote player origin, yaw, crouch, team, and model_name from the snapshot ring."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::resolve_remote_player_model_candidates", "role": "Picks CS 1.6 CT/T models (urban/gsg9/sas/gign or terror/leet/arctic/guerilla) in cstrike, or cl_model in HL1 DM."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::get_or_load_world_mdl", "role": "Parses and caches MDL10 geometry, bone sequences (idle/run/crouch/shoot), and textures."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::rebuild_dynamic_entity_texture_atlas", "role": "Uploads all cached player/bot/weapon textures into the active RHI backend once when dirty."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::update_remote_player_meshes", "role": "Evaluates skeletal pose and pushes animated world vertices to Vulkan / DX12 / Metal."},
-        ],
-    },
-    {
-        "id": "cs16-bots-round",
-        "title": "CS 1.6 Match Loop, Buy Menu & Bots",
-        "category": "Gameplay",
-        "summary": "Offline and bot-assisted Counter-Strike 1.6 round timers, economy, C4 planting/defusing, hostages, and Smart Bot tactical combat.",
-        "steps": [
-            {"file": "engine/ai/src/cs_tactical_adapter.cpp", "symbol": "CsTacticalAdapter", "role": "Computes CS 1.6 bot buy plans, bomb site rotations, defuse priorities, and fire discipline."},
-            {"file": "engine/world/src/cs_match.cpp", "symbol": "CsMatchSystem::step_bots", "role": "Drives bot navigation, enemy targeting, gunfire, reload, and death/respawn timers."},
-            {"file": "engine/world/src/cs_match.cpp", "symbol": "CsMatchSystem::raycast_hit_bot_or_hostage", "role": "Performs hitscan ray vs bot/hostage hitboxes (including 2x headshot multiplier and friendly-fire rules)."},
-            {"file": "engine/world/src/mod_weapons.cpp", "symbol": "CsWeaponArsenal", "role": "Handles CS 1.6 weapon stats, recoil, spread, buy prices, and ammo."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::apply_cs_match_events", "role": "Turns bot gunfire, hits, kills, C4 beeps, and round events into 3D audio, killfeed entries, and HUD updates."},
+            {"file": "engine/runtime/src/engine_remote_models.cpp", "symbol": "Engine::resolve_remote_player_model_candidates", "role": "Picks CS 1.6 CT/T models (urban/gsg9/sas/gign or terror/leet/arctic/guerilla) in cstrike, or cl_model in HL1 DM."},
+            {"file": "engine/runtime/src/engine_remote_models.cpp", "symbol": "Engine::get_or_load_world_mdl", "role": "Loads and caches MDL10 geometry, upper/lower skeletal sequences, hitboxes, and embedded/external textures."},
+            {"file": "engine/runtime/src/engine_remote_models.cpp", "symbol": "Engine::rebuild_dynamic_entity_texture_atlas", "role": "Uploads all cached player/bot/NPC/weapon skins into the active RHI backend once when dirty."},
+            {"file": "engine/runtime/src/engine_remote_models.cpp", "symbol": "Engine::update_remote_player_meshes", "role": "Evaluates layered upper/lower skeletal poses and submits batched dynamic entity vertices to Vulkan / DX12 / Metal."},
         ],
     },
     {
         "id": "hl1-world-triggers",
-        "title": "HL1 World Entities, Doors, Trams & Crossfire Nuke",
+        "title": "HL1 World Entities, Brush Movers, Triggers & State Persistence",
         "category": "Gameplay",
-        "summary": "How BSP brush entities (func_door, func_button, func_train, trigger_hurt, multi_manager) load and trigger each other.",
+        "summary": "How BSP point and brush entities load, animate, trigger multi_manager chains, and serialize across save/load and multiplayer.",
         "steps": [
-            {"file": "engine/formats/src/bsp30.cpp", "symbol": "parse_bsp30", "role": "Extracts entity lump key-values, brush models, planes, faces, and lightmaps from .bsp files."},
-            {"file": "engine/world/src/world_simulation.cpp", "symbol": "WorldSimulation::load_from_world", "role": "Instantiates doors, buttons, platforms, trigger_hurt zones, multi_managers, and filters SF_NOTDEATHMATCH / monsters in DM."},
-            {"file": "engine/world/src/world_simulation.cpp", "symbol": "WorldSimulation::step", "role": "Advances moving brush solids, fires delayed multi_manager targets, and checks player overlap against trigger_hurt / trigger_teleport."},
-            {"file": "engine/runtime/src/engine.cpp", "symbol": "Engine::step_simulation", "role": "Applies brush damage/healing, teleports, sounds, and pushes dynamic solid AABBs into BspCollisionWorld."},
+            {"file": "engine/formats/src/bsp30_parse.cpp", "symbol": "parse_entity_lump", "role": "Tokenizes the BSP entity lump key-value blocks and validates GoldSrc v30 lump headers."},
+            {"file": "engine/formats/src/bsp30.cpp", "symbol": "build_bsp30_world", "role": "Builds batched world & submodel meshes, WAD3 textures, +0/+a/-0/scroll animations, and lightmap atlases."},
+            {"file": "engine/world/src/world_sim_load.cpp", "symbol": "WorldSimulation::load_from_world", "role": "Loads point entities, relays, multi_managers, scripted sequences, ambient emitters, pickups, and HL1 NPCs."},
+            {"file": "engine/world/src/world_sim_load_brushes.cpp", "symbol": "WorldSimulation::load_brush_entity_from_world", "role": "Configures brush entities (*N submodels): doors, rotators, buttons, platforms, trains, chargers, breakables, and triggers."},
+            {"file": "engine/world/src/world_simulation.cpp", "symbol": "WorldSimulation::step", "role": "Advances moving brush solids, NPCs, touch/use triggers, and pending target fires each tick."},
+            {"file": "engine/world/src/world_sim_state.cpp", "symbol": "WorldSimulation::collect_solid_boxes", "role": "Serializes and restores deterministic world entity & globalstate snapshots for quick save/load and level transitions."},
         ],
     },
     {
         "id": "friends-launcher",
-        "title": "Desktop Launcher, Friends Tab & Invite Codes",
+        "title": "Platform Launchers, Direct FFI, Friends & Invite Codes",
         "category": "Platform & Social",
-        "summary": "How the 4-tab Desktop Launcher detects Steam games, manages persistent identity/friends, and encodes GSR invite codes.",
+        "summary": "How the Rust Windows Launcher, Desktop Menus, and Android Compose Hub connect to the engine, Steam libraries, and Friends relay.",
         "steps": [
-            {"file": "platform/desktop/main.cpp", "symbol": "Desktop Launcher UI", "role": "Renders the dark-slate native launcher tabs, Steam auto-detect, and F10 bug report link."},
-            {"file": "engine/net/src/friends.cpp", "symbol": "RelayFriendService", "role": "Persists gsr_identity.json & gsr_friends.json and encodes/decodes Crockford Base32 GSR-XXXX-XXXX-XXXXX codes."},
-            {"file": "tools/gsr_relay.cpp", "symbol": "gsr_relay", "role": "Lightweight relay for online presence heartbeats, friend requests, and lobby invite routing."},
-            {"file": "engine/ui/src/multiplayer_dialogs.cpp", "symbol": "MultiplayerDialogs", "role": "In-game classic CS 1.6 Create Server / Find Servers / Friends dialogs wired to NetServer, NetClient, and Friends."},
+            {"file": "engine/runtime/src/engine_ffi.cpp", "symbol": "gsr_ffi_launch_desktop", "role": "Exposes the C-ABI Direct FFI boundary verified in lockstep with Rust via tools/check_ffi_abi.py."},
+            {"file": "platform/windows/launcher/src/ui.rs", "symbol": "spawn_engine_task", "role": "Standalone eframe/egui Windows hub for Steam mod discovery, RHI switching, server browser, and AI Debug Studio."},
+            {"file": "platform/desktop/desktop_menu.cpp", "symbol": "DesktopMenuController::sync_to_engine", "role": "Drives the built-in dark-slate launcher/options state on Win32 and Linux X11 (mirrored by macos_menu.mm on macOS)."},
+            {"file": "engine/net/src/friends.cpp", "symbol": "RelayFriendService", "role": "Persists local identity & friends list and encodes/decodes Crockford Base32 GSR-XXXX-XXXX-XXXXX invite codes."},
+            {"file": "tools/gsr_relay.cpp", "symbol": "main", "role": "Zero-dependency self-hostable UDP relay for presence heartbeats, friend requests, and lobby invite routing."},
         ],
     },
     {
         "id": "rhi-rendering",
-        "title": "Multi-Backend Rendering (Vulkan / DX12 / Metal)",
+        "title": "Modular Multi-Backend Rendering (Vulkan / DirectX 12 / Metal)",
         "category": "Graphics",
-        "summary": "How one engine frame renders across Windows DirectX 12, Vulkan (Windows/Linux/Android), and Apple Metal.",
+        "summary": "How one engine frame renders identically across modularized Vulkan, DirectX 12, and Apple Metal backends with strict symbol isolation.",
         "steps": [
-            {"file": "engine/rhi/include/gsr/rhi/rhi_device.hpp", "symbol": "gsr::rhi::RhiDevice", "role": "Abstract RHI interface for uploading BSP worlds, dynamic entities, viewmodels, and HUD quads."},
-            {"file": "engine/rhi/src/rhi_factory.cpp", "symbol": "create_rhi_device", "role": "Selects DX12, Vulkan, Metal, or Null based on r_backend cvar and platform support."},
-            {"file": "engine/rhi/src/dx12/dx12_device.cpp", "symbol": "Dx12Device", "role": "Native Windows DirectX 12 renderer with DXGI 1.6 flip-model tearing and GPU mipmaps."},
-            {"file": "engine/rhi/src/vulkan/vk_device.cpp", "symbol": "VulkanDevice", "role": "Cross-platform Vulkan renderer (Windows, Linux, Android) with unified-memory fast path."},
-            {"file": "engine/rhi/src/metal/metal_device.mm", "symbol": "MetalDevice", "role": "Native macOS Apple Silicon renderer backed by CAMetalLayer triple buffering."},
+            {"file": "engine/rhi/include/gsr/rhi/rhi_device.hpp", "symbol": "create_device", "role": "Backend-agnostic RHI Device contract for BSP worlds, lightmap slices, dynamic StudioMDLs, sprites, decals, and HUD batches."},
+            {"file": "engine/rhi/src/rhi_factory.cpp", "symbol": "create_device", "role": "Selects DirectX 12, Vulkan, Metal, or Null based on r_backend and compiled platform capabilities."},
+            {"file": "engine/rhi/src/vulkan/vk_pipelines.cpp", "symbol": "VulkanDevice::create_graphics_pipelines", "role": "Builds Early-Z opaque, { alpha-cutout, translucent, additive, skybox, sprite, and 2D HUD SPIR-V pipelines (<=128B push constants)."},
+            {"file": "engine/rhi/src/vulkan/vk_frame_record.cpp", "symbol": "VulkanDevice::record_frame_commands", "role": "Records dynamic vertex/lightmap uploads and TBDR-friendly render pass draw calls on Linux, Android, and Windows."},
+            {"file": "engine/rhi/src/dx12/dx12_frame_record.cpp", "symbol": "Dx12Device::render_demo_frame", "role": "Executes DirectX 12 command lists with partitioned SRV/sampler heaps, flip-model tearing, and motion-vector targets."},
+            {"file": "engine/rhi/src/metal/metal_frame_record.mm", "symbol": "MetalDevice::render_demo_frame", "role": "Encodes Apple Silicon Metal render passes with memoryless tile depth and CAMetalLayer triple buffering."},
         ],
     },
 ]
 
-FUNC_RE = re.compile(
-    r"^(?:static\s+|inline\s+|constexpr\s+|virtual\s+|explicit\s+)?"
+CPP_FUNC_RE = re.compile(
+    r"^(?:\[\[nodiscard\]\]\s+)?(?:static\s+|inline\s+|constexpr\s+|virtual\s+|explicit\s+)*"
+    r"(?:\[\[nodiscard\]\]\s+)?"
     r"(?:[\w:<>,*&\[\]\s]+?)\s+"
-    r"((?:[A-Za-z_]\w*::)?[A-Za-z_~]\w*)\s*\([^;{]*\)\s*(?:const\s*)?(?:noexcept\s*)?(?:override\s*)?\{\s*$"
+    r"((?:[A-Za-z_]\w*::)*~?[A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:const\s*)?(?:noexcept\s*)?(?:override\s*)?\{\s*$"
+)
+CTOR_DTOR_RE = re.compile(
+    r"^(?:inline\s+|explicit\s+)*"
+    r"((?:[A-Za-z_]\w*::)?~?[A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:noexcept\s*)?(?:override\s*)?(?::\s*[^{;]+)?\{\s*$"
+)
+RUST_FN_RE = re.compile(
+    r"^\s*(?:pub(?:\([^)]*\))?\s+)?(?:const\s+)?(?:async\s+)?(?:unsafe\s+)?(?:extern\s+\"[^\"]+\"\s+)?fn\s+([A-Za-z_]\w*)\b"
+)
+KOTLIN_FUN_RE = re.compile(
+    r"^\s*(?:(?:private|public|internal|protected|override|suspend|inline)\s+)*fun\s+(?:[A-Za-z0-9_<>.,?\s]+\.)?([A-Za-z_]\w*)\s*\("
+)
+OBJC_METHOD_RE = re.compile(
+    r"^\s*[-+]\s*\([^)]+\)\s*([A-Za-z_]\w*)"
 )
 
 NON_FUNC_NAMES = {
     "if", "for", "while", "switch", "catch", "else", "namespace",
     "return", "co_return", "sizeof", "alignof", "decltype", "throw",
-    "struct", "class", "enum", "typedef", "using",
+    "struct", "class", "enum", "typedef", "using", "lock_guard", "scoped_lock",
 }
 
 
@@ -315,7 +359,7 @@ def _extract_doc_comment(lines, idx_1based):
         if pos < 0:
             break
         prev = lines[pos].strip()
-        if not prev:
+        if not prev or prev.startswith("#") or prev.startswith("@") or prev.startswith("[["):
             continue
         if prev.startswith("//"):
             return prev.lstrip("/ ").strip()[:140]
@@ -327,8 +371,21 @@ def _extract_doc_comment(lines, idx_1based):
     return ""
 
 
-def extract_outline(lines):
-    """Extract C++/Kotlin function definitions (single-line and multi-line signatures) with line spans."""
+def _match_cpp_sig(sig: str):
+    m = CPP_FUNC_RE.match(sig)
+    if m and m.group(1) not in NON_FUNC_NAMES:
+        return m.group(1)
+    m2 = CTOR_DTOR_RE.match(sig)
+    if m2:
+        name = m2.group(1)
+        base = name.split("::")[-1].lstrip("~")
+        if base and base[0].isupper() and name not in NON_FUNC_NAMES:
+            return name
+    return None
+
+
+def extract_outline(lines, ext=""):
+    """Extract C++/Objective-C++/Rust/Kotlin function definitions with line spans."""
     cleaned = _strip_comments_for_scan(lines)
     symbols = []
     n = len(cleaned)
@@ -340,35 +397,76 @@ def extract_outline(lines):
             i += 1
             continue
 
-        # Try single-line match first
-        m = FUNC_RE.match(ln)
-        if m:
-            name = m.group(1)
-            if name not in NON_FUNC_NAMES:
+        if ext == ".rs":
+            mr = RUST_FN_RE.match(ln)
+            if mr and ";" not in stripped:
                 symbols.append({
-                    "name": name,
+                    "name": mr.group(1),
                     "line": i + 1,
                     "doc": _extract_doc_comment(lines, i + 1),
                 })
             i += 1
             continue
 
-        # Try multi-line signature (e.g. wrapped parameter list up to 5 lines)
-        if "(" in stripped and ";" not in stripped and "{" not in stripped and not stripped.startswith(("if ", "if(", "for ", "for(", "while ", "while(", "switch ", "switch(")):
-            combined = ln
+        if ext in {".kt", ".java"}:
+            mk = KOTLIN_FUN_RE.match(ln)
+            if mk:
+                symbols.append({
+                    "name": mk.group(1),
+                    "line": i + 1,
+                    "doc": _extract_doc_comment(lines, i + 1),
+                })
+            i += 1
+            continue
+
+        if ext in {".mm", ".m"}:
+            mo = OBJC_METHOD_RE.match(ln)
+            if mo and not stripped.endswith(";"):
+                symbols.append({
+                    "name": mo.group(1),
+                    "line": i + 1,
+                    "doc": _extract_doc_comment(lines, i + 1),
+                })
+                i += 1
+                continue
+
+        # Single-line C++ function/method
+        name = _match_cpp_sig(stripped if ln.startswith("    ") else ln.strip()) if not ln.startswith("        ") else None
+        if name:
+            symbols.append({
+                "name": name,
+                "line": i + 1,
+                "doc": _extract_doc_comment(lines, i + 1),
+            })
+            i += 1
+            continue
+
+        # Multi-line C++ signature (up to 22 lines for wide RHI/AI method parameter lists)
+        if (
+            not ln.startswith("        ")
+            and "(" in stripped
+            and ";" not in stripped
+            and "{" not in stripped
+            and not stripped.startswith(("if ", "if(", "for ", "for(", "while ", "while(", "switch ", "switch(", "return "))
+        ):
+            combined = stripped
             matched = False
-            for extra in range(1, 5):
+            for extra in range(1, 24):
                 if i + extra >= n:
                     break
                 nxt = cleaned[i + extra].strip()
-                if not nxt or ";" in nxt:
+                if not nxt:
+                    continue
+                if ";" in nxt and "{" not in nxt:
                     break
-                combined = combined.rstrip() + " " + nxt
-                if "{" in nxt:
-                    m2 = FUNC_RE.match(combined)
-                    if m2 and m2.group(1) not in NON_FUNC_NAMES:
+                # Strip default `= {}` inside parameter lists before regex matching
+                nxt_norm = re.sub(r"=\s*\{\s*\}", "", nxt)
+                combined = combined.rstrip() + " " + nxt_norm
+                if "{" in nxt_norm:
+                    cand = _match_cpp_sig(combined)
+                    if cand:
                         symbols.append({
-                            "name": m2.group(1),
+                            "name": cand,
                             "line": i + 1,
                             "doc": _extract_doc_comment(lines, i + 1),
                         })
@@ -430,8 +528,33 @@ def extract_cmake_graph(repo: Path):
     return {"layers": DEFAULT_CMAKE_LAYERS, "nodes": nodes}
 
 
+def _collect_range_diff(repo: Path, rev_range: str, prev_ref: str | None, cur_ref: str):
+    try:
+        commits = subprocess.check_output(
+            ["git", "log", "--oneline", "-n", "15", rev_range],
+            cwd=repo, text=True
+        ).strip().splitlines()
+        stat_lines = subprocess.check_output(
+            ["git", "diff", "--stat=160,120", prev_ref, cur_ref] if prev_ref else ["git", "show", "--stat=160,120", "--oneline", cur_ref],
+            cwd=repo, text=True
+        ).strip().splitlines()
+    except Exception:
+        commits, stat_lines = [], []
+
+    touched = []
+    summary_line = ""
+    for sl in stat_lines:
+        if "files changed" in sl or "file changed" in sl:
+            summary_line = sl.strip()
+        elif "|" in sl:
+            fname = sl.split("|")[0].strip()
+            chg = sl.split("|")[1].strip()
+            touched.append({"file": fname, "changes": chg})
+    return commits, summary_line, touched
+
+
 def collect_releases(repo: Path):
-    """Parse git tags and commit summaries for the Release Diff Explainer."""
+    """Parse git tags (plus Unreleased main commits ahead of latest tag) for the Release Diff Explorer."""
     releases = []
     try:
         tags_raw = subprocess.check_output(
@@ -447,30 +570,34 @@ def collect_releases(repo: Path):
         if len(parts) == 3:
             tag_list.append((parts[0], parts[1], parts[2]))
 
+    # Prepend Unreleased main work if HEAD is ahead of the latest tag
+    if tag_list:
+        latest_tag = tag_list[0][0]
+        try:
+            ahead_cnt = int(subprocess.check_output(
+                ["git", "rev-list", "--count", f"{latest_tag}..HEAD"],
+                cwd=repo, text=True
+            ).strip())
+        except Exception:
+            ahead_cnt = 0
+        if ahead_cnt > 0:
+            head_short = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=repo, text=True).strip()
+            head_date = subprocess.check_output(["git", "log", "-1", "--format=%cs", "HEAD"], cwd=repo, text=True).strip()
+            commits, summary_line, touched = _collect_range_diff(repo, f"{latest_tag}..HEAD", latest_tag, "HEAD")
+            releases.append({
+                "tag": f"main @ {head_short}",
+                "date": head_date,
+                "title": f"Unreleased v0.10.4 Work ({ahead_cnt} commits ahead of {latest_tag})",
+                "prev_tag": latest_tag,
+                "summary": summary_line,
+                "commits": commits,
+                "touched_files": touched[:40],
+            })
+
     for idx, (tag, date, subj) in enumerate(tag_list):
         prev_tag = tag_list[idx + 1][0] if idx + 1 < len(tag_list) else None
         rev_range = f"{prev_tag}..{tag}" if prev_tag else tag
-        try:
-            commits = subprocess.check_output(
-                ["git", "log", "--oneline", "-n", "12", rev_range],
-                cwd=repo, text=True
-            ).strip().splitlines()
-            stat_lines = subprocess.check_output(
-                ["git", "diff", "--stat", prev_tag, tag] if prev_tag else ["git", "show", "--stat", "--oneline", tag],
-                cwd=repo, text=True
-            ).strip().splitlines()
-        except Exception:
-            commits, stat_lines = [], []
-
-        touched = []
-        summary_line = ""
-        for sl in stat_lines:
-            if "files changed" in sl or "file changed" in sl:
-                summary_line = sl.strip()
-            elif "|" in sl:
-                fname = sl.split("|")[0].strip()
-                chg = sl.split("|")[1].strip()
-                touched.append({"file": fname, "changes": chg})
+        commits, summary_line, touched = _collect_range_diff(repo, rev_range, prev_tag, tag)
 
         releases.append({
             "tag": tag,
@@ -520,7 +647,7 @@ def main():
             mod = classify_module(rel)
             loc = len(lines)
             is_code = ext in CODE_EXTS
-            symbols = extract_outline(lines) if is_code else []
+            symbols = extract_outline(lines, ext) if is_code else []
             deps = extract_includes(lines) if is_code else []
 
             file_entry = {
@@ -529,7 +656,7 @@ def main():
                 "lines": loc,
                 "ext": ext or "cmake",
                 "symbol_count": len(symbols),
-                "symbols": symbols[:150],
+                "symbols": symbols[:180],
                 "deps": deps,
             }
             source_map[file_entry["path"]] = "\n".join(lines)
@@ -565,7 +692,7 @@ def main():
         })
 
     hotspots = sorted(
-        [f for f in all_files if f["ext"] in {".cpp", ".hpp", ".mm", ".kt"}],
+        [f for f in all_files if f["ext"] in {".cpp", ".hpp", ".mm", ".kt", ".rs"}],
         key=lambda x: -x["lines"]
     )[:15]
 
