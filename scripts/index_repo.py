@@ -27,7 +27,7 @@ SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_module
 MODULE_DESCRIPTIONS = {
     "engine/runtime": {
         "title": "Engine Runtime & Main Loop",
-        "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_ai_studio, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
+        "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
         "layer": "Core Runtime",
     },
     "engine/rhi": {
@@ -36,8 +36,8 @@ MODULE_DESCRIPTIONS = {
         "layer": "Graphics",
     },
     "engine/world": {
-        "title": "World Simulation, Weapons & CS 1.6 Match",
-        "summary": "Modularized BSP brush/trigger/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers), 11 HL1 weapons, CS 1.6 arsenal (mod_weapons_cstrike), and CS/DM match & bot systems.",
+        "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
+        "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and CS/DM match & bot systems.",
         "layer": "Gameplay",
     },
     "engine/ai": {
@@ -56,18 +56,18 @@ MODULE_DESCRIPTIONS = {
         "layer": "Assets",
     },
     "engine/physics": {
-        "title": "GoldSrc Movement & BSP Collision",
-        "summary": "100 Hz fixed-step GoldSrc player movement (air acceleration, bhop/surf, crouching, ladders, water, long-jump) and swept hull collision against static BSP hulls and moving brush solids.",
+        "title": "GoldSrc Movement, sv_physics & BSP Collision",
+        "summary": "100 Hz fixed-step GoldSrc PlayerMove (duck spline, jump stamina, fall/drown/hazard ticks, trace_texture footsteps), sv_physics entity movetypes & 3-axis brush mover push/carry, and swept BSP hull collision.",
         "layer": "Physics",
     },
     "engine/ui": {
-        "title": "HUD Renderer & VGUI2 Multiplayer Dialogs",
-        "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs) for 5-bucket HL1 weapon HUD, CS 1.6 HUD/radar/buy menu/scoreboard, console overlay, and tabbed VGUI2 dialogs.",
+        "title": "HUD Renderer & VGUI2 Menus/Dialogs",
+        "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs, vgui_options_menus) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
         "layer": "UI",
     },
     "engine/audio": {
-        "title": "Audio Mixer & Spatial Sound",
-        "summary": "WAV parser and real-time software mixer for 3D spatialized sound effects, footsteps, weapon fire, ambient loops, and multiplayer voice playback.",
+        "title": "CHAN_* Spatial Audio, room_type DSP & ADPCM/MP3 Bus",
+        "summary": "Entity-tracked CHAN_* mixer (AAudio / WinMM / CoreAudio AudioQueue / ALSA / Null), 29-preset Schroeder-Moorer room_type reverb + underwater LPF (audio_dsp), PCM/MS-ADPCM/IMA-ADPCM WAV decoder, and cross-platform/portable MP3 music bus (mp3_decode).",
         "layer": "Audio",
     },
     "engine/compat": {
@@ -102,7 +102,7 @@ MODULE_DESCRIPTIONS = {
     },
     "tests": {
         "title": "Automated Regression & Unit Test Suite",
-        "summary": "8 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
+        "summary": "11 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
         "layer": "Quality",
     },
     "tools": {
@@ -174,6 +174,44 @@ FEATURE_TRACES = [
             {"file": "engine/formats/src/bsp30_lighting.cpp", "symbol": "sample_bsp30_light_point_goldsrc", "role": "Restages 4-layer 0..63 animated lightstyle blocks and samples recursive R_LightPoint ambient + direct world lighting."},
             {"file": "engine/formats/src/wad3.cpp", "symbol": "decode_goldsrc_qpic", "role": "Decodes WAD3 MIPTEX (0x43), QPIC HUD icons (0x42), bitmap qfont_t fonts (0x46), and index-alpha decals.wad lumps."},
             {"file": "engine/formats/src/goldsrc_aux.cpp", "symbol": "MaterialSurfaceMap::load_materials_txt", "role": "Parses sound/materials.txt texture-to-surface mappings alongside titles.txt HUD messages and skill.cfg difficulty tables."},
+        ],
+    },
+    {
+        "id": "v0104-physics-gunplay-vehicles",
+        "title": "sv_physics, CS 1.6 FireBullets3 Gunplay & Controllable Vehicles/Turrets",
+        "category": "Physics & Combat (v0.10.4)",
+        "summary": "GoldSrc entity movetypes & 3-axis brush push/carry, 7-hitgroup OBB raycasting, multi-wallbang FireBullets3 + 2D KickBack + backstabs, drivable func_tracktrain/func_vehicle, and mountable func_tank* turrets.",
+        "steps": [
+            {"file": "engine/physics/src/sv_physics.cpp", "symbol": "step_entity_physics", "role": "Simulates MOVETYPE_PUSH/STEP/TOSS/BOUNCE/FLY/FLYMISSILE and resolves 3-axis mover push/carry with blocked reversal."},
+            {"file": "engine/physics/src/player_move.cpp", "symbol": "PlayerMove::step", "role": "Implements 0.4s duck-hull spline transitions, jump stamina, PM_CheckFalling (>580 ups), drowning, and trace_texture footsteps."},
+            {"file": "engine/world/src/world_sim_vehicles.cpp", "symbol": "WorldSimulation::step_vehicles_and_turrets", "role": "Drives player-controlled func_tracktrain / func_vehicle throttle gears (-1..4) & steering and func_tank* gun/laser/rocket/mortar turrets."},
+            {"file": "engine/world/src/mod_weapons.cpp", "symbol": "ModArsenal::step", "role": "Applies 2D CS 1.6 KickBack recoil, directional punchangle decay, pin-pull grenade hold, and tactical shield states."},
+            {"file": "engine/runtime/src/engine_ballistics.cpp", "symbol": "Engine::execute_player_weapon_and_turret_fire", "role": "Executes 7-hitgroup Studio OBB raycasting, 3.0x knife backstabs, and multi-surface FireBullets3 wallbang penetration."},
+        ],
+    },
+    {
+        "id": "v0104-dynamic-lighting-fx",
+        "title": "Dynamic Point/Entity Lighting, RenderFX, Surface-Lit Decals & sRGB Parity",
+        "category": "Graphics & FX (v0.10.4)",
+        "summary": "16 GPU dynamic dlight_t sources, live 64-style lightmap restaging, R_LightPoint MDL ambient shading, 6 rendermodes + renderfx, 5 sprite orientations, lightmap-tinted decals, fog, and cl_righthand 0.",
+        "steps": [
+            {"file": "engine/runtime/src/engine_lighting_fx.cpp", "symbol": "Engine::populate_frame_lighting_and_fx", "role": "Populates dynamic dlights, projected flashlight, env_fog, gamma/brightness, V_CalcRoll, underwater warp, and NVG post-FX."},
+            {"file": "engine/runtime/src/engine_lighting_fx.cpp", "symbol": "Engine::update_world_sprites_and_lightmaps", "role": "Restages dirty 64-style BSP30 lightmaps, orients 5 GoldSrc 3D sprite types, and builds camera-facing TE_BEAM* ribbons."},
+            {"file": "engine/runtime/src/engine_lighting_fx.cpp", "symbol": "Engine::spawn_surface_decal", "role": "Projects depth-biased impact/scorch decals tinted by R_LightPoint surface ambient RGB and capped by r_decals."},
+            {"file": "shaders/world/bsp_world.frag", "symbol": "main", "role": "Evaluates overbright lightmaps, 16 dynamic point/spot lights, rendermode/renderfx modulation, exponential/linear fog, and gamma."},
+        ],
+    },
+    {
+        "id": "v0104-audio-dsp-vgui2-menus",
+        "title": "CHAN_* Audio DSP, ADPCM/MP3 Music Bus, VGUI2 Options/MOTD/Radio & Console UX",
+        "category": "Audio & VGUI2 (v0.10.4)",
+        "summary": "Entity-tracked CHAN_* channels & SND_* flags, 29-preset room_type Schroeder-Moorer reverb + underwater LPF, MS/IMA ADPCM & MP3 music bus, rich VOX sentences, VGUI2 4-tab Options/MOTD/Class/Radio menus, and console scrollback/autocomplete.",
+        "steps": [
+            {"file": "engine/audio/src/audio_engine.cpp", "symbol": "AudioEngine::play", "role": "Manages entity+channel voice replacement, SND_STOP/SND_CHANGE_VOL/SND_CHANGE_PITCH, dedicated MP3Volume bus, and CoreAudio/WinMM/ALSA/AAudio output."},
+            {"file": "engine/audio/src/audio_dsp.cpp", "symbol": "RoomReverbDsp::process_stereo", "role": "Applies 29 GoldSrc room_type (0..28) stereo comb/allpass reverb presets and 2-pole underwater low-pass muffling."},
+            {"file": "engine/audio/src/mp3_decode.cpp", "symbol": "decode_mp3", "role": "Decodes MPEG-1/2/2.5 Layer I/II/III soundtracks (with ID3v2/ID3v1 stripping) via native OS codecs and clean-room fallback."},
+            {"file": "engine/ui/src/vgui_options_menus.cpp", "symbol": "draw_options_dialog", "role": "Renders and hit-tests the 4-tab VGUI2 Options dialog, scrollable MOTD briefing window, CS Class selector, and Z/X/C Radio menus."},
+            {"file": "engine/runtime/src/engine_vgui_menus.cpp", "symbol": "Engine::register_batch5_cvars_and_commands", "role": "Wires rich sentences.txt VOX modifiers, hud_fastswitch 0 bucket preview, mp3/cd/speak/motd/radio1..3, console scrollback, and map/exec Tab-completion."},
         ],
     },
     {
