@@ -27,7 +27,7 @@ SKIP_DIRS = {".git", "build", ".gradle", "third_party", "external", "node_module
 MODULE_DESCRIPTIONS = {
     "engine/runtime": {
         "title": "Engine Runtime & Main Loop",
-        "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
+        "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
         "layer": "Core Runtime",
     },
     "engine/rhi": {
@@ -37,7 +37,7 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/world": {
         "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
-        "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and CS/DM match & bot systems.",
+        "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
         "layer": "Gameplay",
     },
     "engine/ai": {
@@ -102,7 +102,7 @@ MODULE_DESCRIPTIONS = {
     },
     "tests": {
         "title": "Automated Regression & Unit Test Suite",
-        "summary": "11 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
+        "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
         "layer": "Quality",
     },
     "tools": {
@@ -151,6 +151,21 @@ DEFAULT_CMAKE_LAYERS = [
 ]
 
 FEATURE_TRACES = [
+    {
+        "id": "v0105-bot-pip-ballistics-physics-net",
+        "title": "Live PiP Bot Camera, Posed OBB Hitboxes, Puppeteer, Shot-Time Ballistics, Bot Physics & Net Bot Replication",
+        "category": "Smart Bots & Debugger (v0.10.5)",
+        "summary": "Multi-backend corner PiP bot sub-viewport (Vulkan/DX12/Metal), 1st-person self-culling + local player 3D model, posed per-bone StudioMDL OBB hitboxes, Bot Puppeteer, shot-time wallbang ballistics, water/hazard/platform physics, CS 1.6 C4/hostage/shield fixes, HL1 DM projectiles/chargers/siren, and NetServer/NetClient BotSnapshot replication.",
+        "steps": [
+            {"file": "engine/runtime/src/engine_bot_debug.cpp", "symbol": "Engine::register_bot_debug_commands", "role": "Registers bot_pip (0/1/2), bot_pose_freeze, bot_debug_hitboxes, bot_tp/bot_bring/bot_goto, and bot_cmd puppeteer actions plus 3D OBB wireframe overlays."},
+            {"file": "engine/world/src/cs_match_bot_puppeteer.cpp", "symbol": "CsMatchSystem::execute_bot_puppeteer_action", "role": "Drives grounded teleportation, mid-action pose freeze, forced animations, and on-demand reload/crouch/jump/shoot/plant/defuse/throw commands."},
+            {"file": "engine/world/src/cs_match_bot_ballistics.cpp", "symbol": "CsMatchSystem::fire_bot_ballistic_shot", "role": "Executes shot-time 3D raycast ballistics with CS 1.6 wallbang penetration, shotgun pellet cones, teammate/hostage body-blocking, and bullet impact decals."},
+            {"file": "engine/world/src/cs_match_bot_physics.cpp", "symbol": "CsMatchSystem::step_bot_water_and_hazards", "role": "Resolves solid actor-vs-actor hull collision, water buoyancy/swimming/drowning, fall damage, trigger_hurt/lava/slime/push volumes, and func_plat carry."},
+            {"file": "engine/world/src/cs_match_tactical.cpp", "symbol": "CsMatchSystem::can_defuse_c4", "role": "Enforces 96u + Hull-0 LOS + single-defuser C4 lock, human-inclusive 1v1 fake-defuse, hostage A* kNoHostage routing, per-weapon reloads, eco scavenging, and Tactical Shield."},
+            {"file": "engine/world/src/hl1_dm_bot_weapons.cpp", "symbol": "CsMatchSystem::step_dm_projectiles", "role": "Simulates physical HL1 DM RPG rockets, Crossbow bolts, arcing M203 grenades, hand grenades, 3D Gauss/Egon beams, and wall-charger +use channeling."},
+            {"file": "engine/net/src/server_gameplay.cpp", "symbol": "NetServer::broadcast_snapshots", "role": "Replicates live server bots via MsgType::BotSnapshot (slots >= kBotSlotBase) and resolves remote client hitscan damage against server bots."},
+        ],
+    },
     {
         "id": "v0104-spine-vfs-cvar-binds",
         "title": "GoldSrc VFS Search Chain, Flagged CVars, Cbuf/wait & Live Keybinds",
