@@ -1,13 +1,13 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-18 02:58 UTC",
-  "head_sha": "c9502f5",
-  "latest_tag": "v0.10.4",
+  "generated_at": "2026-12-19 18:09 UTC",
+  "head_sha": "bd3dad4",
+  "latest_tag": "v0.10.5",
   "totals": {
-    "files": 256,
-    "lines": 117267,
+    "files": 265,
+    "lines": 123220,
     "modules": 21,
-    "symbols": 2285
+    "symbols": 2370
   },
   "cmake_graph": {
     "layers": [
@@ -271,22 +271,27 @@ window.CODEMAP_DATA = {
       "id": "engine/world",
       "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
       "layer": "Gameplay",
-      "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and CS/DM match & bot systems.",
-      "file_count": 23,
-      "total_lines": 17646,
+      "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
+      "file_count": 28,
+      "total_lines": 20875,
       "files": [
         "engine/world/include/gsr/world/cs_match.hpp",
         "engine/world/include/gsr/world/mod_weapons.hpp",
         "engine/world/include/gsr/world/weapons.hpp",
         "engine/world/include/gsr/world/world_simulation.hpp",
         "engine/world/src/cs_match.cpp",
+        "engine/world/src/cs_match_bot_ballistics.cpp",
         "engine/world/src/cs_match_bot_combat.cpp",
         "engine/world/src/cs_match_bot_locomotion.cpp",
+        "engine/world/src/cs_match_bot_physics.cpp",
+        "engine/world/src/cs_match_bot_puppeteer.cpp",
         "engine/world/src/cs_match_bots.cpp",
         "engine/world/src/cs_match_dm.cpp",
         "engine/world/src/cs_match_internal.hpp",
         "engine/world/src/cs_match_nav.cpp",
         "engine/world/src/cs_match_objectives.cpp",
+        "engine/world/src/cs_match_tactical.cpp",
+        "engine/world/src/hl1_dm_bot_weapons.cpp",
         "engine/world/src/mod_weapons.cpp",
         "engine/world/src/mod_weapons_cstrike.cpp",
         "engine/world/src/mod_weapons_discover.cpp",
@@ -315,9 +320,9 @@ window.CODEMAP_DATA = {
       "id": "engine/runtime",
       "title": "Engine Runtime & Main Loop",
       "layer": "Core Runtime",
-      "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
-      "file_count": 20,
-      "total_lines": 16644,
+      "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
+      "file_count": 21,
+      "total_lines": 17616,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -326,6 +331,7 @@ window.CODEMAP_DATA = {
         "engine/runtime/src/engine_ai_studio.cpp",
         "engine/runtime/src/engine_audio_ui.cpp",
         "engine/runtime/src/engine_ballistics.cpp",
+        "engine/runtime/src/engine_bot_debug.cpp",
         "engine/runtime/src/engine_combat.cpp",
         "engine/runtime/src/engine_commands.cpp",
         "engine/runtime/src/engine_ffi.cpp",
@@ -363,7 +369,7 @@ window.CODEMAP_DATA = {
       "layer": "Graphics",
       "summary": "Strictly isolated multi-backend GPU abstraction split into cohesive device, pipeline, resource, upload, and frame-recording modules across Vulkan (volk), DirectX 12, Apple Metal (ARC), and headless Null.",
       "file_count": 28,
-      "total_lines": 12742,
+      "total_lines": 13051,
       "files": [
         "engine/rhi/include/gsr/rhi/rhi_command_list.hpp",
         "engine/rhi/include/gsr/rhi/rhi_device.hpp",
@@ -406,16 +412,19 @@ window.CODEMAP_DATA = {
       "id": "tests",
       "title": "Automated Regression & Unit Test Suite",
       "layer": "Quality",
-      "summary": "11 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
-      "file_count": 14,
-      "total_lines": 10475,
+      "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
+      "file_count": 17,
+      "total_lines": 11639,
       "files": [
         "tests/test_ai_bots.cpp",
+        "tests/test_ai_bots_physics.cpp",
         "tests/test_ai_bots_tactical.cpp",
         "tests/test_core_formats.cpp",
         "tests/test_core_formats_v010.cpp",
+        "tests/test_cs_tactical_v0105.cpp",
         "tests/test_game_dll.cpp",
         "tests/test_harness.hpp",
+        "tests/test_hl1_dm_track4.cpp",
         "tests/test_main.cpp",
         "tests/test_multiplayer_ui.cpp",
         "tests/test_multiplayer_ui_v09.cpp",
@@ -490,7 +499,7 @@ window.CODEMAP_DATA = {
       "layer": "AI",
       "summary": "Shared C++20 AI core powering CS 1.6 and HL1 Deathmatch bots: BSP NavGraph builder & query solver (nav_graph, nav_graph_query), sensory PerceptionSystem, HumanMotor aim/locomotion, UtilityBrain, SquadBlackboard, and tactical/arena adapters.",
       "file_count": 20,
-      "total_lines": 6868,
+      "total_lines": 6877,
       "files": [
         "engine/ai/include/gsr/ai/ai_agent.hpp",
         "engine/ai/include/gsr/ai/cs_tactical_adapter.hpp",
@@ -528,7 +537,7 @@ window.CODEMAP_DATA = {
       "layer": "Networking",
       "summary": "Authoritative UDP NetServer (server, server_gameplay) and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
       "file_count": 17,
-      "total_lines": 6494,
+      "total_lines": 6633,
       "files": [
         "engine/net/include/gsr/net/bitbuf.hpp",
         "engine/net/include/gsr/net/client.hpp",
@@ -650,7 +659,7 @@ window.CODEMAP_DATA = {
       "layer": "Platform",
       "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, live AI Debug Studio, UDP A2S_INFO server browser, and Safe Mode recovery.",
       "file_count": 11,
-      "total_lines": 4136,
+      "total_lines": 4239,
       "files": [
         "platform/windows/launcher/Cargo.toml",
         "platform/windows/launcher/build.rs",
@@ -782,7 +791,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1487,
+      "total_lines": 1514,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -844,7 +853,7 @@ window.CODEMAP_DATA = {
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
       "file_count": 10,
-      "total_lines": 566,
+      "total_lines": 567,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -905,21 +914,45 @@ window.CODEMAP_DATA = {
       "symbol_count": 48
     },
     {
+      "path": "engine/world/src/world_sim_triggers.cpp",
+      "module": "engine/world",
+      "lines": 1328,
+      "symbol_count": 20
+    },
+    {
+      "path": "engine/runtime/src/engine_remote_models.cpp",
+      "module": "engine/runtime",
+      "lines": 1316,
+      "symbol_count": 8
+    },
+    {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
       "lines": 1316,
       "symbol_count": 4
     },
     {
+      "path": "engine/runtime/src/engine_combat.cpp",
+      "module": "engine/runtime",
+      "lines": 1311,
+      "symbol_count": 23
+    },
+    {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1307,
+      "lines": 1308,
       "symbol_count": 42
+    },
+    {
+      "path": "platform/windows/launcher/src/ai_studio.rs",
+      "module": "platform/windows",
+      "lines": 1305,
+      "symbol_count": 20
     },
     {
       "path": "engine/runtime/src/engine_commands.cpp",
       "module": "engine/runtime",
-      "lines": 1301,
+      "lines": 1302,
       "symbol_count": 1
     },
     {
@@ -929,16 +962,16 @@ window.CODEMAP_DATA = {
       "symbol_count": 9
     },
     {
-      "path": "engine/runtime/src/engine_combat.cpp",
-      "module": "engine/runtime",
-      "lines": 1276,
-      "symbol_count": 23
+      "path": "engine/world/src/cs_match_bots.cpp",
+      "module": "engine/world",
+      "lines": 1261,
+      "symbol_count": 1
     },
     {
-      "path": "engine/world/src/world_sim_triggers.cpp",
-      "module": "engine/world",
-      "lines": 1270,
-      "symbol_count": 17
+      "path": "tests/test_ai_bots_tactical.cpp",
+      "module": "tests",
+      "lines": 1248,
+      "symbol_count": 9
     },
     {
       "path": "platform/desktop/platform_win32.cpp",
@@ -953,34 +986,10 @@ window.CODEMAP_DATA = {
       "symbol_count": 21
     },
     {
-      "path": "platform/windows/launcher/src/ui.rs",
-      "module": "platform/windows",
-      "lines": 1232,
-      "symbol_count": 21
-    },
-    {
-      "path": "engine/runtime/src/engine_world_load.cpp",
-      "module": "engine/runtime",
-      "lines": 1218,
-      "symbol_count": 7
-    },
-    {
-      "path": "engine/runtime/src/engine_remote_models.cpp",
-      "module": "engine/runtime",
-      "lines": 1214,
-      "symbol_count": 8
-    },
-    {
-      "path": "platform/windows/launcher/src/ai_studio.rs",
-      "module": "platform/windows",
-      "lines": 1213,
-      "symbol_count": 20
-    },
-    {
-      "path": "engine/world/src/cs_match_bots.cpp",
+      "path": "engine/world/include/gsr/world/cs_match.hpp",
       "module": "engine/world",
-      "lines": 1194,
-      "symbol_count": 1
+      "lines": 1233,
+      "symbol_count": 13
     }
   ],
   "files": [
@@ -996,7 +1005,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 386,
+      "lines": 403,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1005,7 +1014,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 607,
+      "lines": 616,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -1032,7 +1041,7 @@ window.CODEMAP_DATA = {
     {
       "path": "README.md",
       "module": "(root)",
-      "lines": 247,
+      "lines": 248,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1149,7 +1158,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 72,
+      "lines": 73,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1345,7 +1354,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ai/include/gsr/ai/world_view.hpp",
       "module": "engine/ai",
-      "lines": 125,
+      "lines": 126,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -2105,7 +2114,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ai/src/perception.cpp",
       "module": "engine/ai",
-      "lines": 442,
+      "lines": 450,
       "ext": ".cpp",
       "symbol_count": 13,
       "symbols": [
@@ -2149,41 +2158,41 @@ window.CODEMAP_DATA = {
           "name": "PerceptionSystem::update_vision",
           "line": 108,
           "doc": "",
-          "span": 160
+          "span": 168
         },
         {
           "name": "PerceptionSystem::process_sound",
-          "line": 268,
+          "line": 276,
           "doc": "",
           "span": 51
         },
         {
           "name": "PerceptionSystem::ingest_shared_threat",
-          "line": 319,
+          "line": 327,
           "doc": "",
           "span": 30
         },
         {
           "name": "PerceptionSystem::select_primary_target",
-          "line": 349,
+          "line": 357,
           "doc": "",
           "span": 42
         },
         {
           "name": "PerceptionSystem::is_near_lkp",
-          "line": 391,
+          "line": 399,
           "doc": "",
           "span": 21
         },
         {
           "name": "PerceptionSystem::extrapolate_lkp",
-          "line": 412,
+          "line": 420,
           "doc": "",
           "span": 18
         },
         {
           "name": "PerceptionSystem::strongest_recent_sound",
-          "line": 430,
+          "line": 438,
           "doc": "",
           "span": 13
         }
@@ -6063,7 +6072,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/net/include/gsr/net/client.hpp",
       "module": "engine/net",
-      "lines": 228,
+      "lines": 230,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -6215,7 +6224,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/net/include/gsr/net/protocol.hpp",
       "module": "engine/net",
-      "lines": 244,
+      "lines": 256,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -6228,9 +6237,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/net/include/gsr/net/server.hpp",
       "module": "engine/net",
-      "lines": 225,
+      "lines": 237,
       "ext": ".hpp",
-      "symbol_count": 2,
+      "symbol_count": 4,
       "symbols": [
         {
           "name": "set_world_entity_states",
@@ -6242,7 +6251,19 @@ window.CODEMAP_DATA = {
           "name": "set_npc_states",
           "line": 88,
           "doc": "",
-          "span": 138
+          "span": 3
+        },
+        {
+          "name": "set_bot_states",
+          "line": 91,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "take_bot_hit_events",
+          "line": 96,
+          "doc": "",
+          "span": 142
         }
       ],
       "deps": [
@@ -6315,7 +6336,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/net/src/client.cpp",
       "module": "engine/net",
-      "lines": 1166,
+      "lines": 1215,
       "ext": ".cpp",
       "symbol_count": 41,
       "symbols": [
@@ -6425,143 +6446,143 @@ window.CODEMAP_DATA = {
           "name": "NetClient::handle_payload",
           "line": 375,
           "doc": "",
-          "span": 291
+          "span": 318
         },
         {
           "name": "NetClient::update_bandwidth_stats",
-          "line": 666,
+          "line": 693,
           "doc": "",
           "span": 23
         },
         {
           "name": "NetClient::net_graph_stats",
-          "line": 689,
+          "line": 716,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetClient::poll",
-          "line": 705,
+          "line": 732,
           "doc": "",
           "span": 52
         },
         {
           "name": "NetClient::reconcile_local_player",
-          "line": 757,
+          "line": 784,
           "doc": "",
           "span": 87
         },
         {
           "name": "NetClient::sample_reconcile_offset_goldsrc",
-          "line": 844,
+          "line": 871,
           "doc": "",
           "span": 17
         },
         {
           "name": "NetClient::sample_remote_players",
-          "line": 861,
+          "line": 888,
           "doc": "",
-          "span": 99
+          "span": 118
         },
         {
           "name": "NetClient::active_players",
-          "line": 960,
+          "line": 1006,
           "doc": "",
-          "span": 13
+          "span": 16
         },
         {
           "name": "NetClient::local_player_state",
-          "line": 973,
+          "line": 1022,
           "doc": "",
           "span": 5
         },
         {
           "name": "NetClient::take_chat_events",
-          "line": 978,
+          "line": 1027,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_kill_events",
-          "line": 984,
+          "line": 1033,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_weapon_fire_events",
-          "line": 990,
+          "line": 1039,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_world_entity_states",
-          "line": 996,
+          "line": 1045,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetClient::take_map_change_event",
-          "line": 1004,
+          "line": 1053,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_hit_confirm_events",
-          "line": 1010,
+          "line": 1059,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_projectile_events",
-          "line": 1016,
+          "line": 1065,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_npc_states",
-          "line": 1022,
+          "line": 1071,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetClient::take_rcon_replies",
-          "line": 1030,
+          "line": 1079,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::consume_voice_packets",
-          "line": 1036,
+          "line": 1085,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::active_voice_speakers",
-          "line": 1042,
+          "line": 1091,
           "doc": "",
           "span": 18
         },
         {
           "name": "LanScanner::start_scan",
-          "line": 1060,
+          "line": 1109,
           "doc": "=============================================================================",
           "span": 16
         },
         {
           "name": "LanScanner::query_a2s_info",
-          "line": 1076,
+          "line": 1125,
           "doc": "",
           "span": 13
         },
         {
           "name": "LanScanner::poll",
-          "line": 1089,
+          "line": 1138,
           "doc": "",
           "span": 73
         },
         {
           "name": "LanScanner::stop",
-          "line": 1162,
+          "line": 1211,
           "doc": "",
           "span": 5
         }
@@ -6968,7 +6989,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/net/src/server_gameplay.cpp",
       "module": "engine/net",
-      "lines": 842,
+      "lines": 906,
       "ext": ".cpp",
       "symbol_count": 12,
       "symbols": [
@@ -6994,53 +7015,53 @@ window.CODEMAP_DATA = {
           "name": "NetServer::resolve_hitscan",
           "line": 103,
           "doc": "",
-          "span": 184
+          "span": 219
         },
         {
           "name": "NetServer::handle_client_payload",
-          "line": 287,
+          "line": 322,
           "doc": "",
           "span": 223
         },
         {
           "name": "NetServer::process_incoming",
-          "line": 510,
+          "line": 545,
           "doc": "",
           "span": 32
         },
         {
           "name": "NetServer::build_player_state",
-          "line": 542,
+          "line": 577,
           "doc": "",
           "span": 27
         },
         {
           "name": "NetServer::broadcast_snapshots",
-          "line": 569,
+          "line": 604,
           "doc": "",
-          "span": 127
+          "span": 156
         },
         {
           "name": "NetServer::check_match_rules",
-          "line": 696,
+          "line": 760,
           "doc": "",
           "span": 81
         },
         {
           "name": "NetServer::register_invite_token",
-          "line": 777,
+          "line": 841,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetServer::validate_invite_token",
-          "line": 785,
+          "line": 849,
           "doc": "",
           "span": 7
         },
         {
           "name": "NetServer::tick",
-          "line": 792,
+          "line": 856,
           "doc": "",
           "span": 51
         }
@@ -7894,7 +7915,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
       "module": "engine/rhi",
-      "lines": 344,
+      "lines": 364,
       "ext": ".hpp",
       "symbol_count": 3,
       "symbols": [
@@ -7914,7 +7935,7 @@ window.CODEMAP_DATA = {
           "name": "parse_backend_type",
           "line": 46,
           "doc": "",
-          "span": 299
+          "span": 319
         }
       ],
       "deps": [
@@ -7924,7 +7945,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/rhi_factory.cpp",
       "module": "engine/rhi",
-      "lines": 389,
+      "lines": 393,
       "ext": ".cpp",
       "symbol_count": 13,
       "symbols": [
@@ -7956,53 +7977,53 @@ window.CODEMAP_DATA = {
           "name": "sort_translucent_back_to_front",
           "line": 79,
           "doc": "",
-          "span": 32
+          "span": 36
         },
         {
           "name": "build_scene_fx_uniforms",
-          "line": 111,
+          "line": 115,
           "doc": "",
           "span": 48
         },
         {
           "name": "pack_studio_ambient_rgb",
-          "line": 159,
+          "line": 163,
           "doc": "",
           "span": 7
         },
         {
           "name": "unpack_studio_ambient_rgb",
-          "line": 166,
+          "line": 170,
           "doc": "",
           "span": 12
         },
         {
           "name": "evaluate_goldsrc_renderfx_alpha",
-          "line": 178,
+          "line": 182,
           "doc": "",
           "span": 61
         },
         {
           "name": "compute_camera_up_with_roll",
-          "line": 239,
+          "line": 243,
           "doc": "",
           "span": 26
         },
         {
           "name": "build_procedural_decal_atlas_rgba8",
-          "line": 265,
+          "line": 269,
           "doc": "",
           "span": 84
         },
         {
           "name": "load_pipeline_cache_bytes",
-          "line": 349,
+          "line": 353,
           "doc": "",
           "span": 14
         },
         {
           "name": "save_pipeline_cache_bytes",
-          "line": 363,
+          "line": 367,
           "doc": "",
           "span": 27
         }
@@ -8294,7 +8315,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 804,
+      "lines": 860,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -8302,7 +8323,7 @@ window.CODEMAP_DATA = {
           "name": "Dx12Device::render_demo_frame",
           "line": 7,
           "doc": "",
-          "span": 798
+          "span": 854
         }
       ],
       "deps": []
@@ -8310,7 +8331,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/dx12/dx12_pipelines.cpp",
       "module": "engine/rhi",
-      "lines": 469,
+      "lines": 470,
       "ext": ".cpp",
       "symbol_count": 5,
       "symbols": [
@@ -8342,7 +8363,7 @@ window.CODEMAP_DATA = {
           "name": "Dx12Device::create_static_resources",
           "line": 382,
           "doc": "",
-          "span": 88
+          "span": 89
         }
       ],
       "deps": []
@@ -8955,7 +8976,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/metal/metal_frame_record.mm",
       "module": "engine/rhi",
-      "lines": 648,
+      "lines": 744,
       "ext": ".mm",
       "symbol_count": 1,
       "symbols": [
@@ -8963,7 +8984,7 @@ window.CODEMAP_DATA = {
           "name": "MetalDevice::render_demo_frame",
           "line": 7,
           "doc": "",
-          "span": 642
+          "span": 738
         }
       ],
       "deps": []
@@ -9163,31 +9184,55 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/null/null_device.cpp",
       "module": "engine/rhi",
-      "lines": 92,
+      "lines": 135,
       "ext": ".cpp",
-      "symbol_count": 4,
+      "symbol_count": 8,
       "symbols": [
         {
+          "name": "upload_world",
+          "line": 41,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "update_world_indices",
+          "line": 45,
+          "doc": "",
+          "span": 4
+        },
+        {
           "name": "update_world_lightmap",
-          "line": 43,
+          "line": 49,
           "doc": "",
           "span": 9
         },
         {
           "name": "upload_ui_texture",
-          "line": 52,
+          "line": 58,
           "doc": "",
           "span": 10
         },
         {
           "name": "update_hud_batches",
-          "line": 62,
+          "line": 68,
           "doc": "",
-          "span": 26
+          "span": 6
+        },
+        {
+          "name": "update_dynamic_entities",
+          "line": 74,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "render_demo_frame",
+          "line": 81,
+          "doc": "",
+          "span": 50
         },
         {
           "name": "create_null_device",
-          "line": 88,
+          "line": 131,
           "doc": "",
           "span": 5
         }
@@ -9448,7 +9493,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 902,
+      "lines": 991,
       "ext": ".cpp",
       "symbol_count": 3,
       "symbols": [
@@ -9468,7 +9513,7 @@ window.CODEMAP_DATA = {
           "name": "VulkanDevice::record_frame_commands",
           "line": 278,
           "doc": "",
-          "span": 625
+          "span": 714
         }
       ],
       "deps": []
@@ -9776,7 +9821,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 944,
+      "lines": 956,
       "ext": ".hpp",
       "symbol_count": 5,
       "symbols": [
@@ -9808,7 +9853,7 @@ window.CODEMAP_DATA = {
           "name": "neural_render_status",
           "line": 409,
           "doc": "",
-          "span": 536
+          "span": 548
         }
       ],
       "deps": [
@@ -9827,7 +9872,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/include/gsr/runtime/engine_ffi.h",
       "module": "engine/runtime",
-      "lines": 207,
+      "lines": 215,
       "ext": ".h",
       "symbol_count": 0,
       "symbols": [],
@@ -9915,7 +9960,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1307,
+      "lines": 1308,
       "ext": ".cpp",
       "symbol_count": 42,
       "symbols": [
@@ -10133,41 +10178,41 @@ window.CODEMAP_DATA = {
           "name": "Engine::shutdown",
           "line": 949,
           "doc": "",
-          "span": 91
+          "span": 92
         },
         {
           "name": "Engine::serialize_save_state",
-          "line": 1040,
+          "line": 1041,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::deserialize_save_state",
-          "line": 1067,
+          "line": 1068,
           "doc": "",
           "span": 133
         },
         {
           "name": "Engine::take_restored_view_angles",
-          "line": 1200,
+          "line": 1201,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::save_game",
-          "line": 1208,
+          "line": 1209,
           "doc": "",
           "span": 30
         },
         {
           "name": "Engine::has_save_slot",
-          "line": 1238,
+          "line": 1239,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::load_game",
-          "line": 1251,
+          "line": 1252,
           "doc": "",
           "span": 57
         }
@@ -10181,7 +10226,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_ai_studio.cpp",
       "module": "engine/runtime",
-      "lines": 645,
+      "lines": 695,
       "ext": ".cpp",
       "symbol_count": 16,
       "symbols": [
@@ -10249,37 +10294,37 @@ window.CODEMAP_DATA = {
           "name": "Engine::apply_ai_studio_command",
           "line": 126,
           "doc": "",
-          "span": 121
+          "span": 167
         },
         {
           "name": "Engine::poll_ai_studio_bridge",
-          "line": 247,
+          "line": 293,
           "doc": "",
           "span": 43
         },
         {
           "name": "Engine::read_cached_ai_studio_snapshot",
-          "line": 290,
+          "line": 336,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::refresh_ai_studio_cached_snapshot",
-          "line": 295,
+          "line": 341,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::update_ai_debug_studio_camera",
-          "line": 302,
+          "line": 348,
           "doc": "",
           "span": 62
         },
         {
           "name": "Engine::export_ai_studio_snapshot",
-          "line": 364,
+          "line": 410,
           "doc": "",
-          "span": 282
+          "span": 286
         }
       ],
       "deps": [
@@ -10473,9 +10518,77 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "path": "engine/runtime/src/engine_bot_debug.cpp",
+      "module": "engine/runtime",
+      "lines": 672,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "lower_trim",
+          "line": 24,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "bot_anim_state_short_label",
+          "line": 35,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "Engine::resolve_watched_bot_index",
+          "line": 51,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "Engine::resolve_first_person_bot_ids",
+          "line": 70,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "Engine::trace_player_crosshair_ground_goldsrc",
+          "line": 88,
+          "doc": "",
+          "span": 31
+        },
+        {
+          "name": "Engine::configure_bot_pip_camera",
+          "line": 119,
+          "doc": "",
+          "span": 91
+        },
+        {
+          "name": "Engine::draw_bot_pip_hud_overlay",
+          "line": 210,
+          "doc": "",
+          "span": 66
+        },
+        {
+          "name": "Engine::append_bot_hitbox_debug_ribbons",
+          "line": 276,
+          "doc": "",
+          "span": 52
+        },
+        {
+          "name": "Engine::register_bot_debug_cvars_and_commands",
+          "line": 328,
+          "doc": "",
+          "span": 345
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats",
+        "engine/runtime"
+      ]
+    },
+    {
       "path": "engine/runtime/src/engine_combat.cpp",
       "module": "engine/runtime",
-      "lines": 1276,
+      "lines": 1311,
       "ext": ".cpp",
       "symbol_count": 23,
       "symbols": [
@@ -10543,77 +10656,77 @@ window.CODEMAP_DATA = {
           "name": "Engine::apply_cs_match_events",
           "line": 292,
           "doc": "",
-          "span": 127
+          "span": 158
         },
         {
           "name": "Engine::spawn_impact_sparks",
-          "line": 419,
+          "line": 450,
           "doc": "",
           "span": 35
         },
         {
           "name": "Engine::spawn_debris_chunks",
-          "line": 454,
+          "line": 485,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::spawn_bullet_decal",
-          "line": 487,
+          "line": 518,
           "doc": "",
           "span": 18
         },
         {
           "name": "Engine::spawn_explosion_fx",
-          "line": 505,
+          "line": 536,
           "doc": "",
           "span": 17
         },
         {
           "name": "Engine::detonate_explosion",
-          "line": 522,
+          "line": 553,
           "doc": "",
           "span": 103
         },
         {
           "name": "Engine::step_projectiles",
-          "line": 625,
+          "line": 656,
           "doc": "",
           "span": 155
         },
         {
           "name": "Engine::step_sparks_and_decals",
-          "line": 780,
+          "line": 811,
           "doc": "",
-          "span": 292
+          "span": 296
         },
         {
           "name": "Engine::trigger_screen_flash",
-          "line": 1072,
+          "line": 1107,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::apply_damage",
-          "line": 1079,
+          "line": 1114,
           "doc": "",
           "span": 41
         },
         {
           "name": "Engine::active_net_weapon_id",
-          "line": 1120,
+          "line": 1155,
           "doc": "",
           "span": 31
         },
         {
           "name": "Engine::apply_cs_damage",
-          "line": 1151,
+          "line": 1186,
           "doc": "",
           "span": 39
         },
         {
           "name": "Engine::respawn_player",
-          "line": 1190,
+          "line": 1225,
           "doc": "",
           "span": 87
         }
@@ -10627,7 +10740,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_commands.cpp",
       "module": "engine/runtime",
-      "lines": 1301,
+      "lines": 1302,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -10635,7 +10748,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::register_default_cvars_and_commands",
           "line": 31,
           "doc": "",
-          "span": 1271
+          "span": 1272
         }
       ],
       "deps": [
@@ -10740,7 +10853,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_frame.cpp",
       "module": "engine/runtime",
-      "lines": 963,
+      "lines": 1039,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -10748,7 +10861,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::step_player",
           "line": 30,
           "doc": "",
-          "span": 934
+          "span": 1010
         }
       ],
       "deps": [
@@ -11236,7 +11349,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_remote_models.cpp",
       "module": "engine/runtime",
-      "lines": 1214,
+      "lines": 1316,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -11286,7 +11399,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::update_remote_player_meshes",
           "line": 474,
           "doc": "",
-          "span": 741
+          "span": 843
         }
       ],
       "deps": [
@@ -11298,7 +11411,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_render.cpp",
       "module": "engine/runtime",
-      "lines": 783,
+      "lines": 794,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -11306,7 +11419,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::render_frame",
           "line": 30,
           "doc": "",
-          "span": 754
+          "span": 765
         }
       ],
       "deps": [
@@ -11488,7 +11601,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_world_assets.cpp",
       "module": "engine/runtime",
-      "lines": 694,
+      "lines": 696,
       "ext": ".cpp",
       "symbol_count": 6,
       "symbols": [
@@ -11508,25 +11621,25 @@ window.CODEMAP_DATA = {
           "name": "Engine::refresh_mod_from_assets",
           "line": 351,
           "doc": "",
-          "span": 125
+          "span": 126
         },
         {
           "name": "Engine::read_registered_asset",
-          "line": 476,
+          "line": 477,
           "doc": "",
           "span": 22
         },
         {
           "name": "Engine::read_ui_asset_bytes",
-          "line": 498,
+          "line": 499,
           "doc": "",
           "span": 90
         },
         {
           "name": "Engine::unload_world",
-          "line": 588,
+          "line": 589,
           "doc": "",
-          "span": 107
+          "span": 108
         }
       ],
       "deps": [
@@ -11538,7 +11651,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_world_load.cpp",
       "module": "engine/runtime",
-      "lines": 1218,
+      "lines": 1220,
       "ext": ".cpp",
       "symbol_count": 7,
       "symbols": [
@@ -11552,37 +11665,37 @@ window.CODEMAP_DATA = {
           "name": "Engine::set_game_folder",
           "line": 35,
           "doc": "",
-          "span": 94
+          "span": 95
         },
         {
           "name": "Engine::start_new_game",
-          "line": 129,
+          "line": 130,
           "doc": "",
           "span": 17
         },
         {
           "name": "Engine::start_hazard_course",
-          "line": 146,
+          "line": 147,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::load_bsp_file",
-          "line": 156,
+          "line": 157,
           "doc": "",
           "span": 28
         },
         {
           "name": "Engine::load_and_upload_skybox",
-          "line": 184,
+          "line": 185,
           "doc": "",
           "span": 45
         },
         {
           "name": "Engine::load_bsp_memory",
-          "line": 229,
+          "line": 230,
           "doc": "",
-          "span": 990
+          "span": 991
         }
       ],
       "deps": [
@@ -12153,69 +12266,87 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/include/gsr/world/cs_match.hpp",
       "module": "engine/world",
-      "lines": 856,
+      "lines": 1233,
       "ext": ".hpp",
-      "symbol_count": 10,
+      "symbol_count": 13,
       "symbols": [
         {
           "name": "bot_tactical_intent_name",
-          "line": 43,
+          "line": 45,
           "doc": "",
-          "span": 365
+          "span": 494
         },
         {
           "name": "clear",
-          "line": 408,
+          "line": 539,
           "doc": "",
-          "span": 138
+          "span": 140
         },
         {
           "name": "nav_node_count",
-          "line": 546,
+          "line": 679,
           "doc": "",
           "span": 4
         },
         {
           "name": "ai_squad",
-          "line": 550,
+          "line": 683,
           "doc": "",
           "span": 3
         },
         {
           "name": "set_dm_pickups",
-          "line": 553,
+          "line": 686,
           "doc": "",
           "span": 5
         },
         {
           "name": "trigger_dm_crossfire_siren",
-          "line": 558,
+          "line": 691,
           "doc": "",
-          "span": 17
+          "span": 61
         },
         {
           "name": "set_player_match_stats",
-          "line": 575,
+          "line": 752,
           "doc": "",
-          "span": 35
+          "span": 28
+        },
+        {
+          "name": "consume_bot_bullet_impacts",
+          "line": 780,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "set_player_telemetry",
+          "line": 785,
+          "doc": "",
+          "span": 55
         },
         {
           "name": "set_bounty_coalition_enabled",
-          "line": 610,
+          "line": 840,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_bounty_coalition_active",
-          "line": 618,
+          "line": 848,
           "doc": "",
-          "span": 74
+          "span": 87
         },
         {
           "name": "teleport_bot",
-          "line": 692,
+          "line": 935,
           "doc": "",
-          "span": 165
+          "span": 28
+        },
+        {
+          "name": "set_player_status",
+          "line": 963,
+          "doc": "",
+          "span": 271
         }
       ],
       "deps": [
@@ -12278,7 +12409,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/include/gsr/world/world_simulation.hpp",
       "module": "engine/world",
-      "lines": 825,
+      "lines": 854,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -12292,7 +12423,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match.cpp",
       "module": "engine/world",
-      "lines": 788,
+      "lines": 805,
       "ext": ".cpp",
       "symbol_count": 10,
       "symbols": [
@@ -12312,47 +12443,47 @@ window.CODEMAP_DATA = {
           "name": "CsMatchSystem::equip_bot_for_round",
           "line": 71,
           "doc": "",
-          "span": 94
+          "span": 103
         },
         {
           "name": "CsMatchSystem::add_bot",
-          "line": 165,
+          "line": 174,
           "doc": "",
           "span": 84
         },
         {
           "name": "CsMatchSystem::set_bot_quota",
-          "line": 249,
+          "line": 258,
           "doc": "",
           "span": 29
         },
         {
           "name": "CsMatchSystem::kick_bots",
-          "line": 278,
+          "line": 287,
           "doc": "",
           "span": 46
         },
         {
           "name": "CsMatchSystem::kill_all_bots",
-          "line": 324,
+          "line": 333,
           "doc": "",
           "span": 29
         },
         {
           "name": "CsMatchSystem::reset_bots_for_new_round",
-          "line": 353,
+          "line": 362,
           "doc": "",
-          "span": 159
+          "span": 167
         },
         {
           "name": "CsMatchSystem::pick_bot_goal",
-          "line": 512,
+          "line": 529,
           "doc": "",
           "span": 229
         },
         {
           "name": "CsMatchSystem::apply_player_radio_command",
-          "line": 741,
+          "line": 758,
           "doc": "",
           "span": 48
         }
@@ -12363,75 +12494,113 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "path": "engine/world/src/cs_match_bot_ballistics.cpp",
+      "module": "engine/world",
+      "lines": 349,
+      "ext": ".cpp",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "wallbang_penetration_depth_for",
+          "line": 17,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "wallbang_damage_scale_for",
+          "line": 33,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "pellet_count_for",
+          "line": 41,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "spread_cone_deg_for",
+          "line": 48,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "raycast_player_obb",
+          "line": 83,
+          "doc": "`player_pos_g` is PlayerMove::origin_goldsrc() (Hull-1 center = feet+36u standing; Hull-3 center = feet+18u crouched).",
+          "span": 57
+        },
+        {
+          "name": "CsMatchSystem::fire_bot_ballistic_shot",
+          "line": 140,
+          "doc": "",
+          "span": 210
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats",
+        "engine/world"
+      ]
+    },
+    {
       "path": "engine/world/src/cs_match_bot_combat.cpp",
       "module": "engine/world",
-      "lines": 571,
+      "lines": 636,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 9,
       "symbols": [
         {
           "name": "CsMatchSystem::move_actor_with_collision",
           "line": 22,
           "doc": "",
-          "span": 99
+          "span": 137
         },
         {
           "name": "CsMatchSystem::drop_bot_gear",
-          "line": 121,
+          "line": 159,
           "doc": "",
           "span": 32
         },
         {
           "name": "CsMatchSystem::step_bot_plant",
-          "line": 153,
+          "line": 191,
           "doc": "",
           "span": 52
         },
         {
           "name": "CsMatchSystem::step_bot_defuse",
-          "line": 205,
-          "doc": "",
-          "span": 72
-        },
-        {
-          "name": "CsMatchSystem::damage_bot",
-          "line": 277,
+          "line": 243,
           "doc": "",
           "span": 110
         },
         {
+          "name": "CsMatchSystem::damage_bot",
+          "line": 353,
+          "doc": "",
+          "span": 123
+        },
+        {
           "name": "CsMatchSystem::record_bot_kill_on_player",
-          "line": 387,
+          "line": 476,
           "doc": "",
-          "span": 40
-        },
-        {
-          "name": "canonical_humanoid_hitbox_rig",
-          "line": 427,
-          "doc": "",
-          "span": 40
-        },
-        {
-          "name": "identity_single_bone",
-          "line": 467,
-          "doc": "",
-          "span": 11
+          "span": 38
         },
         {
           "name": "CsMatchSystem::raycast_hit_bot_or_hostage",
-          "line": 478,
+          "line": 514,
           "doc": "",
-          "span": 72
+          "span": 101
         },
         {
           "name": "CsMatchSystem::alive_ct_bots",
-          "line": 550,
+          "line": 615,
           "doc": "",
           "span": 10
         },
         {
           "name": "CsMatchSystem::alive_t_bots",
-          "line": 560,
+          "line": 625,
           "doc": "",
           "span": 12
         }
@@ -12445,7 +12614,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match_bot_locomotion.cpp",
       "module": "engine/world",
-      "lines": 485,
+      "lines": 578,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -12453,7 +12622,141 @@ window.CODEMAP_DATA = {
           "name": "CsMatchSystem::step_bot_locomotion",
           "line": 13,
           "doc": "",
-          "span": 473
+          "span": 566
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
+      "path": "engine/world/src/cs_match_bot_physics.cpp",
+      "module": "engine/world",
+      "lines": 419,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "content_severity",
+          "line": 26,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "try_push_actor_hull",
+          "line": 33,
+          "doc": "",
+          "span": 32
+        },
+        {
+          "name": "compute_aabb_separation_xy",
+          "line": 65,
+          "doc": "",
+          "span": 31
+        },
+        {
+          "name": "CsMatchSystem::compute_bot_water_level",
+          "line": 96,
+          "doc": "",
+          "span": 25
+        },
+        {
+          "name": "CsMatchSystem::step_bot_water_and_hazards",
+          "line": 121,
+          "doc": "",
+          "span": 84
+        },
+        {
+          "name": "CsMatchSystem::step_bot_mover_carry",
+          "line": 205,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "CsMatchSystem::apply_bot_fall_damage",
+          "line": 244,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "CsMatchSystem::resolve_actor_collisions",
+          "line": 263,
+          "doc": "",
+          "span": 67
+        },
+        {
+          "name": "CsMatchSystem::resolve_player_actor_collision",
+          "line": 330,
+          "doc": "",
+          "span": 90
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
+      "path": "engine/world/src/cs_match_bot_puppeteer.cpp",
+      "module": "engine/world",
+      "lines": 515,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "transform_mdl_bone_point",
+          "line": 15,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "normalize_weapon_classname",
+          "line": 23,
+          "doc": "",
+          "span": 31
+        },
+        {
+          "name": "CsMatchSystem::teleport_bot_grounded",
+          "line": 54,
+          "doc": "",
+          "span": 47
+        },
+        {
+          "name": "CsMatchSystem::equip_bot_weapon",
+          "line": 101,
+          "doc": "",
+          "span": 41
+        },
+        {
+          "name": "CsMatchSystem::force_bot_mdl_sequence",
+          "line": 142,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "CsMatchSystem::execute_bot_puppeteer_action",
+          "line": 158,
+          "doc": "",
+          "span": 259
+        },
+        {
+          "name": "CsMatchSystem::sync_bot_posed_hitbox",
+          "line": 417,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "CsMatchSystem::clear_posed_hitboxes",
+          "line": 437,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "CsMatchSystem::collect_bot_hitbox_obbs",
+          "line": 444,
+          "doc": "",
+          "span": 72
         }
       ],
       "deps": [
@@ -12464,7 +12767,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match_bots.cpp",
       "module": "engine/world",
-      "lines": 1194,
+      "lines": 1261,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -12472,7 +12775,7 @@ window.CODEMAP_DATA = {
           "name": "CsMatchSystem::step_bots",
           "line": 21,
           "doc": "",
-          "span": 1174
+          "span": 1241
         }
       ],
       "deps": [
@@ -12483,147 +12786,153 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match_dm.cpp",
       "module": "engine/world",
-      "lines": 713,
+      "lines": 923,
       "ext": ".cpp",
-      "symbol_count": 23,
+      "symbol_count": 24,
       "symbols": [
         {
           "name": "CsMatchSystem::weapon_stats_for",
           "line": 22,
           "doc": "============================================================================",
-          "span": 78
+          "span": 130
         },
         {
           "name": "CsMatchSystem::set_bot_difficulty",
-          "line": 100,
+          "line": 152,
           "doc": "",
           "span": 12
         },
         {
           "name": "CsMatchSystem::set_bot_aggression",
-          "line": 112,
+          "line": 164,
           "doc": "",
           "span": 11
         },
         {
           "name": "CsMatchSystem::set_bot_teamwork",
-          "line": 123,
+          "line": 175,
           "doc": "",
           "span": 11
         },
         {
           "name": "CsMatchSystem::set_bot_confidence_override",
-          "line": 134,
+          "line": 186,
           "doc": "",
           "span": 15
         },
         {
           "name": "CsMatchSystem::dm_weapon_classname",
-          "line": 149,
+          "line": 201,
           "doc": "",
           "span": 18
         },
         {
           "name": "CsMatchSystem::dm_weapon_id_from_classname",
-          "line": 167,
+          "line": 219,
           "doc": "",
           "span": 15
         },
         {
           "name": "CsMatchSystem::dm_weapon_tier_score",
-          "line": 182,
+          "line": 234,
           "doc": "",
           "span": 18
         },
         {
           "name": "CsMatchSystem::switch_bot_dm_weapon",
-          "line": 200,
+          "line": 252,
           "doc": "",
           "span": 25
         },
         {
           "name": "CsMatchSystem::select_best_dm_weapon",
-          "line": 225,
+          "line": 277,
           "doc": "",
           "span": 52
         },
         {
           "name": "CsMatchSystem::bot_needs_dm_pickup",
-          "line": 277,
+          "line": 329,
           "doc": "",
           "span": 45
         },
         {
           "name": "CsMatchSystem::apply_dm_pickup_to_bot",
-          "line": 322,
+          "line": 374,
           "doc": "",
           "span": 74
         },
         {
           "name": "CsMatchSystem::score_dm_pickup_for_bot",
-          "line": 396,
+          "line": 448,
           "doc": "",
           "span": 58
         },
         {
           "name": "CsMatchSystem::select_best_dm_pickup_index",
-          "line": 454,
+          "line": 506,
           "doc": "",
           "span": 17
         },
         {
           "name": "CsMatchSystem::set_deathmatch_mode",
-          "line": 471,
+          "line": 523,
           "doc": "",
           "span": 28
         },
         {
           "name": "CsMatchSystem::set_custom_bot_names",
-          "line": 499,
+          "line": 551,
           "doc": "",
           "span": 27
         },
         {
           "name": "CsMatchSystem::disarm_bot_satchels",
-          "line": 526,
+          "line": 578,
           "doc": "",
           "span": 11
         },
         {
           "name": "CsMatchSystem::resolve_bot_sound",
-          "line": 537,
+          "line": 589,
           "doc": "",
           "span": 24
         },
         {
           "name": "CsMatchSystem::map_learning_stats",
-          "line": 561,
+          "line": 613,
           "doc": "",
           "span": 17
         },
         {
           "name": "CsMatchSystem::sector_callouts",
-          "line": 578,
+          "line": 630,
           "doc": "",
           "span": 28
         },
         {
           "name": "CsMatchSystem::collect_bot_debug_edges",
-          "line": 606,
+          "line": 658,
           "doc": "",
           "span": 40
         },
         {
           "name": "CsMatchSystem::collect_bot_brain_inspectors",
-          "line": 646,
+          "line": 698,
           "doc": "",
           "span": 19
         },
         {
           "name": "CsMatchSystem::build_bot_debug_lines",
-          "line": 665,
+          "line": 717,
           "doc": "",
           "span": 49
+        },
+        {
+          "name": "CsMatchSystem::step_bot_dm_tactics",
+          "line": 766,
+          "doc": "",
+          "span": 158
         }
       ],
       "deps": [
@@ -12634,9 +12943,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match_internal.hpp",
       "module": "engine/world",
-      "lines": 396,
+      "lines": 489,
       "ext": ".hpp",
-      "symbol_count": 25,
+      "symbol_count": 27,
       "symbols": [
         {
           "name": "to_lower_ascii",
@@ -12786,7 +13095,19 @@ window.CODEMAP_DATA = {
           "name": "pack_nav_grid_key",
           "line": 388,
           "doc": "",
+          "span": 8
+        },
+        {
+          "name": "identity_single_bone",
+          "line": 396,
+          "doc": "",
           "span": 9
+        },
+        {
+          "name": "canonical_humanoid_hitbox_rig",
+          "line": 405,
+          "doc": "",
+          "span": 85
         }
       ],
       "deps": [
@@ -12797,7 +13118,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match_nav.cpp",
       "module": "engine/world",
-      "lines": 643,
+      "lines": 645,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -12811,41 +13132,41 @@ window.CODEMAP_DATA = {
           "name": "CsMatchSystem::find_nav_path_waypoints",
           "line": 251,
           "doc": "",
-          "span": 134
+          "span": 135
         },
         {
           "name": "CsMatchSystem::find_nav_path",
-          "line": 385,
+          "line": 386,
           "doc": "",
           "span": 116
         },
         {
           "name": "CsMatchSystem::execute_bot_repath",
-          "line": 501,
+          "line": 502,
           "doc": "",
-          "span": 23
+          "span": 24
         },
         {
           "name": "CsMatchSystem::assign_bot_goal",
-          "line": 524,
+          "line": 526,
           "doc": "",
           "span": 32
         },
         {
           "name": "CsMatchSystem::emit_ai_sound",
-          "line": 556,
+          "line": 558,
           "doc": "",
           "span": 51
         },
         {
           "name": "CsMatchSystem::alert_sound",
-          "line": 607,
+          "line": 609,
           "doc": "",
           "span": 24
         },
         {
           "name": "CsMatchSystem::try_play_radio",
-          "line": 631,
+          "line": 633,
           "doc": "",
           "span": 13
         }
@@ -12858,7 +13179,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/cs_match_objectives.cpp",
       "module": "engine/world",
-      "lines": 1139,
+      "lines": 1140,
       "ext": ".cpp",
       "symbol_count": 24,
       "symbols": [
@@ -12866,145 +13187,298 @@ window.CODEMAP_DATA = {
           "name": "CsMatchSystem::clear",
           "line": 25,
           "doc": "============================================================================",
-          "span": 46
+          "span": 49
         },
         {
           "name": "CsMatchSystem::next_rand",
-          "line": 71,
+          "line": 74,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::rand_unit",
-          "line": 80,
+          "line": 83,
           "doc": "",
           "span": 4
         },
         {
           "name": "CsMatchSystem::rand_range",
-          "line": 84,
+          "line": 87,
           "doc": "",
           "span": 4
         },
         {
           "name": "CsMatchSystem::find_bot",
-          "line": 88,
+          "line": 91,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::find_bot",
-          "line": 97,
+          "line": 100,
           "doc": "",
           "span": 13
         },
         {
           "name": "CsMatchSystem::load_from_world",
-          "line": 110,
+          "line": 113,
           "doc": "============================================================================",
           "span": 4
         },
         {
           "name": "CsMatchSystem::load_from_bsp_entities",
-          "line": 114,
+          "line": 117,
           "doc": "",
           "span": 223
         },
         {
           "name": "CsMatchSystem::is_in_bomb_site",
-          "line": 337,
+          "line": 340,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::bomb_site_label",
-          "line": 346,
+          "line": 349,
           "doc": "",
           "span": 9
         },
         {
           "name": "CsMatchSystem::is_in_buyzone",
-          "line": 355,
+          "line": 358,
           "doc": "",
           "span": 32
         },
         {
           "name": "CsMatchSystem::is_in_rescue_zone",
-          "line": 387,
+          "line": 390,
           "doc": "",
           "span": 13
         },
         {
           "name": "CsMatchSystem::set_c4_timer_duration",
-          "line": 400,
+          "line": 403,
           "doc": "============================================================================",
           "span": 7
         },
         {
           "name": "CsMatchSystem::reset_bomb_state",
-          "line": 407,
+          "line": 410,
           "doc": "",
           "span": 6
         },
         {
           "name": "CsMatchSystem::detonate_c4",
-          "line": 413,
+          "line": 416,
           "doc": "",
           "span": 39
         },
         {
           "name": "CsMatchSystem::step_player_c4",
-          "line": 452,
+          "line": 455,
           "doc": "",
-          "span": 126
+          "span": 128
         },
         {
           "name": "CsMatchSystem::try_use_hostage",
-          "line": 578,
+          "line": 583,
           "doc": "============================================================================",
           "span": 33
         },
         {
           "name": "CsMatchSystem::step_hostages",
-          "line": 611,
+          "line": 616,
           "doc": "",
-          "span": 97
+          "span": 93
         },
         {
           "name": "CsMatchSystem::damage_hostage",
-          "line": 708,
+          "line": 709,
           "doc": "",
           "span": 37
         },
         {
           "name": "CsMatchSystem::drop_weapon",
-          "line": 745,
+          "line": 746,
           "doc": "============================================================================",
           "span": 35
         },
         {
           "name": "CsMatchSystem::try_pickup_weapons",
-          "line": 780,
+          "line": 781,
           "doc": "",
           "span": 65
         },
         {
           "name": "CsMatchSystem::throw_grenade",
-          "line": 845,
+          "line": 846,
           "doc": "",
           "span": 34
         },
         {
           "name": "CsMatchSystem::step_grenades",
-          "line": 879,
+          "line": 880,
           "doc": "",
           "span": 248
         },
         {
           "name": "CsMatchSystem::is_line_blocked_by_smoke",
-          "line": 1127,
+          "line": 1128,
           "doc": "",
           "span": 13
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
+      "path": "engine/world/src/cs_match_tactical.cpp",
+      "module": "engine/world",
+      "lines": 394,
+      "ext": ".cpp",
+      "symbol_count": 14,
+      "symbols": [
+        {
+          "name": "is_explosive_or_non_bullet_weapon",
+          "line": 23,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "CsMatchSystem::alive_ct_members",
+          "line": 38,
+          "doc": "============================================================================",
+          "span": 8
+        },
+        {
+          "name": "CsMatchSystem::alive_t_members",
+          "line": 46,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "CsMatchSystem::can_defuse_c4",
+          "line": 58,
+          "doc": "============================================================================",
+          "span": 22
+        },
+        {
+          "name": "CsMatchSystem::is_another_defuser_active",
+          "line": 80,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "CsMatchSystem::is_bot_escorting_hostage",
+          "line": 99,
+          "doc": "============================================================================",
+          "span": 12
+        },
+        {
+          "name": "CsMatchSystem::find_hostage_nav_path",
+          "line": 111,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "CsMatchSystem::step_hostage_navigation",
+          "line": 126,
+          "doc": "",
+          "span": 69
+        },
+        {
+          "name": "CsMatchSystem::is_cs_shotgun_classname",
+          "line": 195,
+          "doc": "============================================================================",
+          "span": 4
+        },
+        {
+          "name": "CsMatchSystem::cs_weapon_reload_duration",
+          "line": 199,
+          "doc": "",
+          "span": 27
+        },
+        {
+          "name": "CsMatchSystem::cs_weapon_tier",
+          "line": 226,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "CsMatchSystem::try_bot_scavenge_dropped_rifle",
+          "line": 250,
+          "doc": "",
+          "span": 80
+        },
+        {
+          "name": "CsMatchSystem::is_shield_deflecting",
+          "line": 330,
+          "doc": "============================================================================",
+          "span": 24
+        },
+        {
+          "name": "CsMatchSystem::apply_cs_hitgroup_and_backstab",
+          "line": 354,
+          "doc": "",
+          "span": 41
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats",
+        "engine/world"
+      ]
+    },
+    {
+      "path": "engine/world/src/hl1_dm_bot_weapons.cpp",
+      "module": "engine/world",
+      "lines": 445,
+      "ext": ".cpp",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "CsMatchSystem::spawn_dm_projectile",
+          "line": 13,
+          "doc": "",
+          "span": 72
+        },
+        {
+          "name": "CsMatchSystem::emit_dm_beam",
+          "line": 85,
+          "doc": "",
+          "span": 90
+        },
+        {
+          "name": "CsMatchSystem::step_dm_beams",
+          "line": 175,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "CsMatchSystem::detonate_dm_projectile",
+          "line": 189,
+          "doc": "",
+          "span": 69
+        },
+        {
+          "name": "CsMatchSystem::step_dm_projectiles",
+          "line": 258,
+          "doc": "",
+          "span": 107
+        },
+        {
+          "name": "CsMatchSystem::select_best_dm_charger_index",
+          "line": 365,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "CsMatchSystem::step_bot_charger_use",
+          "line": 395,
+          "doc": "",
+          "span": 51
         }
       ],
       "deps": [
@@ -13613,9 +14087,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_state.cpp",
       "module": "engine/world",
-      "lines": 863,
+      "lines": 958,
       "ext": ".cpp",
-      "symbol_count": 34,
+      "symbol_count": 36,
       "symbols": [
         {
           "name": "WorldSimulation::collect_solid_boxes",
@@ -13747,77 +14221,89 @@ window.CODEMAP_DATA = {
           "name": "WorldSimulation::is_entity_moving",
           "line": 341,
           "doc": "",
-          "span": 18
+          "span": 17
+        },
+        {
+          "name": "WorldSimulation::query_actor_volume_effects",
+          "line": 358,
+          "doc": "",
+          "span": 50
+        },
+        {
+          "name": "WorldSimulation::query_actor_ground_mover",
+          "line": 408,
+          "doc": "",
+          "span": 46
         },
         {
           "name": "WorldSimulation::entity_yaw_by_targetname",
-          "line": 359,
+          "line": 454,
           "doc": "",
           "span": 18
         },
         {
           "name": "WorldSimulation::entity_yaw_delta",
-          "line": 377,
+          "line": 472,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::entity_world_pivot",
-          "line": 387,
+          "line": 482,
           "doc": "",
           "span": 14
         },
         {
           "name": "WorldSimulation::alive_npc_count",
-          "line": 401,
+          "line": 496,
           "doc": "",
           "span": 8
         },
         {
           "name": "WorldSimulation::raycast_npc",
-          "line": 409,
+          "line": 504,
           "doc": "",
           "span": 15
         },
         {
           "name": "WorldSimulation::damage_npc",
-          "line": 424,
+          "line": 519,
           "doc": "",
           "span": 35
         },
         {
           "name": "WorldSimulation::notify_npc_script_finished",
-          "line": 459,
+          "line": 554,
           "doc": "",
           "span": 14
         },
         {
           "name": "WorldSimulation::serialize_state",
-          "line": 473,
+          "line": 568,
           "doc": "",
           "span": 85
         },
         {
           "name": "WorldSimulation::deserialize_state",
-          "line": 558,
+          "line": 653,
           "doc": "",
           "span": 201
         },
         {
           "name": "WorldSimulation::try_collect_pickup_for_actor",
-          "line": 759,
+          "line": 854,
           "doc": "",
           "span": 55
         },
         {
           "name": "WorldSimulation::export_replicated_states",
-          "line": 814,
+          "line": 909,
           "doc": "",
           "span": 24
         },
         {
           "name": "WorldSimulation::apply_replicated_states",
-          "line": 838,
+          "line": 933,
           "doc": "",
           "span": 26
         }
@@ -13830,9 +14316,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_triggers.cpp",
       "module": "engine/world",
-      "lines": 1270,
+      "lines": 1328,
       "ext": ".cpp",
-      "symbol_count": 17,
+      "symbol_count": 20,
       "symbols": [
         {
           "name": "WorldSimulation::lookup_path_node",
@@ -13898,43 +14384,61 @@ window.CODEMAP_DATA = {
           "name": "WorldSimulation::activate_entity",
           "line": 500,
           "doc": "",
-          "span": 266
+          "span": 278
         },
         {
           "name": "WorldSimulation::fire_target",
-          "line": 766,
+          "line": 778,
           "doc": "",
           "span": 4
         },
         {
           "name": "WorldSimulation::fire_target_impl",
-          "line": 770,
+          "line": 782,
           "doc": "",
           "span": 301
         },
         {
           "name": "WorldSimulation::emit_dirty_slice",
-          "line": 1071,
+          "line": 1083,
           "doc": "",
           "span": 96
         },
         {
           "name": "WorldSimulation::emit_collapsed_slice",
-          "line": 1167,
+          "line": 1179,
           "doc": "",
           "span": 13
         },
         {
           "name": "WorldSimulation::damage_entity",
-          "line": 1180,
+          "line": 1192,
           "doc": "",
           "span": 54
         },
         {
           "name": "WorldSimulation::trigger_nearby_use",
-          "line": 1234,
+          "line": 1246,
           "doc": "",
-          "span": 37
+          "span": 36
+        },
+        {
+          "name": "WorldSimulation::export_charger_stations",
+          "line": 1282,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "WorldSimulation::drain_charger",
+          "line": 1308,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "WorldSimulation::take_crossfire_siren_event",
+          "line": 1322,
+          "doc": "",
+          "span": 7
         }
       ],
       "deps": [
@@ -15960,127 +16464,127 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/windows/launcher/src/ai_studio.rs",
       "module": "platform/windows",
-      "lines": 1213,
+      "lines": 1305,
       "ext": ".rs",
       "symbol_count": 20,
       "symbols": [
         {
           "name": "default",
-          "line": 44,
+          "line": 46,
           "doc": "",
           "span": 6
         },
         {
           "name": "new",
-          "line": 50,
+          "line": 52,
           "doc": "",
           "span": 26
         },
         {
           "name": "is_detached",
-          "line": 76,
+          "line": 78,
           "doc": "",
           "span": 4
         },
         {
           "name": "set_detached",
-          "line": 80,
+          "line": 82,
           "doc": "",
           "span": 4
         },
         {
           "name": "target_udp_addr",
-          "line": 84,
+          "line": 86,
           "doc": "",
           "span": 16
         },
         {
           "name": "decode_snapshot_bytes",
-          "line": 100,
+          "line": 102,
           "doc": "",
           "span": 18
         },
         {
           "name": "ingest_snapshot",
-          "line": 118,
+          "line": 120,
           "doc": "",
           "span": 36
         },
         {
           "name": "drain_udp_replies",
-          "line": 154,
+          "line": 156,
           "doc": "",
           "span": 26
         },
         {
           "name": "poll",
-          "line": 180,
+          "line": 182,
           "doc": "",
           "span": 39
         },
         {
           "name": "send_command",
-          "line": 219,
+          "line": 221,
           "doc": "",
           "span": 16
         },
         {
           "name": "render_detached_viewport_if_open",
-          "line": 235,
+          "line": 237,
           "doc": "",
           "span": 33
         },
         {
           "name": "render",
-          "line": 268,
+          "line": 270,
           "doc": "",
           "span": 5
         },
         {
           "name": "render_body",
-          "line": 273,
+          "line": 275,
           "doc": "",
           "span": 24
         },
         {
           "name": "render_top_bar",
-          "line": 297,
+          "line": 299,
           "doc": "",
           "span": 76
         },
         {
           "name": "render_disconnected_card",
-          "line": 373,
+          "line": 375,
           "doc": "",
           "span": 24
         },
         {
           "name": "render_controls_ribbon",
-          "line": 397,
+          "line": 399,
           "doc": "",
-          "span": 165
+          "span": 210
         },
         {
           "name": "render_roster_and_loadout",
-          "line": 562,
+          "line": 609,
           "doc": "",
-          "span": 233
+          "span": 278
         },
         {
           "name": "render_confidence_and_brain",
-          "line": 795,
+          "line": 887,
           "doc": "",
           "span": 186
         },
         {
           "name": "render_sparkline",
-          "line": 981,
+          "line": 1073,
           "doc": "",
           "span": 44
         },
         {
           "name": "render_tactical_radar",
-          "line": 1025,
+          "line": 1117,
           "doc": "",
           "span": 189
         }
@@ -16090,151 +16594,151 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/windows/launcher/src/ffi.rs",
       "module": "platform/windows",
-      "lines": 635,
+      "lines": 646,
       "ext": ".rs",
       "symbol_count": 24,
       "symbols": [
         {
           "name": "default",
-          "line": 45,
+          "line": 50,
           "doc": "",
           "span": 32
         },
         {
           "name": "default",
-          "line": 77,
+          "line": 82,
           "doc": "",
           "span": 57
         },
         {
           "name": "default",
-          "line": 134,
+          "line": 139,
           "doc": "",
           "span": 27
         },
         {
           "name": "default",
-          "line": 161,
+          "line": 166,
+          "doc": "",
+          "span": 93
+        },
+        {
+          "name": "default",
+          "line": 259,
           "doc": "",
           "span": 90
         },
         {
           "name": "default",
-          "line": 251,
-          "doc": "",
-          "span": 87
-        },
-        {
-          "name": "default",
-          "line": 338,
+          "line": 349,
           "doc": "",
           "span": 13
         },
         {
           "name": "new",
-          "line": 351,
+          "line": 362,
           "doc": "",
           "span": 16
         },
         {
           "name": "gsr_ffi_run_headless_smoke",
-          "line": 367,
+          "line": 378,
           "doc": "",
           "span": 5
         },
         {
           "name": "gsr_ffi_launch_desktop",
-          "line": 372,
+          "line": 383,
           "doc": "",
           "span": 27
         },
         {
           "name": "default",
-          "line": 399,
+          "line": 410,
           "doc": "",
           "span": 29
         },
         {
           "name": "cstr_ptr_to_string",
-          "line": 428,
+          "line": 439,
           "doc": "",
           "span": 9
         },
         {
           "name": "fixed_buf_to_string",
-          "line": 437,
+          "line": 448,
           "doc": "",
           "span": 9
         },
         {
           "name": "make_cstring",
-          "line": 446,
+          "line": 457,
           "doc": "",
           "span": 9
         },
         {
           "name": "make_optional_cstring",
-          "line": 455,
+          "line": 466,
           "doc": "",
           "span": 20
         },
         {
           "name": "from_safe",
-          "line": 475,
+          "line": 486,
           "doc": "",
           "span": 40
         },
         {
           "name": "default_launch_options_raw",
-          "line": 515,
+          "line": 526,
           "doc": "",
           "span": 6
         },
         {
           "name": "ffi_version",
-          "line": 521,
+          "line": 532,
           "doc": "",
           "span": 10
         },
         {
           "name": "probe_mod",
-          "line": 531,
+          "line": 542,
           "doc": "",
           "span": 37
         },
         {
           "name": "run_headless_smoke",
-          "line": 568,
+          "line": 579,
           "doc": "",
           "span": 14
         },
         {
           "name": "launch_desktop",
-          "line": 582,
+          "line": 593,
           "doc": "",
           "span": 9
         },
         {
           "name": "get_ai_studio_snapshot",
-          "line": 591,
+          "line": 602,
           "doc": "",
           "span": 4
         },
         {
           "name": "send_ai_studio_command",
-          "line": 595,
+          "line": 606,
           "doc": "",
           "span": 4
         },
         {
           "name": "verify_abi_layout",
-          "line": 599,
+          "line": 610,
           "doc": "",
           "span": 34
         },
         {
           "name": "cstr_ptr_preview",
-          "line": 633,
+          "line": 644,
           "doc": "",
           "span": 3
         }
@@ -16774,11 +17278,57 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
+      "path": "tests/test_ai_bots_physics.cpp",
+      "module": "tests",
+      "lines": 311,
+      "ext": ".cpp",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "make_submodel_box_world",
+          "line": 8,
+          "doc": "",
+          "span": 42
+        },
+        {
+          "name": "test_track2_actor_hull_collision_and_head_boost",
+          "line": 50,
+          "doc": "",
+          "span": 40
+        },
+        {
+          "name": "test_track2_water_buoyancy_swimming_and_drowning",
+          "line": 90,
+          "doc": "",
+          "span": 34
+        },
+        {
+          "name": "test_track2_fall_damage_hazards_and_push",
+          "line": 124,
+          "doc": "",
+          "span": 146
+        },
+        {
+          "name": "test_track2_bot_rides_rising_func_plat",
+          "line": 270,
+          "doc": "",
+          "span": 36
+        },
+        {
+          "name": "run_ai_bots_physics_tests",
+          "line": 306,
+          "doc": "",
+          "span": 6
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "tests/test_ai_bots_tactical.cpp",
       "module": "tests",
-      "lines": 911,
+      "lines": 1248,
       "ext": ".cpp",
-      "symbol_count": 7,
+      "symbol_count": 9,
       "symbols": [
         {
           "name": "test_v01022_multiplayer_bot_hotfix",
@@ -16817,10 +17367,22 @@ window.CODEMAP_DATA = {
           "span": 108
         },
         {
-          "name": "run_ai_bots_tactical_tests",
+          "name": "test_v0105_batch1_pip_puppeteer_hitboxes",
           "line": 904,
           "doc": "",
-          "span": 8
+          "span": 198
+        },
+        {
+          "name": "test_v0105_batch2_ballistics_stealth_brain",
+          "line": 1102,
+          "doc": "",
+          "span": 135
+        },
+        {
+          "name": "run_ai_bots_tactical_tests",
+          "line": 1237,
+          "doc": "",
+          "span": 12
         }
       ],
       "deps": []
@@ -16966,6 +17528,63 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
+      "path": "tests/test_cs_tactical_v0105.cpp",
+      "module": "tests",
+      "lines": 320,
+      "ext": ".cpp",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "make_wall_bsp30",
+          "line": 22,
+          "doc": "x > split_max              => CONTENTS_EMPTY (-1)",
+          "span": 64
+        },
+        {
+          "name": "test_cs1_c4_los_range_ground_and_single_defuser_lock",
+          "line": 86,
+          "doc": "",
+          "span": 48
+        },
+        {
+          "name": "test_cs2_alive_members_and_1v1_fake_defuse",
+          "line": 134,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "test_cs3_hostage_astar_and_no_hostage_ladder_avoidance",
+          "line": 173,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "test_cs4_reload_durations_reserve_ammo_and_rifle_scavenging",
+          "line": 211,
+          "doc": "",
+          "span": 42
+        },
+        {
+          "name": "test_cs4_tactical_shield_and_hitgroup_backstab",
+          "line": 253,
+          "doc": "",
+          "span": 61
+        },
+        {
+          "name": "run_cs_tactical_v0105_tests",
+          "line": 314,
+          "doc": "",
+          "span": 7
+        }
+      ],
+      "deps": [
+        "engine/ai",
+        "engine/formats",
+        "engine/physics",
+        "engine/world"
+      ]
+    },
+    {
       "path": "tests/test_game_dll.cpp",
       "module": "tests",
       "lines": 188,
@@ -17076,7 +17695,7 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_harness.hpp",
       "module": "tests",
-      "lines": 105,
+      "lines": 106,
       "ext": ".hpp",
       "symbol_count": 4,
       "symbols": [
@@ -17102,7 +17721,7 @@ window.CODEMAP_DATA = {
           "name": "make_synthetic_miptex",
           "line": 71,
           "doc": "",
-          "span": 35
+          "span": 36
         }
       ],
       "deps": [
@@ -17118,9 +17737,25 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "path": "tests/test_hl1_dm_track4.cpp",
+      "module": "tests",
+      "lines": 194,
+      "ext": ".cpp",
+      "symbol_count": 1,
+      "symbols": [
+        {
+          "name": "run_track4_tests",
+          "line": 3,
+          "doc": "",
+          "span": 192
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "tests/test_main.cpp",
       "module": "tests",
-      "lines": 42,
+      "lines": 43,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -17128,7 +17763,7 @@ window.CODEMAP_DATA = {
           "name": "main",
           "line": 7,
           "doc": "",
-          "span": 36
+          "span": 37
         }
       ],
       "deps": []
@@ -17627,6 +18262,49 @@ window.CODEMAP_DATA = {
   ],
   "traces": [
     {
+      "id": "v0105-bot-pip-ballistics-physics-net",
+      "title": "Live PiP Bot Camera, Posed OBB Hitboxes, Puppeteer, Shot-Time Ballistics, Bot Physics & Net Bot Replication",
+      "category": "Smart Bots & Debugger (v0.10.5)",
+      "summary": "Multi-backend corner PiP bot sub-viewport (Vulkan/DX12/Metal), 1st-person self-culling + local player 3D model, posed per-bone StudioMDL OBB hitboxes, Bot Puppeteer, shot-time wallbang ballistics, water/hazard/platform physics, CS 1.6 C4/hostage/shield fixes, HL1 DM projectiles/chargers/siren, and NetServer/NetClient BotSnapshot replication.",
+      "steps": [
+        {
+          "file": "engine/runtime/src/engine_bot_debug.cpp",
+          "symbol": "Engine::register_bot_debug_commands",
+          "role": "Registers bot_pip (0/1/2), bot_pose_freeze, bot_debug_hitboxes, bot_tp/bot_bring/bot_goto, and bot_cmd puppeteer actions plus 3D OBB wireframe overlays."
+        },
+        {
+          "file": "engine/world/src/cs_match_bot_puppeteer.cpp",
+          "symbol": "CsMatchSystem::execute_bot_puppeteer_action",
+          "role": "Drives grounded teleportation, mid-action pose freeze, forced animations, and on-demand reload/crouch/jump/shoot/plant/defuse/throw commands."
+        },
+        {
+          "file": "engine/world/src/cs_match_bot_ballistics.cpp",
+          "symbol": "CsMatchSystem::fire_bot_ballistic_shot",
+          "role": "Executes shot-time 3D raycast ballistics with CS 1.6 wallbang penetration, shotgun pellet cones, teammate/hostage body-blocking, and bullet impact decals."
+        },
+        {
+          "file": "engine/world/src/cs_match_bot_physics.cpp",
+          "symbol": "CsMatchSystem::step_bot_water_and_hazards",
+          "role": "Resolves solid actor-vs-actor hull collision, water buoyancy/swimming/drowning, fall damage, trigger_hurt/lava/slime/push volumes, and func_plat carry."
+        },
+        {
+          "file": "engine/world/src/cs_match_tactical.cpp",
+          "symbol": "CsMatchSystem::can_defuse_c4",
+          "role": "Enforces 96u + Hull-0 LOS + single-defuser C4 lock, human-inclusive 1v1 fake-defuse, hostage A* kNoHostage routing, per-weapon reloads, eco scavenging, and Tactical Shield."
+        },
+        {
+          "file": "engine/world/src/hl1_dm_bot_weapons.cpp",
+          "symbol": "CsMatchSystem::step_dm_projectiles",
+          "role": "Simulates physical HL1 DM RPG rockets, Crossbow bolts, arcing M203 grenades, hand grenades, 3D Gauss/Egon beams, and wall-charger +use channeling."
+        },
+        {
+          "file": "engine/net/src/server_gameplay.cpp",
+          "symbol": "NetServer::broadcast_snapshots",
+          "role": "Replicates live server bots via MsgType::BotSnapshot (slots >= kBotSlotBase) and resolves remote client hitscan damage against server bots."
+        }
+      ]
+    },
+    {
       "id": "v0104-spine-vfs-cvar-binds",
       "title": "GoldSrc VFS Search Chain, Flagged CVars, Cbuf/wait & Live Keybinds",
       "category": "Engine Spine (v0.10.4)",
@@ -18077,6 +18755,122 @@ window.CODEMAP_DATA = {
     }
   ],
   "releases": [
+    {
+      "tag": "v0.10.5",
+      "date": "2026-12-19",
+      "title": "GoldSrc Reborn v0.10.5 \u2014 Smart Bot AI, Posed OBB Hitboxes, Live PiP Bot Camera, Puppeteer Debugger, Bot Physics & Net Bot Replication",
+      "prev_tag": "v0.10.4",
+      "summary": "67 files changed, 6895 insertions(+), 942 deletions(-)",
+      "commits": [
+        "bd3dad4 chore(release): GoldSrc Reborn v0.10.5 (Android versionCode 55) (#76)",
+        "859094f feat(v0.10.5): Batch 4 \u2014 HL1 DM Projectiles & Beams, Wall Chargers, Crossfire Siren & Net Bot Replication (#75)",
+        "d31ded0 feat(v0.10.5): Batch 3 \u2014 Bot Physics, Water/Hazards/Platforms & CS 1.6 Tactical Overhaul (#74)",
+        "c1ee14e feat(v0.10.5): Batch 2 \u2014 Shot-Time Raycast Ballistics, Lightmap Stealth & Unified Utility/Motor Execution (#73)",
+        "21c17ab feat(v0.10.5): Batch 1 \u2014 Live PiP Bot Camera, 1st-Person/Self-Model Visibility, Posed OBB Hitboxes & Bot Puppeteer (#72)"
+      ],
+      "touched_files": [
+        {
+          "file": ".github/workflows/release.yml",
+          "changes": "4 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "17 +++"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "11 +-"
+        },
+        {
+          "file": "README.md",
+          "changes": "35 +++---"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/ai/include/gsr/ai/world_view.hpp",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/ai/src/nav_graph_query.cpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/ai/src/perception.cpp",
+          "changes": "16 ++-"
+        },
+        {
+          "file": "engine/net/include/gsr/net/client.hpp",
+          "changes": "2 +"
+        },
+        {
+          "file": "engine/net/include/gsr/net/protocol.hpp",
+          "changes": "12 ++"
+        },
+        {
+          "file": "engine/net/include/gsr/net/server.hpp",
+          "changes": "12 ++"
+        },
+        {
+          "file": "engine/net/src/client.cpp",
+          "changes": "49 ++++++++"
+        },
+        {
+          "file": "engine/net/src/server_gameplay.cpp",
+          "changes": "64 ++++++++++"
+        },
+        {
+          "file": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
+          "changes": "22 +++-"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_frame_record.cpp",
+          "changes": "156 +++++++++++++++--------"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_pipelines.cpp",
+          "changes": "3 +-"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_frame_record.mm",
+          "changes": "690 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------------------"
+        },
+        {
+          "file": "engine/rhi/src/null/null_device.cpp",
+          "changes": "51 +++++++-"
+        },
+        {
+          "file": "engine/rhi/src/rhi_factory.cpp",
+          "changes": "6 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_device_internal.hpp",
+          "changes": "8 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_frame_record.cpp",
+          "changes": "167 ++++++++++++++++++------"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_resources.cpp",
+          "changes": "4 +-"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "18 ++-"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine_ffi.h",
+          "changes": "10 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine.cpp",
+          "changes": "1 +"
+        }
+      ]
+    },
     {
       "tag": "v0.10.4",
       "date": "2026-12-18",
@@ -19925,23 +20719,33 @@ window.CODEMAP_DATA = {
       "tag": "v0.9.3",
       "date": "2026-12-13",
       "title": "GoldSrc Reborn v0.9.3 \u2014 Classic CS 1.6 Create Server, Server Browser, Friends & gsr_relay (DLSS 5 temporarily removed)",
-      "prev_tag": "v0.9.2",
-      "summary": "27 files changed, 4420 insertions(+), 230 deletions(-)",
+      "prev_tag": "",
+      "summary": "23 files changed, 3894 insertions(+), 306 deletions(-)",
       "commits": [
         "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
         "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
         "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
         "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
-        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics"
+        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
+        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
+        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
+        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
+        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
+        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
+        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
+        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
+        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
+        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17",
+        "97a5974 v0.8.17: Offline CS bots, bomb/hostage objectives, grenades, buyzones & voice chat"
       ],
       "touched_files": [
         {
           "file": "CMakeLists.txt",
-          "changes": "20 +-"
+          "changes": "18 +-"
         },
         {
           "file": "README.md",
-          "changes": "53 ++++--"
+          "changes": "19 +-"
         },
         {
           "file": "docs/FRIENDS_AND_INVITES.md",
@@ -19949,7 +20753,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "docs/ROADMAP.md",
-          "changes": "50 +++--"
+          "changes": "7 +-"
         },
         {
           "file": "engine/net/include/gsr/net/friends.hpp",
@@ -19984,20 +20788,8 @@ window.CODEMAP_DATA = {
           "changes": "446 +++++++++++++++++++++++++++++++++++++++++++"
         },
         {
-          "file": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
-          "changes": "7 +"
-        },
-        {
           "file": "engine/rhi/src/dx12/dx12_device.cpp",
-          "changes": "205 ++++++++++++--------"
-        },
-        {
-          "file": "engine/rhi/src/dx12/streamline_dx12.cpp",
-          "changes": "280 ++++++++++++++++++++++++---"
-        },
-        {
-          "file": "engine/rhi/src/dx12/streamline_dx12.hpp",
-          "changes": "23 ++-"
+          "changes": "71 +------"
         },
         {
           "file": "engine/runtime/include/gsr/runtime/engine.hpp",
@@ -20009,7 +20801,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/runtime/src/engine.cpp",
-          "changes": "130 ++++++++++++-"
+          "changes": "144 ++++++++++++--"
         },
         {
           "file": "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
@@ -20025,7 +20817,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "platform/desktop/main.cpp",
-          "changes": "118 ++++++++----"
+          "changes": "235 ++++++++---------------"
         },
         {
           "file": "platform/desktop/main_macos.mm",
@@ -20033,41 +20825,11 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "tests/core_tests.cpp",
-          "changes": "142 +++++++++++---"
-        }
-      ]
-    },
-    {
-      "tag": "v0.9.2",
-      "date": "2026-12-13",
-      "title": "GoldSrc Reborn v0.9.2 - NVIDIA DLSS 5 (3D-Guided Neural Rendering)",
-      "prev_tag": "",
-      "summary": "2 files changed, 21 insertions(+), 8 deletions(-)",
-      "commits": [
-        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
-        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
-        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
-        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
-        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
-        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
-        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
-        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
-        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17",
-        "97a5974 v0.8.17: Offline CS bots, bomb/hostage objectives, grenades, buyzones & voice chat",
-        "ed8042f v0.8.16: Auto-Audio, CS Round Spawn Reset, Authentic CS Movement, Raw Input & Android Mod Auto-Detect",
-        "c36a2c3 docs: update README.md with v0.8.15 original HL1 & CS 1.6 UI highlights",
-        "687cad7 v0.8.15: Original Half-Life 1 & Counter-Strike 1.6 VGUI2 & HUD Sprite UI",
-        "8c128cc v0.8.14: Universal GoldSrc Mod Auto-Loader, MDL-Driven Weapons & Counter-Strike 1.6 Runtime",
-        "ee701bc v0.8.13: Upgraded Multiplayer System + v0.8.14 Friends/Invites Roots"
-      ],
-      "touched_files": [
-        {
-          "file": "engine/rhi/src/dx12/dx12_device.cpp",
-          "changes": "27 ++++++++++++++++++++-------"
+          "changes": "165 +++++++++++-----"
         },
         {
-          "file": "engine/rhi/src/dx12/streamline_dx12.cpp",
-          "changes": "2 +-"
+          "file": "tools/gsr_relay.cpp",
+          "changes": "280 +++++++++++++++++++++++++++"
         }
       ]
     }
