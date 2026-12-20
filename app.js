@@ -15,9 +15,13 @@
   let selectedLayerNode = null;
   let selectedModuleFilter = null;
   let xrayShowFullFile = false;
+  let xrayShowDiff = false;
+  let xrayFetchingFile = "";
+  let xrayFetchError = "";
   let lastSearchQuery = "";
   let searchNavIndex = -1;
   let isApplyingHash = false;
+  let live = null;
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -61,6 +65,9 @@
     "unsigned", "using", "virtual", "void", "volatile", "while", "fun", "val", "var",
     "when", "object", "package", "import", "in", "out", "inout", "uniform", "layout",
     "discard", "precision", "highp", "mediump", "lowp",
+    "fn", "let", "mut", "pub", "impl", "match", "mod", "async", "await", "unsafe",
+    "trait", "where", "crate", "self", "super", "ref", "move", "loop", "as",
+    "cbuffer", "StructuredBuffer", "RWStructuredBuffer", "kernel", "device", "constant", "thread",
   ]);
   const CPP_TYPES = new Set([
     "uint8_t", "uint16_t", "uint32_t", "uint64_t", "int8_t", "int16_t", "int32_t",
@@ -69,6 +76,8 @@
     "vec2", "vec3", "vec4", "mat3", "mat4", "float2", "float3", "float4", "float4x4",
     "sampler2D", "Texture2D", "SamplerState", "VkDevice", "VkBuffer", "VkImage",
     "ID3D12Device", "String", "Boolean", "Int", "Float", "Unit",
+    "u8", "u16", "u32", "u64", "usize", "i8", "i16", "i32", "i64", "isize", "f32", "f64",
+    "Option", "Result", "Some", "None", "Ok", "Err", "Vec", "Self",
   ]);
 
   function tokenizeCodeLine(line, ext) {
@@ -177,6 +186,9 @@
       params.set("q", q);
     } else {
       if (currentTab && currentTab !== "architecture") params.set("tab", currentTab);
+      if (live && live.state.branch && live.state.branch !== live.defaultBranch) {
+        params.set("branch", live.state.branch);
+      }
       if (currentTab === "xray" && selectedFile) {
         params.set("file", selectedFile);
         if (selectedLine) params.set("line", String(selectedLine));
@@ -204,6 +216,10 @@
         return;
       }
       const params = new URLSearchParams(rawHash);
+      const branch = params.get("branch");
+      if (branch && live && branch !== live.state.branch) {
+        live.sync(branch, { showChecking: true });
+      }
       const q = params.get("q");
       if (q) {
         $("global-search").value = q;
@@ -218,6 +234,7 @@
         selectedFile = file;
         selectedLine = line ? Number(line) : null;
         xrayShowFullFile = false;
+        xrayShowDiff = false;
         switchTab("xray");
         return;
       }
@@ -264,25 +281,143 @@
     document.body.removeChild(ta);
   }
 
-  // Header & sidebar metadata
-  $("meta-sub").textContent = `${data.repo_name} · ${data.latest_tag} (${data.head_sha})`;
-  $("topbar-tag").textContent = `Indexed ${data.generated_at}`;
-  $("stats-row").innerHTML = [
-    ["Files", data.totals.files],
-    ["Lines", data.totals.lines.toLocaleString()],
-    ["Modules", data.totals.modules],
-    ["Indexed Functions", data.totals.symbols.toLocaleString()],
-  ]
-    .map(([k, v]) => `<div class="stat-pill"><strong>${esc(v)}</strong> ${esc(k)}</div>`)
-    .join("");
+  // Header & sidebar metadata (updated dynamically on live sync)
+  function getChangedInfo(path) {
+    return live?.state?.changedFiles?.[path] || null;
+  }
+
+  function formatDiffBadge(info) {
+    if (!info) return "";
+    if (info.status === "added") return `<span class="diff-pill added">NEW${info.additions ? ` +${info.additions}` : ""}</span>`;
+    if (info.status === "removed") return `<span class="diff-pill removed">DEL${info.deletions ? ` -${info.deletions}` : ""}</span>`;
+    const delta = `+${info.additions}/-${info.deletions}`;
+    return `<span class="diff-pill modified">${delta}</span>`;
+  }
+
+  function renderHotspotSidebar() {
+    $("hotspot-list").innerHTML = data.hotspots
+      .slice(0, 7)
+      .map((h) => {
+        const diff = getChangedInfo(h.path);
+        return `
+    <div class="hotspot-item" data-file="${esc(h.path)}" title="${esc(h.path)}">
+      <span class="mono">${esc(h.path.split("/").pop())}</span>
+      <span style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+        ${diff ? formatDiffBadge(diff) : ""}
+        <span class="loc">${h.lines.toLocaleString()} L</span>
+      </span>
+    </div>
+  `;
+      })
+      .join("");
+  }
+
+  function renderBranchSelect() {
+    const sel = $("branch-select");
+    if (!sel || !live) return;
+    const current = live.state.branch;
+    const options = live.state.branches.length ? live.state.branches : [current];
+    sel.innerHTML = options
+      .map((b) => `<option value="${esc(b)}"${b === current ? " selected" : ""}>${esc(b)}</option>`)
+      .join("");
+  }
+
+  function refreshHeaderMeta() {
+    const st = live?.state;
+    const refLabel = st ? `${st.branch} @ ${data.head_sha}` : `${data.latest_tag} (${data.head_sha})`;
+    $("meta-sub").textContent = `${data.repo_name} · ${refLabel}`;
+
+    const tagEl = $("topbar-tag");
+    const status = st?.status || "idle";
+    tagEl.className = "topbar-tag";
+    if (status === "live") tagEl.classList.add("is-live");
+    else if (status === "offline" || status === "ratelimited") tagEl.classList.add("is-offline");
+
+    const dotCls = status === "checking" ? "status-dot checking" : "status-dot";
+    const statusText = st ? st.message : `Indexed ${data.generated_at}`;
+    const hydrateSuffix = st?.pendingHydrateCount > 0 ? ` · syncing ${st.hydratedCount}/${st.hydratedCount + st.pendingHydrateCount}` : "";
+    tagEl.innerHTML = `<span class="${dotCls}" aria-hidden="true"></span><span>${esc(statusText + hydrateSuffix)}</span>`;
+    const tooltipParts = [`Snapshot: ${data.latest_tag} (${live?.snapshot.headSha || data.head_sha})`];
+    if (st?.lastCheckedAt) tooltipParts.push(`Checked: ${st.lastCheckedAt.toLocaleTimeString()}`);
+    if (st?.rateLimit?.remaining !== null && st?.rateLimit?.remaining !== undefined) {
+      tooltipParts.push(`GitHub API quota: ${st.rateLimit.remaining}/${st.rateLimit.limit}`);
+    }
+    if (st?.lastError) tooltipParts.push(`Note: ${st.lastError}`);
+    tagEl.title = tooltipParts.join(" · ");
+
+    const changedCount = st ? Object.keys(st.changedFiles).length : 0;
+    const stats = [
+      ["Files", data.totals.files.toLocaleString()],
+      ["Lines", data.totals.lines.toLocaleString()],
+      ["Modules", data.totals.modules.toLocaleString()],
+      ["Indexed Functions", data.totals.symbols.toLocaleString()],
+    ];
+    let pillsHtml = stats
+      .map(([k, v]) => `<div class="stat-pill"><strong>${esc(v)}</strong> ${esc(k)}</div>`)
+      .join("");
+    if (changedCount > 0) {
+      pillsHtml += `<div class="stat-pill delta-pill"><strong>${changedCount}</strong> Live Changed</div>`;
+    }
+    $("stats-row").innerHTML = pillsHtml;
+
+    const autoBtn = $("autosync-btn");
+    if (autoBtn && st) {
+      autoBtn.setAttribute("aria-pressed", st.autoSync ? "true" : "false");
+      autoBtn.textContent = st.autoSync ? "Auto: ON" : "Auto: OFF";
+    }
+    renderBranchSelect();
+    renderPinnedList();
+    renderHotspotSidebar();
+  }
+
+  function handleLiveUpdate() {
+    refreshHeaderMeta();
+    // Avoid clobbering focus/cursor when user is actively typing in global search or file filter
+    if (!$("view-search").classList.contains("hidden")) return;
+    if (currentTab === "architecture") renderArchitecture();
+    else if (currentTab === "releases") renderReleases();
+    else if (currentTab === "health") renderHealth();
+    else if (currentTab === "xray") {
+      const filterEl = $("file-filter");
+      const filterVal = filterEl ? filterEl.value : "";
+      const filterFocused = document.activeElement === filterEl;
+      if (filterFocused) {
+        renderXrayFileList(filterVal);
+      } else {
+        const selObj = data.files.find((f) => f.path === selectedFile);
+        if (selObj || live?.state?.removedFiles?.includes(selectedFile)) {
+          renderXray(filterVal);
+        }
+      }
+    }
+  }
 
   $("copy-link-btn").addEventListener("click", () => {
     syncHash();
     copyText(window.location.href, $("copy-link-btn"), "Copy Link");
   });
 
+  $("refresh-live-btn").addEventListener("click", () => {
+    if (!live) return;
+    live.sync(live.state.branch, { force: true, showChecking: true });
+    if (currentTab === "xray" && selectedFile) {
+      ensureLiveFileLoaded(selectedFile, true);
+    }
+  });
+
+  $("autosync-btn").addEventListener("click", () => {
+    if (!live) return;
+    live.setAutoSync(!live.state.autoSync);
+  });
+
+  $("branch-select").addEventListener("focus", () => live?.loadBranches());
+  $("branch-select").addEventListener("change", (e) => {
+    if (!live) return;
+    live.sync(e.target.value, { force: true, showChecking: true });
+    syncHash();
+  });
+
   // Pinned & Hotspot shortcuts in sidebar
-  renderPinnedList();
   $("pinned-list").addEventListener("click", (e) => {
     const unpinBtn = e.target.closest("[data-unpin]");
     if (unpinBtn) {
@@ -294,17 +429,6 @@
     if (item) openFileXray(item.dataset.file);
   });
 
-  $("hotspot-list").innerHTML = data.hotspots
-    .slice(0, 7)
-    .map(
-      (h) => `
-    <div class="hotspot-item" data-file="${esc(h.path)}" title="${esc(h.path)}">
-      <span class="mono">${esc(h.path.split("/").pop())}</span>
-      <span class="loc">${h.lines.toLocaleString()} L</span>
-    </div>
-  `
-    )
-    .join("");
   $("hotspot-list").addEventListener("click", (e) => {
     const item = e.target.closest(".hotspot-item");
     if (item) openFileXray(item.dataset.file);
@@ -333,48 +457,156 @@
     syncHash();
   }
 
-  function openFileXray(path, line = null, highlightQuery = "") {
+  function openFileXray(path, line = null, highlightQuery = "", showDiff = false) {
     selectedFile = path;
     selectedLine = line ? Number(line) : null;
     xrayShowFullFile = false;
+    xrayShowDiff = Boolean(showDiff);
+    xrayFetchError = "";
     if (highlightQuery) lastSearchQuery = highlightQuery;
     $("global-search").value = "";
     $("search-clear").classList.add("hidden");
     switchTab("xray");
+    ensureLiveFileLoaded(path, false);
   }
 
-  function renderCodeSnippet(path, ext, targetLine, fullFile = false, query = "") {
-    const src = sources[path];
-    if (!src) return "";
-    const lines = src.split(/\r?\n/);
-    const total = lines.length;
-    const start = fullFile ? 1 : Math.max(1, (targetLine || 1) - 16);
-    const end = fullFile ? total : Math.min(total, (targetLine || 1) + 16);
-    const snippetLines = lines.slice(start - 1, end);
+  async function ensureLiveFileLoaded(path, force = false) {
+    if (!live || !path) return;
+    const fObj = data.files.find((f) => f.path === path);
+    const diffInfo = getChangedInfo(path);
+    const needsFetch =
+      force ||
+      (fObj && fObj.livePending) ||
+      (!Object.prototype.hasOwnProperty.call(sources, path) && !live.state.removedFiles.includes(path)) ||
+      (diffInfo && diffInfo.status !== "removed" && (!fObj || !fObj.liveSource || (diffInfo.blobSha && fObj.blobSha !== diffInfo.blobSha)));
+    if (!needsFetch) return;
 
-    let html = `
+    xrayFetchingFile = path;
+    xrayFetchError = "";
+    if (currentTab === "xray" && selectedFile === path) {
+      renderXray($("file-filter")?.value || "");
+    }
+    try {
+      await live.fetchLiveFile(path, force);
+    } catch (err) {
+      xrayFetchError = err?.message || "Failed to fetch live file from GitHub";
+    } finally {
+      if (xrayFetchingFile === path) xrayFetchingFile = "";
+      if (currentTab === "xray" && selectedFile === path) {
+        renderXray($("file-filter")?.value || "");
+      }
+    }
+  }
+
+  function renderUnifiedPatch(patch) {
+    const lines = String(patch || "").split(/\r?\n/);
+    let html = `<div class="code-preview" id="code-preview-box">`;
+    lines.forEach((ln, idx) => {
+      let cls = "code-line";
+      if (ln.startsWith("@@")) cls += " diff-hunk";
+      else if (ln.startsWith("+")) cls += " diff-add";
+      else if (ln.startsWith("-")) cls += " diff-del";
+      html += `<div class="${cls}"><span class="code-ln">${idx + 1}</span><span class="code-txt">${esc(ln)}</span></div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function renderCodeSnippet(path, ext, targetLine, fullFile = false, query = "", fObj = null) {
+    const diffInfo = getChangedInfo(path);
+    const hasPatch = Boolean(diffInfo && diffInfo.patch);
+    const isFetching = xrayFetchingFile === path;
+    const hasSource = Object.prototype.hasOwnProperty.call(sources, path);
+
+    const toolbarStart = `
       <div class="code-toolbar">
-        <div class="section-label" style="margin:0">
-          ${fullFile ? `Full File (${total.toLocaleString()} lines)` : `Code Preview · Lines ${start}–${end} of ${total.toLocaleString()}`}
+        <div class="section-label" style="margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          ${xrayShowDiff && hasPatch
+            ? `Live Unified Diff vs Snapshot (${diffInfo.additions ? `+${diffInfo.additions}` : "+0"}/-${diffInfo.deletions || 0})`
+            : isFetching
+              ? `Loading live lines from GitHub…`
+              : !hasSource
+                ? `Source unavailable`
+                : (() => {
+                    const rawSrc = sources[path];
+                    const lines = rawSrc ? rawSrc.split(/\r?\n/) : [];
+                    const total = lines.length;
+                    const start = fullFile ? 1 : Math.max(1, (targetLine || 1) - 16);
+                    const end = fullFile ? total : Math.min(total, (targetLine || 1) + 24);
+                    return total === 0
+                      ? `Empty file (0 lines)`
+                      : fullFile
+                        ? `Full File (${total.toLocaleString()} lines)`
+                        : `Code Preview · Lines ${start}–${end} of ${total.toLocaleString()}`;
+                  })()}
+          ${fObj?.liveSource ? `<span class="diff-pill live">● LIVE</span>` : ""}
         </div>
         <div class="code-toolbar-actions">
-          <button class="btn-sm ${fullFile ? "active" : ""}" type="button" id="toggle-full-code">
-            ${fullFile ? "Context (±16L)" : "Show Full File"}
-          </button>
-          <button class="btn-sm" type="button" id="copy-snippet-btn">Copy Snippet</button>
+          <input id="goto-line-input" class="goto-line-input" type="number" min="1" placeholder="Line #" aria-label="Go to line number" value="${targetLine ? esc(targetLine) : ""}" />
+          ${hasPatch ? `<button class="btn-sm ${xrayShowDiff ? "active" : ""}" type="button" id="toggle-diff-btn">${xrayShowDiff ? "Code View" : "View Diff"}</button>` : ""}
+          <button class="btn-sm btn-live" type="button" id="fetch-live-file-btn" title="Re-fetch this file directly from GitHub">↻ Live</button>
+          ${!xrayShowDiff && hasSource ? `<button class="btn-sm ${fullFile ? "active" : ""}" type="button" id="toggle-full-code">${fullFile ? "Context" : "Full File"}</button>` : ""}
+          <button class="btn-sm" type="button" id="copy-snippet-btn">Copy</button>
+          ${live ? `<a class="btn-sm" href="${esc(live.getGitHubBlobUrl(path, targetLine))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}
         </div>
       </div>
-      <div class="code-preview" id="code-preview-box">
     `;
+
+    if (xrayFetchError && selectedFile === path) {
+      return toolbarStart + `<div class="code-preview"><div class="code-empty" style="color:var(--red)">Live fetch error: ${esc(xrayFetchError)} — showing cached snapshot if available.</div></div>`;
+    }
+    if (xrayShowDiff && hasPatch) {
+      renderCodeSnippet._lastSnippet = diffInfo.patch;
+      return toolbarStart + renderUnifiedPatch(diffInfo.patch);
+    }
+    if (!hasSource) {
+      renderCodeSnippet._lastSnippet = "";
+      return toolbarStart + `<div class="code-preview"><div class="code-empty">${isFetching ? "Fetching real-time code lines from raw.githubusercontent.com…" : "Click ↻ Live to load this file from GitHub."}</div></div>`;
+    }
+    const rawSrc = sources[path];
+    if (!rawSrc) {
+      renderCodeSnippet._lastSnippet = "";
+      return toolbarStart + `<div class="code-preview"><div class="code-empty">(Empty file — 0 lines)</div></div>`;
+    }
+    const lines = rawSrc.split(/\r?\n/);
+    const total = lines.length;
+    const start = fullFile ? 1 : Math.max(1, (targetLine || 1) - 16);
+    const end = fullFile ? total : Math.min(total, (targetLine || 1) + 24);
+    const snippetLines = lines.slice(start - 1, end);
+
+    let html = toolbarStart + `<div class="code-preview" id="code-preview-box">`;
     for (let ln = start; ln <= end; ln++) {
       const cls = targetLine && ln === targetLine ? "code-line hl" : "code-line";
       const rendered = renderHighlightedCodeLine(lines[ln - 1] ?? "", ext, query);
       html += `<div class="${cls}" data-ln="${ln}"><span class="code-ln">${ln}</span><span class="code-txt">${rendered}</span></div>`;
     }
     html += "</div>";
-    // Store current snippet text for copy button
     renderCodeSnippet._lastSnippet = snippetLines.join("\n");
     return html;
+  }
+
+  function renderLiveChangesCard() {
+    const st = live?.state;
+    if (!st) return "";
+    const changedEntries = Object.entries(st.changedFiles || {});
+    if (!changedEntries.length && !st.liveCommits.length) return "";
+    return `
+      <div class="card live-changes-card">
+        <h3>
+          <span>Live Changes on ${esc(st.branch)} @ ${esc(st.liveShortSha)}</span>
+          <span class="badge">${st.aheadBy ? `+${st.aheadBy} commit${st.aheadBy === 1 ? "" : "s"}` : "Branch diff"} vs snapshot ${esc(live.snapshot.headSha)}</span>
+        </h3>
+        ${st.liveCommits.length ? `
+          <ul class="commit-list">
+            ${st.liveCommits.slice(0, 10).map((c) => `<li><a class="commit-link" href="${esc(live.getGitHubCommitUrl(c.sha))}" target="_blank" rel="noopener noreferrer">${esc(c.sha)}</a> ${esc(c.message)} <span style="color:var(--muted)">(${esc(c.date)})</span></li>`).join("")}
+          </ul>
+        ` : ""}
+        <div class="chip-row">
+          ${changedEntries.slice(0, 30).map(([p, info]) => `<span class="chip file-jump" data-file="${esc(p)}" data-diff="${info.patch ? "1" : "0"}" title="${esc(p)}">${esc(p.split("/").pop())} ${formatDiffBadge(info)}</span>`).join("")}
+          ${changedEntries.length > 30 ? `<span class="chip static">+${changedEntries.length - 30} more</span>` : ""}
+        </div>
+      </div>
+    `;
   }
 
   function renderArchitecture() {
@@ -390,7 +622,9 @@
 
     el.innerHTML = `
       <h2 class="view-title">Architecture Map</h2>
-      <p class="view-sub">Every subsystem in <strong>${esc(data.repo_name)}</strong> (${esc(data.latest_tag)}), its strict acyclic CMake dependency layer, and the files inside it.</p>
+      <p class="view-sub">Every subsystem in <strong>${esc(data.repo_name)}</strong> (${esc(live?.state?.branch || "main")} @ <code>${esc(data.head_sha)}</code>), its strict acyclic CMake dependency layer, and live file line counts.</p>
+
+      ${renderLiveChangesCard()}
 
       ${graph && graph.layers ? `
         <div class="card layer-explorer">
@@ -501,7 +735,9 @@
         renderArchitecture();
       });
     }
-    el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file)));
+    el.querySelectorAll(".file-jump").forEach((c) =>
+      c.addEventListener("click", () => openFileXray(c.dataset.file, null, "", c.dataset.diff === "1"))
+    );
   }
 
   function renderXrayFileList(filterText = "") {
@@ -512,14 +748,15 @@
     const filteredFiles = data.files.filter((f) => !q || f.path.toLowerCase().includes(q));
     listEl.innerHTML = filteredFiles.length
       ? filteredFiles
-          .map(
-            (f) => `
+          .map((f) => {
+            const diff = getChangedInfo(f.path);
+            return `
         <div class="file-row ${fObj && f.path === fObj.path ? "active" : ""}" data-file="${esc(f.path)}" title="${esc(f.path)}">
           <span>${esc(f.path)}</span>
-          <span>${f.lines}</span>
+          <span style="display:flex;align-items:center;gap:4px">${diff ? formatDiffBadge(diff) : ""}${f.lines}</span>
         </div>
-      `
-          )
+      `;
+          })
           .join("")
       : `<p class="empty-hint" style="padding:6px 4px">No files match "${esc(filterText)}".</p>`;
 
@@ -528,8 +765,11 @@
         selectedFile = r.dataset.file;
         selectedLine = null;
         xrayShowFullFile = false;
+        xrayShowDiff = false;
+        xrayFetchError = "";
         renderXray($("file-filter")?.value || "");
         syncHash();
+        ensureLiveFileLoaded(selectedFile, false);
       })
     );
   }
@@ -544,21 +784,22 @@
     }
     const maxSpan = Math.max(1, ...(fObj.symbols || []).map((s) => s.span));
     const pinned = isPinned(fObj.path);
-    const shouldShowPreview = Boolean(selectedLine || xrayShowFullFile || !fObj.symbols.length);
+    const diffInfo = getChangedInfo(fObj.path);
 
     el.innerHTML = `
       <h2 class="view-title">File X-Ray</h2>
-      <p class="view-sub">Inspect any file's function outline, line numbers, syntax-highlighted preview, and module dependencies.</p>
+      <p class="view-sub">Inspect live code lines, diffs, function outlines, line numbers, and module dependencies.</p>
       <div class="xray-layout">
         <div class="file-picker">
-          <input id="file-filter" type="text" placeholder="Filter ${data.files.length} files…" value="${esc(filterText)}" />
+          <input id="file-filter" type="text" aria-label="Filter files" placeholder="Filter ${data.files.length} files…" value="${esc(filterText)}" />
           <div id="file-list"></div>
         </div>
         <div class="card">
-          ${!exactMatch && selectedFile ? `<p style="color:var(--red);margin-bottom:10px">Note: <code>${esc(selectedFile)}</code> is not in the current index; showing <code>${esc(fObj.path)}</code>.</p>` : ""}
+          ${!exactMatch && selectedFile ? `<p style="color:var(--red);margin-bottom:10px">Note: <code>${esc(selectedFile)}</code> is not in the current branch tree; showing <code>${esc(fObj.path)}</code>.</p>` : ""}
           <h3>
             <span class="mono" style="word-break:break-all">${esc(fObj.path)}</span>
             <div class="xray-header-actions">
+              ${diffInfo ? formatDiffBadge(diffInfo) : ""}
               <button class="btn-sm ${pinned ? "active" : ""}" type="button" id="pin-file-btn">${pinned ? "★ Pinned" : "☆ Pin"}</button>
               <span class="badge">${fObj.lines.toLocaleString()} lines · ${fObj.symbol_count} symbols</span>
             </div>
@@ -568,11 +809,11 @@
               ${fObj.deps.map((d) => `<span class="chip dep">uses ${esc(d)}</span>`).join("")}
             </div>
           ` : ""}
-          ${shouldShowPreview ? renderCodeSnippet(fObj.path, fObj.ext, selectedLine, xrayShowFullFile, lastSearchQuery) : ""}
+          ${renderCodeSnippet(fObj.path, fObj.ext, selectedLine, xrayShowFullFile, lastSearchQuery, fObj)}
           ${fObj.symbols.length ? `
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Symbol outline">
               <table class="symbol-table">
-                <thead><tr><th>Line</th><th>Function / Method</th><th>Size</th><th>Context</th></tr></thead>
+                <thead><tr><th scope="col">Line</th><th scope="col">Function / Method</th><th scope="col">Size</th><th scope="col">Context</th></tr></thead>
                 <tbody>
                   ${fObj.symbols
                     .map(
@@ -593,7 +834,7 @@
                 </tbody>
               </table>
             </div>
-          ` : `<p style="margin-top:8px">No C++/Kotlin function definitions extracted for this file (header, shader, config, or documentation). Use the preview above to read it.</p>`}
+          ` : `<p style="margin-top:8px">No C++/Objective-C++/Rust/Kotlin function definitions extracted for this file (header, shader, config, or documentation). Use the live preview above to read it.</p>`}
         </div>
       </div>
     `;
@@ -611,10 +852,35 @@
         renderXray($("file-filter")?.value || "");
       });
     }
+    const toggleDiffBtn = $("toggle-diff-btn");
+    if (toggleDiffBtn) {
+      toggleDiffBtn.addEventListener("click", () => {
+        xrayShowDiff = !xrayShowDiff;
+        renderXray($("file-filter")?.value || "");
+      });
+    }
+    const fetchLiveBtn = $("fetch-live-file-btn");
+    if (fetchLiveBtn) {
+      fetchLiveBtn.addEventListener("click", () => ensureLiveFileLoaded(fObj.path, true));
+    }
+    const gotoInput = $("goto-line-input");
+    if (gotoInput) {
+      gotoInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const ln = parseInt(gotoInput.value, 10);
+          if (Number.isFinite(ln) && ln >= 1) {
+            selectedLine = Math.min(Math.max(1, ln), Math.max(1, fObj.lines));
+            xrayShowDiff = false;
+            renderXray($("file-filter")?.value || "");
+            syncHash();
+          }
+        }
+      });
+    }
     const copyBtn = $("copy-snippet-btn");
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
-        copyText(renderCodeSnippet._lastSnippet || "", copyBtn, "Copy Snippet");
+        copyText(renderCodeSnippet._lastSnippet || "", copyBtn, "Copy");
       });
     }
 
@@ -622,6 +888,7 @@
       r.addEventListener("click", () => {
         selectedFile = r.dataset.file;
         selectedLine = Number(r.dataset.line);
+        xrayShowDiff = false;
         lastSearchQuery = "";
         renderXray($("file-filter")?.value || "");
         syncHash();
@@ -687,7 +954,8 @@
     const el = $("view-releases");
     el.innerHTML = `
       <h2 class="view-title">Release Diff Explorer</h2>
-      <p class="view-sub">Every tagged release, its commits, and the exact files it touched.</p>
+      <p class="view-sub">Every tagged release, its commits, and the exact files it touched — plus live changes ahead of the snapshot.</p>
+      ${renderLiveChangesCard()}
       ${data.releases
         .map(
           (r) => `
@@ -706,7 +974,9 @@
         )
         .join("")}
     `;
-    el.querySelectorAll(".file-jump").forEach((c) => c.addEventListener("click", () => openFileXray(c.dataset.file)));
+    el.querySelectorAll(".file-jump").forEach((c) =>
+      c.addEventListener("click", () => openFileXray(c.dataset.file, null, "", c.dataset.diff === "1"))
+    );
   }
 
   function renderHealth() {
@@ -714,11 +984,11 @@
     const maxLoc = Math.max(1, ...data.hotspots.map((h) => h.lines));
     el.innerHTML = `
       <h2 class="view-title">Codebase Health &amp; Size Hotspots</h2>
-      <p class="view-sub">Largest source files to watch for modular splitting and refactoring.</p>
+      <p class="view-sub">Largest source files (live line counts) to watch for modular splitting and refactoring.</p>
       <div class="card">
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Codebase size hotspots">
           <table class="symbol-table">
-            <thead><tr><th>File</th><th>Module</th><th>Lines</th><th>Functions</th><th>Relative Size</th></tr></thead>
+            <thead><tr><th scope="col">File</th><th scope="col">Module</th><th scope="col">Lines</th><th scope="col">Functions</th><th scope="col">Relative Size</th></tr></thead>
             <tbody>
               ${data.hotspots
                 .map(
@@ -789,16 +1059,16 @@
         for (let i = 0; i < lines.length; i++) {
           if (lines[i].toLowerCase().includes(q)) {
             lineHits.push({ file: f.path, line: i + 1, text: lines[i].trim().slice(0, 140) });
-            if (lineHits.length >= 80) break;
+            if (lineHits.length >= 150) break;
           }
         }
-        if (lineHits.length >= 80) break;
+        if (lineHits.length >= 150) break;
       }
     }
 
     el.innerHTML = `
       <h2 class="view-title">Search Results for "${esc(rawTrimmed)}"</h2>
-      <p class="view-sub">${fileHits.length} files · ${symHits.length} functions · ${lineHits.length}${lineHits.length >= 80 ? "+" : ""} code lines · ${traceHits.length} feature traces (use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to jump)</p>
+      <p class="view-sub">${fileHits.length} files · ${symHits.length} functions · ${lineHits.length}${lineHits.length >= 150 ? "+" : ""} code lines · ${traceHits.length} feature traces${live?.state?.pendingHydrateCount > 0 ? " · (live files still syncing…)" : ""} (use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to jump)</p>
       <div class="grid-2">
         <div class="card">
           <h3>Matching Files</h3>
@@ -937,5 +1207,10 @@
   });
 
   window.addEventListener("hashchange", applyHash);
+  live = window.CODEMAP_LIVE?.createLiveController(data, sources, handleLiveUpdate) || null;
+  refreshHeaderMeta();
   applyHash();
+  if (live && !live.state.isSyncing && !live.state.lastCheckedAt) {
+    live.sync(live.state.branch);
+  }
 })();

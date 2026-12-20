@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoldSrc CodeMap — Interactive Architecture &amp; Code Explorer</title>
+  <title>GoldSrc CodeMap — Live Architecture &amp; Code Explorer</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-badge">λ</div>
+        <div class="brand-badge" aria-hidden="true">λ</div>
         <div>
           <h1>GoldSrc CodeMap</h1>
           <p id="meta-sub">Loading index…</p>
@@ -18,16 +18,16 @@
       </div>
 
       <div class="search-box">
-        <input id="global-search" type="text" placeholder="Search files, symbols, or code… (/)" autocomplete="off" />
-        <button id="search-clear" class="search-clear hidden" type="button" title="Clear search (Esc)">×</button>
+        <input id="global-search" type="text" aria-label="Search files, symbols, or code" placeholder="Search files, symbols, or code… (/)" autocomplete="off" />
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search" title="Clear search (Esc)">×</button>
       </div>
 
       <nav class="nav" aria-label="Main navigation">
-        <button class="nav-btn active" data-tab="architecture">Architecture Map</button>
-        <button class="nav-btn" data-tab="xray">File X-Ray</button>
-        <button class="nav-btn" data-tab="traces">Feature Tracer</button>
-        <button class="nav-btn" data-tab="releases">Release Explorer</button>
-        <button class="nav-btn" data-tab="health">Codebase Health</button>
+        <button class="nav-btn active" data-tab="architecture" type="button">Architecture Map</button>
+        <button class="nav-btn" data-tab="xray" type="button">File X-Ray</button>
+        <button class="nav-btn" data-tab="traces" type="button">Feature Tracer</button>
+        <button class="nav-btn" data-tab="releases" type="button">Release Explorer</button>
+        <button class="nav-btn" data-tab="health" type="button">Codebase Health</button>
       </nav>
 
       <div class="sidebar-section" id="pinned-section">
@@ -51,8 +51,13 @@
       <header class="topbar">
         <div class="stats-row" id="stats-row"></div>
         <div class="topbar-actions">
+          <select id="branch-select" class="branch-select" aria-label="GitHub branch" title="Select branch from Orstkhoy/goldsrc-reborn">
+            <option value="main">main</option>
+          </select>
+          <button id="refresh-live-btn" class="btn-ghost" type="button" title="Check GitHub for latest commits and live code lines">↻ Refresh</button>
+          <button id="autosync-btn" class="btn-ghost" type="button" aria-pressed="true" title="Automatically poll GitHub every 60s while this tab is visible">Auto</button>
           <button id="copy-link-btn" class="btn-ghost" type="button" title="Copy shareable deep link">Copy Link</button>
-          <div class="topbar-tag" id="topbar-tag"></div>
+          <div class="topbar-tag" id="topbar-tag" role="status" aria-live="polite"></div>
         </div>
       </header>
 
@@ -67,6 +72,7 @@
 
   <script src="data/codemap_data.js"></script>
   <script src="data/codemap_lines.js"></script>
+  <script src="live.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

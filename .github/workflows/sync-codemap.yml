@@ -1,0 +1,56 @@
+name: Auto-Sync GoldSrc Reborn Index
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [goldsrc-reborn-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-codemap
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout goldsrc-codemap
+        uses: actions/checkout@v4
+
+      - name: Clone public goldsrc-reborn (main)
+        run: |
+          set -euo pipefail
+          rm -rf "${RUNNER_TEMP}/goldsrc-reborn"
+          git clone --branch main https://github.com/Orstkhoy/goldsrc-reborn.git "${RUNNER_TEMP}/goldsrc-reborn"
+
+      - name: Rebuild codemap index
+        run: |
+          set -euo pipefail
+          python3 scripts/index_repo.py --repo "${RUNNER_TEMP}/goldsrc-reborn" --out data
+
+      - name: Commit and push updated index if changed
+        run: |
+          set -euo pipefail
+          SHA=$(git -C "${RUNNER_TEMP}/goldsrc-reborn" rev-parse --short HEAD)
+          TAG=$(git -C "${RUNNER_TEMP}/goldsrc-reborn" describe --tags --abbrev=0)
+          if git diff --quiet -- data/; then
+            echo "Codemap snapshot already up to date with ${TAG} (${SHA})."
+            exit 0
+          fi
+          # Ignore generated_at-only churn when head_sha is identical
+          OLD_SHA=$(git show HEAD:data/codemap.json | python3 -c "import json,sys; print(json.load(sys.stdin)['head_sha'])")
+          NEW_SHA=$(python3 -c "import json; print(json.load(open('data/codemap.json',encoding='utf-8'))['head_sha'])")
+          if [ "$OLD_SHA" = "$NEW_SHA" ]; then
+            echo "HEAD SHA unchanged (${NEW_SHA}); skipping timestamp-only commit."
+            git checkout -- data/
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/codemap.json data/codemap_data.js data/codemap_lines.js
+          git commit -m "chore: auto-sync goldsrc-reborn ${TAG} (${SHA})"
+          git push origin HEAD:main

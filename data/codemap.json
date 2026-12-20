@@ -1,13 +1,13 @@
 {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-19 18:09 UTC",
-  "head_sha": "bd3dad4",
+  "generated_at": "2026-12-20 02:39 UTC",
+  "head_sha": "73da105",
   "latest_tag": "v0.10.5",
   "totals": {
-    "files": 265,
-    "lines": 123220,
+    "files": 306,
+    "lines": 150525,
     "modules": 21,
-    "symbols": 2370
+    "symbols": 2833
   },
   "cmake_graph": {
     "layers": [
@@ -268,6 +268,68 @@
   },
   "modules": [
     {
+      "id": "engine/rhi",
+      "title": "Render Hardware Interface (RHI)",
+      "layer": "Graphics",
+      "summary": "Strictly isolated multi-backend GPU abstraction split into cohesive device, pipeline, resource, upload, and frame-recording modules across Vulkan (volk), DirectX 12, Apple Metal (ARC), and headless Null.",
+      "file_count": 45,
+      "total_lines": 27240,
+      "files": [
+        "engine/rhi/include/gsr/rhi/rhi_command_list.hpp",
+        "engine/rhi/include/gsr/rhi/rhi_device.hpp",
+        "engine/rhi/include/gsr/rhi/rhi_types.hpp",
+        "engine/rhi/src/rhi_factory.cpp",
+        "engine/rhi/src/dx12/dx12_device.cpp",
+        "engine/rhi/src/dx12/dx12_device.hpp",
+        "engine/rhi/src/dx12/dx12_device_internal.hpp",
+        "engine/rhi/src/dx12/dx12_frame_record.cpp",
+        "engine/rhi/src/dx12/dx12_pipelines.cpp",
+        "engine/rhi/src/dx12/dx12_resources.cpp",
+        "engine/rhi/src/dx12/dx12_rt_accel.cpp",
+        "engine/rhi/src/dx12/dx12_rt_context.hpp",
+        "engine/rhi/src/dx12/dx12_rt_gbuffer.cpp",
+        "engine/rhi/src/dx12/dx12_rt_gbuffer_shaders.hpp",
+        "engine/rhi/src/dx12/dx12_shaders.hpp",
+        "engine/rhi/src/metal/metal_device.hpp",
+        "engine/rhi/src/metal/metal_device.mm",
+        "engine/rhi/src/metal/metal_device_internal.hpp",
+        "engine/rhi/src/metal/metal_frame_record.mm",
+        "engine/rhi/src/metal/metal_pipelines.mm",
+        "engine/rhi/src/metal/metal_rt_context.hpp",
+        "engine/rhi/src/metal/metal_rt_context.mm",
+        "engine/rhi/src/metal/metal_rt_shaders.hpp",
+        "engine/rhi/src/metal/metal_shaders.hpp",
+        "engine/rhi/src/metal/metal_stub.cpp",
+        "engine/rhi/src/null/null_device.cpp",
+        "engine/rhi/src/upscalers/fidelityfx_adapter.cpp",
+        "engine/rhi/src/upscalers/fidelityfx_adapter.hpp",
+        "engine/rhi/src/upscalers/streamline_adapter.cpp",
+        "engine/rhi/src/upscalers/streamline_adapter.hpp",
+        "engine/rhi/src/upscalers/upscaler_adapter.hpp",
+        "engine/rhi/src/upscalers/upscaler_registry.cpp",
+        "engine/rhi/src/upscalers/upscaler_registry.hpp",
+        "engine/rhi/src/vulkan/vk_device.cpp",
+        "engine/rhi/src/vulkan/vk_device.hpp",
+        "engine/rhi/src/vulkan/vk_device_internal.hpp",
+        "engine/rhi/src/vulkan/vk_frame_record.cpp",
+        "engine/rhi/src/vulkan/vk_pipelines.cpp",
+        "engine/rhi/src/vulkan/vk_resources.cpp",
+        "engine/rhi/src/vulkan/vk_rt_accel.cpp",
+        "engine/rhi/src/vulkan/vk_rt_buffers.cpp",
+        "engine/rhi/src/vulkan/vk_rt_context.hpp",
+        "engine/rhi/src/vulkan/vk_rt_gbuffer.cpp",
+        "engine/rhi/src/vulkan/vk_rt_pipelines.cpp",
+        "engine/rhi/src/vulkan/vk_scene_uploads.cpp"
+      ],
+      "depends_on": [
+        "engine/core"
+      ],
+      "used_by": [
+        "engine/runtime",
+        "tests"
+      ]
+    },
+    {
       "id": "engine/world",
       "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
       "layer": "Gameplay",
@@ -321,8 +383,8 @@
       "title": "Engine Runtime & Main Loop",
       "layer": "Core Runtime",
       "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
-      "file_count": 21,
-      "total_lines": 17616,
+      "file_count": 22,
+      "total_lines": 18685,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -342,6 +404,7 @@
         "engine/runtime/src/engine_net_diag.cpp",
         "engine/runtime/src/engine_remote_models.cpp",
         "engine/runtime/src/engine_render.cpp",
+        "engine/runtime/src/engine_rt_scene.cpp",
         "engine/runtime/src/engine_vgui_menus.cpp",
         "engine/runtime/src/engine_world_assets.cpp",
         "engine/runtime/src/engine_world_load.cpp"
@@ -364,57 +427,12 @@
       ]
     },
     {
-      "id": "engine/rhi",
-      "title": "Render Hardware Interface (RHI)",
-      "layer": "Graphics",
-      "summary": "Strictly isolated multi-backend GPU abstraction split into cohesive device, pipeline, resource, upload, and frame-recording modules across Vulkan (volk), DirectX 12, Apple Metal (ARC), and headless Null.",
-      "file_count": 28,
-      "total_lines": 13051,
-      "files": [
-        "engine/rhi/include/gsr/rhi/rhi_command_list.hpp",
-        "engine/rhi/include/gsr/rhi/rhi_device.hpp",
-        "engine/rhi/include/gsr/rhi/rhi_types.hpp",
-        "engine/rhi/src/rhi_factory.cpp",
-        "engine/rhi/src/dx12/dx12_device.cpp",
-        "engine/rhi/src/dx12/dx12_device.hpp",
-        "engine/rhi/src/dx12/dx12_device_internal.hpp",
-        "engine/rhi/src/dx12/dx12_frame_record.cpp",
-        "engine/rhi/src/dx12/dx12_pipelines.cpp",
-        "engine/rhi/src/dx12/dx12_resources.cpp",
-        "engine/rhi/src/dx12/dx12_shaders.hpp",
-        "engine/rhi/src/dx12/streamline_dx12.cpp",
-        "engine/rhi/src/dx12/streamline_dx12.hpp",
-        "engine/rhi/src/metal/metal_device.hpp",
-        "engine/rhi/src/metal/metal_device.mm",
-        "engine/rhi/src/metal/metal_device_internal.hpp",
-        "engine/rhi/src/metal/metal_frame_record.mm",
-        "engine/rhi/src/metal/metal_pipelines.mm",
-        "engine/rhi/src/metal/metal_shaders.hpp",
-        "engine/rhi/src/metal/metal_stub.cpp",
-        "engine/rhi/src/null/null_device.cpp",
-        "engine/rhi/src/vulkan/vk_device.cpp",
-        "engine/rhi/src/vulkan/vk_device.hpp",
-        "engine/rhi/src/vulkan/vk_device_internal.hpp",
-        "engine/rhi/src/vulkan/vk_frame_record.cpp",
-        "engine/rhi/src/vulkan/vk_pipelines.cpp",
-        "engine/rhi/src/vulkan/vk_resources.cpp",
-        "engine/rhi/src/vulkan/vk_scene_uploads.cpp"
-      ],
-      "depends_on": [
-        "engine/core"
-      ],
-      "used_by": [
-        "engine/runtime",
-        "tests"
-      ]
-    },
-    {
       "id": "tests",
       "title": "Automated Regression & Unit Test Suite",
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
-      "file_count": 17,
-      "total_lines": 11639,
+      "file_count": 18,
+      "total_lines": 12615,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
@@ -428,6 +446,7 @@
         "tests/test_main.cpp",
         "tests/test_multiplayer_ui.cpp",
         "tests/test_multiplayer_ui_v09.cpp",
+        "tests/test_rt_foundation.cpp",
         "tests/test_v0104_batch3.cpp",
         "tests/test_v0104_batch4.cpp",
         "tests/test_v0104_batch5.cpp",
@@ -454,13 +473,14 @@
       "title": "GoldSrc Asset Parsers (BSP30, MDL10, WAD3, SPR, Aux)",
       "layer": "Assets",
       "summary": "Clean-room parsers for BSP30 (parse, world mesh, 64-lightstyles/R_LightPoint, PVS), StudioMDL v10 (geometry, animations, per-bone OBB hitboxes, controllers, bodygroups, skin families), WAD3 (MIPTEX/QPIC/FONT/decals), SPR, TGA, and materials.txt/titles.txt/skill.cfg.",
-      "file_count": 22,
-      "total_lines": 9385,
+      "file_count": 24,
+      "total_lines": 10616,
       "files": [
         "engine/formats/include/gsr/formats/bsp30.hpp",
         "engine/formats/include/gsr/formats/goldsrc_aux.hpp",
         "engine/formats/include/gsr/formats/mdl10.hpp",
         "engine/formats/include/gsr/formats/mod_manifest.hpp",
+        "engine/formats/include/gsr/formats/rt_scene_extract.hpp",
         "engine/formats/include/gsr/formats/spr.hpp",
         "engine/formats/include/gsr/formats/test_map_gen.hpp",
         "engine/formats/include/gsr/formats/tga.hpp",
@@ -475,6 +495,7 @@
         "engine/formats/src/mdl10.cpp",
         "engine/formats/src/mdl10_anim.cpp",
         "engine/formats/src/mdl10_internal.hpp",
+        "engine/formats/src/rt_scene_extract.cpp",
         "engine/formats/src/spr.cpp",
         "engine/formats/src/test_map_gen.cpp",
         "engine/formats/src/tga.cpp",
@@ -492,6 +513,40 @@
         "tests",
         "tools"
       ]
+    },
+    {
+      "id": "shaders",
+      "title": "GPU Shaders (GLSL 450 -> SPIR-V)",
+      "layer": "Graphics",
+      "summary": "GLSL 450 vertex and fragment shaders compiled to embedded SPIR-V headers (with matching HLSL/MSL pipelines in engine/rhi) for opaque/alpha-test/translucent BSP, skybox, sprites, and 2D HUD.",
+      "file_count": 22,
+      "total_lines": 7167,
+      "files": [
+        "shaders/README.md",
+        "shaders/rt/rt_canary.comp",
+        "shaders/rt/rt_canary.hlsl",
+        "shaders/rt/rt_composite_debug.comp",
+        "shaders/rt/rt_composite_debug.hlsl",
+        "shaders/rt/rt_lighting.comp",
+        "shaders/rt/rt_lighting.hlsl",
+        "shaders/rt/rt_svgf_atrous.comp",
+        "shaders/rt/rt_svgf_atrous.hlsl",
+        "shaders/rt/rt_svgf_temporal.comp",
+        "shaders/rt/rt_svgf_temporal.hlsl",
+        "shaders/ui/hud_2d.frag",
+        "shaders/ui/hud_2d.vert",
+        "shaders/world/bsp_translucent.frag",
+        "shaders/world/bsp_world.frag",
+        "shaders/world/bsp_world.hlsl",
+        "shaders/world/bsp_world.vert",
+        "shaders/world/bsp_world_alphatest.frag",
+        "shaders/world/skybox.frag",
+        "shaders/world/skybox.vert",
+        "shaders/world/sprite.frag",
+        "shaders/world/sprite.vert"
+      ],
+      "depends_on": [],
+      "used_by": []
     },
     {
       "id": "engine/ai",
@@ -528,6 +583,35 @@
       ],
       "used_by": [
         "engine/world",
+        "tests"
+      ]
+    },
+    {
+      "id": "engine/ui",
+      "title": "HUD Renderer & VGUI2 Menus/Dialogs",
+      "layer": "UI",
+      "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs, vgui_options_menus) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
+      "file_count": 10,
+      "total_lines": 6764,
+      "files": [
+        "engine/ui/include/gsr/ui/hud_renderer.hpp",
+        "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
+        "engine/ui/include/gsr/ui/rt_options_model.hpp",
+        "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
+        "engine/ui/src/hud_goldsrc.cpp",
+        "engine/ui/src/hud_menus.cpp",
+        "engine/ui/src/hud_renderer.cpp",
+        "engine/ui/src/multiplayer_dialogs.cpp",
+        "engine/ui/src/rt_options_model.cpp",
+        "engine/ui/src/vgui_options_menus.cpp"
+      ],
+      "depends_on": [
+        "engine/core",
+        "engine/formats",
+        "engine/net"
+      ],
+      "used_by": [
+        "engine/runtime",
         "tests"
       ]
     },
@@ -575,7 +659,7 @@
       "layer": "Platform",
       "summary": "Modularized native desktop hosts (main, desktop_menu, desktop_menu_actions, platform_win32, platform_x11, main_macos, macos_menu) with raw mouse input, live keybind routing, and built-in launcher.",
       "file_count": 9,
-      "total_lines": 6166,
+      "total_lines": 6171,
       "files": [
         "platform/desktop/desktop_common.hpp",
         "platform/desktop/desktop_menu.cpp",
@@ -627,39 +711,12 @@
       "used_by": []
     },
     {
-      "id": "engine/ui",
-      "title": "HUD Renderer & VGUI2 Menus/Dialogs",
-      "layer": "UI",
-      "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs, vgui_options_menus) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
-      "file_count": 8,
-      "total_lines": 5508,
-      "files": [
-        "engine/ui/include/gsr/ui/hud_renderer.hpp",
-        "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
-        "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
-        "engine/ui/src/hud_goldsrc.cpp",
-        "engine/ui/src/hud_menus.cpp",
-        "engine/ui/src/hud_renderer.cpp",
-        "engine/ui/src/multiplayer_dialogs.cpp",
-        "engine/ui/src/vgui_options_menus.cpp"
-      ],
-      "depends_on": [
-        "engine/core",
-        "engine/formats",
-        "engine/net"
-      ],
-      "used_by": [
-        "engine/runtime",
-        "tests"
-      ]
-    },
-    {
       "id": "platform/windows",
       "title": "Windows Rust Launcher (eframe + Direct FFI)",
       "layer": "Platform",
       "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, live AI Debug Studio, UDP A2S_INFO server browser, and Safe Mode recovery.",
-      "file_count": 11,
-      "total_lines": 4239,
+      "file_count": 15,
+      "total_lines": 5518,
       "files": [
         "platform/windows/launcher/Cargo.toml",
         "platform/windows/launcher/build.rs",
@@ -668,13 +725,55 @@
         "platform/windows/launcher/src/ffi.rs",
         "platform/windows/launcher/src/main.rs",
         "platform/windows/launcher/src/profile.rs",
+        "platform/windows/launcher/src/sdks.rs",
         "platform/windows/launcher/src/server_browser.rs",
         "platform/windows/launcher/src/steam_discovery.rs",
         "platform/windows/launcher/src/theme.rs",
-        "platform/windows/launcher/src/ui.rs"
+        "platform/windows/launcher/src/ui.rs",
+        "platform/windows/launcher/src/sdks/get-amd-fsr.ps1",
+        "platform/windows/launcher/src/sdks/get-d3d12.ps1",
+        "platform/windows/launcher/src/sdks/get-nvidia-sdks.ps1"
       ],
       "depends_on": [],
       "used_by": []
+    },
+    {
+      "id": "engine/core",
+      "title": "Core Utilities (VFS, CVars/Cbuf, Math, Jobs, Logging)",
+      "layer": "Foundation",
+      "summary": "GoldSrc math (Mat3x4, Quaternion, angle_vectors_goldsrc, box_on_plane_side), full VFS search chain (_downloads/_addon/_hd/platform/.pak/SAF), flagged/bounded CVars + Cbuf/wait command queue, job system, and logging.",
+      "file_count": 12,
+      "total_lines": 3677,
+      "files": [
+        "engine/core/include/gsr/core/cvar.hpp",
+        "engine/core/include/gsr/core/job_system.hpp",
+        "engine/core/include/gsr/core/log.hpp",
+        "engine/core/include/gsr/core/math.hpp",
+        "engine/core/include/gsr/core/types.hpp",
+        "engine/core/include/gsr/core/vfs.hpp",
+        "engine/core/src/cvar.cpp",
+        "engine/core/src/job_system.cpp",
+        "engine/core/src/log.cpp",
+        "engine/core/src/vfs.cpp",
+        "engine/core/src/zip_archive.cpp",
+        "engine/core/src/zip_archive.hpp"
+      ],
+      "depends_on": [],
+      "used_by": [
+        "engine/ai",
+        "engine/audio",
+        "engine/compat",
+        "engine/formats",
+        "engine/net",
+        "engine/physics",
+        "engine/rhi",
+        "engine/runtime",
+        "engine/ui",
+        "engine/world",
+        "platform/android",
+        "platform/desktop",
+        "tests"
+      ]
     },
     {
       "id": "engine/audio",
@@ -728,42 +827,6 @@
       ]
     },
     {
-      "id": "engine/core",
-      "title": "Core Utilities (VFS, CVars/Cbuf, Math, Jobs, Logging)",
-      "layer": "Foundation",
-      "summary": "GoldSrc math (Mat3x4, Quaternion, angle_vectors_goldsrc, box_on_plane_side), full VFS search chain (_downloads/_addon/_hd/platform/.pak/SAF), flagged/bounded CVars + Cbuf/wait command queue, job system, and logging.",
-      "file_count": 10,
-      "total_lines": 2938,
-      "files": [
-        "engine/core/include/gsr/core/cvar.hpp",
-        "engine/core/include/gsr/core/job_system.hpp",
-        "engine/core/include/gsr/core/log.hpp",
-        "engine/core/include/gsr/core/math.hpp",
-        "engine/core/include/gsr/core/types.hpp",
-        "engine/core/include/gsr/core/vfs.hpp",
-        "engine/core/src/cvar.cpp",
-        "engine/core/src/job_system.cpp",
-        "engine/core/src/log.cpp",
-        "engine/core/src/vfs.cpp"
-      ],
-      "depends_on": [],
-      "used_by": [
-        "engine/ai",
-        "engine/audio",
-        "engine/compat",
-        "engine/formats",
-        "engine/net",
-        "engine/physics",
-        "engine/rhi",
-        "engine/runtime",
-        "engine/ui",
-        "engine/world",
-        "platform/android",
-        "platform/desktop",
-        "tests"
-      ]
-    },
-    {
       "id": "engine/compat",
       "title": "GoldSrc Mod Compatibility Bridges",
       "layer": "Compatibility",
@@ -791,7 +854,7 @@
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1514,
+      "total_lines": 1649,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -805,55 +868,12 @@
       "used_by": []
     },
     {
-      "id": "shaders",
-      "title": "GPU Shaders (GLSL 450 -> SPIR-V)",
-      "layer": "Graphics",
-      "summary": "GLSL 450 vertex and fragment shaders compiled to embedded SPIR-V headers (with matching HLSL/MSL pipelines in engine/rhi) for opaque/alpha-test/translucent BSP, skybox, sprites, and 2D HUD.",
-      "file_count": 12,
-      "total_lines": 967,
-      "files": [
-        "shaders/README.md",
-        "shaders/ui/hud_2d.frag",
-        "shaders/ui/hud_2d.vert",
-        "shaders/world/bsp_translucent.frag",
-        "shaders/world/bsp_world.frag",
-        "shaders/world/bsp_world.hlsl",
-        "shaders/world/bsp_world.vert",
-        "shaders/world/bsp_world_alphatest.frag",
-        "shaders/world/skybox.frag",
-        "shaders/world/skybox.vert",
-        "shaders/world/sprite.frag",
-        "shaders/world/sprite.vert"
-      ],
-      "depends_on": [],
-      "used_by": []
-    },
-    {
-      "id": ".github",
-      "title": ".github",
-      "layer": "Other",
-      "summary": "Repository support files and configuration.",
-      "file_count": 7,
-      "total_lines": 648,
-      "files": [
-        ".github/pull_request_template.md",
-        ".github/ISSUE_TEMPLATE/bug_report.yml",
-        ".github/ISSUE_TEMPLATE/config.yml",
-        ".github/ISSUE_TEMPLATE/feature_request.yml",
-        ".github/ISSUE_TEMPLATE/map_compatibility.yml",
-        ".github/workflows/ci.yml",
-        ".github/workflows/release.yml"
-      ],
-      "depends_on": [],
-      "used_by": []
-    },
-    {
       "id": "docs",
       "title": "Project Documentation",
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
-      "file_count": 10,
-      "total_lines": 567,
+      "file_count": 11,
+      "total_lines": 748,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -864,7 +884,27 @@
         "docs/operations/RELEASE_PLAYBOOK.md",
         "docs/specs/BOT_AI_DESIGN.md",
         "docs/specs/FRIENDS_AND_INVITES.md",
+        "docs/specs/RAY_TRACING.md",
         "docs/specs/SHADERS_AND_RHI.md"
+      ],
+      "depends_on": [],
+      "used_by": []
+    },
+    {
+      "id": ".github",
+      "title": ".github",
+      "layer": "Other",
+      "summary": "Repository support files and configuration.",
+      "file_count": 7,
+      "total_lines": 657,
+      "files": [
+        ".github/pull_request_template.md",
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
+        ".github/ISSUE_TEMPLATE/map_compatibility.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml"
       ],
       "depends_on": [],
       "used_by": []
@@ -891,9 +931,10 @@
       "title": "CMake Build Modules",
       "layer": "Build",
       "summary": "Toolchain helpers, compiler flags, and build system configuration modules.",
-      "file_count": 1,
-      "total_lines": 60,
+      "file_count": 2,
+      "total_lines": 96,
       "files": [
+        "cmake/EmbedDxil.cmake",
         "cmake/EmbedSpv.cmake"
       ],
       "depends_on": [],
@@ -902,10 +943,28 @@
   ],
   "hotspots": [
     {
+      "path": "platform/windows/launcher/src/ui.rs",
+      "module": "platform/windows",
+      "lines": 1575,
+      "symbol_count": 22
+    },
+    {
       "path": "engine/formats/include/gsr/formats/vgui_resources.hpp",
       "module": "engine/formats",
       "lines": 1398,
       "symbol_count": 27
+    },
+    {
+      "path": "engine/runtime/src/engine_remote_models.cpp",
+      "module": "engine/runtime",
+      "lines": 1396,
+      "symbol_count": 8
+    },
+    {
+      "path": "engine/runtime/src/engine_commands.cpp",
+      "module": "engine/runtime",
+      "lines": 1350,
+      "symbol_count": 1
     },
     {
       "path": "engine/audio/src/audio_engine.cpp",
@@ -920,12 +979,6 @@
       "symbol_count": 20
     },
     {
-      "path": "engine/runtime/src/engine_remote_models.cpp",
-      "module": "engine/runtime",
-      "lines": 1316,
-      "symbol_count": 8
-    },
-    {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
       "lines": 1316,
@@ -934,13 +987,13 @@
     {
       "path": "engine/runtime/src/engine_combat.cpp",
       "module": "engine/runtime",
-      "lines": 1311,
+      "lines": 1315,
       "symbol_count": 23
     },
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1308,
+      "lines": 1311,
       "symbol_count": 42
     },
     {
@@ -950,16 +1003,22 @@
       "symbol_count": 20
     },
     {
-      "path": "engine/runtime/src/engine_commands.cpp",
-      "module": "engine/runtime",
-      "lines": 1302,
-      "symbol_count": 1
-    },
-    {
       "path": "tests/test_multiplayer_ui.cpp",
       "module": "tests",
       "lines": 1299,
       "symbol_count": 9
+    },
+    {
+      "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
+      "module": "engine/rhi",
+      "lines": 1298,
+      "symbol_count": 2
+    },
+    {
+      "path": "engine/rhi/src/dx12/dx12_rt_gbuffer.cpp",
+      "module": "engine/rhi",
+      "lines": 1284,
+      "symbol_count": 40
     },
     {
       "path": "engine/world/src/cs_match_bots.cpp",
@@ -968,28 +1027,10 @@
       "symbol_count": 1
     },
     {
-      "path": "tests/test_ai_bots_tactical.cpp",
-      "module": "tests",
+      "path": "engine/runtime/src/engine_world_load.cpp",
+      "module": "engine/runtime",
       "lines": 1248,
-      "symbol_count": 9
-    },
-    {
-      "path": "platform/desktop/platform_win32.cpp",
-      "module": "platform/desktop",
-      "lines": 1245,
-      "symbol_count": 10
-    },
-    {
-      "path": "platform/desktop/main_macos.mm",
-      "module": "platform/desktop",
-      "lines": 1241,
-      "symbol_count": 21
-    },
-    {
-      "path": "engine/world/include/gsr/world/cs_match.hpp",
-      "module": "engine/world",
-      "lines": 1233,
-      "symbol_count": 13
+      "symbol_count": 8
     }
   ],
   "files": [
@@ -1014,7 +1055,7 @@
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 616,
+      "lines": 751,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -1104,7 +1145,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "module": ".github",
-      "lines": 163,
+      "lines": 172,
       "ext": ".yml",
       "symbol_count": 0,
       "symbols": [],
@@ -1115,6 +1156,15 @@
       "module": ".github",
       "lines": 299,
       "ext": ".yml",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "cmake/EmbedDxil.cmake",
+      "module": "cmake",
+      "lines": 36,
+      "ext": ".cmake",
       "symbol_count": 0,
       "symbols": [],
       "deps": []
@@ -1149,7 +1199,7 @@
     {
       "path": "docs/README.md",
       "module": "docs",
-      "lines": 37,
+      "lines": 38,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1158,7 +1208,7 @@
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 73,
+      "lines": 74,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1204,6 +1254,15 @@
       "path": "docs/specs/FRIENDS_AND_INVITES.md",
       "module": "docs",
       "lines": 29,
+      "ext": ".md",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "docs/specs/RAY_TRACING.md",
+      "module": "docs",
+      "lines": 179,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -4030,19 +4089,19 @@
     {
       "path": "engine/core/include/gsr/core/vfs.hpp",
       "module": "engine/core",
-      "lines": 94,
+      "lines": 99,
       "ext": ".hpp",
       "symbol_count": 2,
       "symbols": [
         {
           "name": "mount_dir",
-          "line": 39,
+          "line": 42,
           "doc": "",
-          "span": 32
+          "span": 34
         },
         {
           "name": "read_bytes",
-          "line": 71,
+          "line": 76,
           "doc": "",
           "span": 24
         }
@@ -4420,203 +4479,326 @@
     {
       "path": "engine/core/src/vfs.cpp",
       "module": "engine/core",
-      "lines": 1046,
+      "lines": 1140,
       "ext": ".cpp",
-      "symbol_count": 32,
+      "symbol_count": 35,
       "symbols": [
         {
           "name": "ascii_lower_byte",
-          "line": 25,
+          "line": 26,
           "doc": "",
           "span": 6
         },
         {
           "name": "iequals_u8_ascii",
-          "line": 31,
+          "line": 32,
           "doc": "",
           "span": 12
         },
         {
           "name": "normalize_virtual_path",
-          "line": 43,
+          "line": 44,
           "doc": "",
           "span": 86
         },
         {
           "name": "is_contained_under_root",
-          "line": 129,
+          "line": 130,
           "doc": "",
           "span": 18
         },
         {
           "name": "verify_contained_regular_file",
-          "line": 147,
+          "line": 148,
           "doc": "",
           "span": 19
         },
         {
           "name": "resolve_host_file",
-          "line": 166,
+          "line": 167,
           "doc": "",
           "span": 86
         },
         {
           "name": "~FdGuard",
-          "line": 252,
+          "line": 253,
           "doc": "",
           "span": 8
         },
         {
           "name": "to_lower_ascii_vfs",
-          "line": 260,
+          "line": 261,
           "doc": "",
           "span": 9
         },
         {
           "name": "iequals_ascii_vfs",
-          "line": 269,
+          "line": 270,
           "doc": "",
           "span": 14
         },
         {
           "name": "read_le_u32_pak",
-          "line": 283,
+          "line": 284,
           "doc": "",
           "span": 7
         },
         {
           "name": "join_normalized_key",
-          "line": 290,
+          "line": 291,
           "doc": "",
           "span": 9
         },
         {
           "name": "parse_pak_archive_number",
-          "line": 299,
+          "line": 300,
           "doc": "",
           "span": 19
         },
         {
           "name": "is_any_pak_filename",
-          "line": 318,
+          "line": 319,
           "doc": "",
           "span": 5
         },
         {
+          "name": "is_any_zip_filename",
+          "line": 324,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "index_single_zip_archive",
+          "line": 330,
+          "doc": "",
+          "span": 31
+        },
+        {
           "name": "read_host_slice",
-          "line": 323,
+          "line": 361,
           "doc": "",
           "span": 72
         },
         {
           "name": "index_single_pak_archive",
-          "line": 395,
+          "line": 433,
           "doc": "",
           "span": 69
         },
         {
           "name": "build_pak_mount_index",
-          "line": 464,
+          "line": 502,
           "doc": "",
-          "span": 63
+          "span": 72
         },
         {
           "name": "find_case_insensitive_subdir",
-          "line": 527,
+          "line": 574,
           "doc": "",
           "span": 29
         },
         {
           "name": "Vfs::mount_directory",
-          "line": 556,
+          "line": 603,
           "doc": "",
           "span": 20
         },
         {
+          "name": "Vfs::mount_zip",
+          "line": 623,
+          "doc": "",
+          "span": 35
+        },
+        {
           "name": "Vfs::mount_goldsrc_search_chain",
-          "line": 576,
+          "line": 658,
           "doc": "",
           "span": 59
         },
         {
           "name": "Vfs::clear_mounts",
-          "line": 635,
+          "line": 717,
           "doc": "",
           "span": 7
         },
         {
           "name": "Vfs::set_write_directory",
-          "line": 642,
+          "line": 724,
           "doc": "",
           "span": 12
         },
         {
           "name": "Vfs::write_directory",
-          "line": 654,
+          "line": 736,
           "doc": "",
           "span": 5
         },
         {
           "name": "Vfs::write_file",
-          "line": 659,
+          "line": 741,
           "doc": "",
           "span": 61
         },
         {
           "name": "Vfs::register_memory_file",
-          "line": 720,
+          "line": 802,
           "doc": "",
           "span": 11
         },
         {
           "name": "Vfs::unregister_memory_file",
-          "line": 731,
+          "line": 813,
           "doc": "",
           "span": 11
         },
         {
           "name": "Vfs::clear_memory_files",
-          "line": 742,
+          "line": 824,
           "doc": "",
           "span": 5
         },
         {
           "name": "Vfs::mount_count",
-          "line": 747,
+          "line": 829,
           "doc": "",
           "span": 5
         },
         {
           "name": "Vfs::pak_archive_count",
-          "line": 752,
+          "line": 834,
           "doc": "",
           "span": 11
         },
         {
           "name": "Vfs::resolve_host_path",
-          "line": 763,
+          "line": 845,
           "doc": "",
           "span": 22
         },
         {
           "name": "Vfs::exists",
-          "line": 785,
+          "line": 867,
           "doc": "",
           "span": 28
         },
         {
           "name": "Vfs::read_file",
-          "line": 813,
+          "line": 895,
           "doc": "",
-          "span": 84
+          "span": 96
         },
         {
           "name": "Vfs::list_files",
-          "line": 897,
+          "line": 991,
           "doc": "",
           "span": 150
         }
       ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/core/src/zip_archive.cpp",
+      "module": "engine/core",
+      "lines": 597,
+      "ext": ".cpp",
+      "symbol_count": 14,
+      "symbols": [
+        {
+          "name": "rd16",
+          "line": 21,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "rd32",
+          "line": 25,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "rd64",
+          "line": 32,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "read_file_range",
+          "line": 36,
+          "doc": "",
+          "span": 37
+        },
+        {
+          "name": "ensure",
+          "line": 73,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "read_bits",
+          "line": 80,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "align_byte",
+          "line": 94,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "read_aligned_bytes",
+          "line": 100,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "build",
+          "line": 128,
+          "doc": "",
+          "span": 41
+        },
+        {
+          "name": "decode",
+          "line": 169,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "inflate_huffman_block",
+          "line": 191,
+          "doc": "",
+          "span": 74
+        },
+        {
+          "name": "inflate_raw_deflate",
+          "line": 265,
+          "doc": "",
+          "span": 145
+        },
+        {
+          "name": "index_zip_archive_file",
+          "line": 410,
+          "doc": "",
+          "span": 138
+        },
+        {
+          "name": "read_zip_archive_entry",
+          "line": 548,
+          "doc": "",
+          "span": 50
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/core/src/zip_archive.hpp",
+      "module": "engine/core",
+      "lines": 43,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
       "deps": [
         "engine/core"
       ]
@@ -4770,6 +4952,18 @@
       ],
       "deps": [
         "engine/core"
+      ]
+    },
+    {
+      "path": "engine/formats/include/gsr/formats/rt_scene_extract.hpp",
+      "module": "engine/formats",
+      "lines": 151,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": [
+        "engine/core",
+        "engine/formats"
       ]
     },
     {
@@ -4994,7 +5188,7 @@
     {
       "path": "engine/formats/src/bsp30.cpp",
       "module": "engine/formats",
-      "lines": 1152,
+      "lines": 1172,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -5002,7 +5196,7 @@
           "name": "build_bsp30_world",
           "line": 16,
           "doc": "",
-          "span": 1137
+          "span": 1157
         }
       ],
       "deps": [
@@ -5635,6 +5829,115 @@
           "line": 115,
           "doc": "",
           "span": 21
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats"
+      ]
+    },
+    {
+      "path": "engine/formats/src/rt_scene_extract.cpp",
+      "module": "engine/formats",
+      "lines": 1060,
+      "ext": ".cpp",
+      "symbol_count": 16,
+      "symbols": [
+        {
+          "name": "to_lower_copy",
+          "line": 17,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "goldsrc_to_yup_vec",
+          "line": 26,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "srgb_channel_to_linear",
+          "line": 30,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "srgb255_to_linear",
+          "line": 38,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "parse_vec3_str",
+          "line": 46,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "parse_light_kv",
+          "line": 51,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "normalize_safe",
+          "line": 73,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "goldsrc_angles_forward",
+          "line": 82,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "contains_any",
+          "line": 92,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "starts_with_any",
+          "line": 101,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "LightsRadTable::parse",
+          "line": 112,
+          "doc": "",
+          "span": 44
+        },
+        {
+          "name": "LightsRadTable::set_entry",
+          "line": 156,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "LightsRadTable::find",
+          "line": 163,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "classify_goldsrc_pbr_material",
+          "line": 180,
+          "doc": "",
+          "span": 334
+        },
+        {
+          "name": "extract_bsp_rt_lighting",
+          "line": 514,
+          "doc": "",
+          "span": 432
+        },
+        {
+          "name": "partition_bsp_rt_geometry",
+          "line": 946,
+          "doc": "",
+          "span": 115
         }
       ],
       "deps": [
@@ -7903,7 +8206,7 @@
     {
       "path": "engine/rhi/include/gsr/rhi/rhi_device.hpp",
       "module": "engine/rhi",
-      "lines": 62,
+      "lines": 70,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -7915,9 +8218,9 @@
     {
       "path": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
       "module": "engine/rhi",
-      "lines": 364,
+      "lines": 732,
       "ext": ".hpp",
-      "symbol_count": 3,
+      "symbol_count": 9,
       "symbols": [
         {
           "name": "to_string",
@@ -7935,7 +8238,43 @@
           "name": "parse_backend_type",
           "line": 46,
           "doc": "",
-          "span": 319
+          "span": 152
+        },
+        {
+          "name": "to_string",
+          "line": 198,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "to_string",
+          "line": 207,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "to_string",
+          "line": 218,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "to_string",
+          "line": 229,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "to_string",
+          "line": 240,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "to_string",
+          "line": 250,
+          "doc": "",
+          "span": 483
         }
       ],
       "deps": [
@@ -7945,85 +8284,193 @@
     {
       "path": "engine/rhi/src/rhi_factory.cpp",
       "module": "engine/rhi",
-      "lines": 393,
+      "lines": 698,
       "ext": ".cpp",
-      "symbol_count": 13,
+      "symbol_count": 31,
       "symbols": [
         {
+          "name": "normalize_enum_token",
+          "line": 24,
+          "doc": "",
+          "span": 21
+        },
+        {
           "name": "is_vulkan_compiled_in",
-          "line": 15,
+          "line": 45,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_dx12_compiled_in",
-          "line": 23,
+          "line": 53,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_metal_compiled_in",
-          "line": 31,
+          "line": 61,
           "doc": "",
           "span": 8
         },
         {
-          "name": "create_device",
-          "line": 39,
+          "name": "is_vk_rt_shaders_compiled_in",
+          "line": 69,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "is_dxil_rt_shaders_compiled_in",
+          "line": 77,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "validate_embedded_rt_canary_shaders",
+          "line": 85,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "parse_rt_denoiser_backend",
+          "line": 108,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "parse_upscaler_backend",
+          "line": 121,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "parse_upscaler_quality",
+          "line": 130,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "parse_frame_gen_mode",
+          "line": 141,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "parse_low_latency_mode",
+          "line": 149,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "resolve_effective_rt_denoiser",
+          "line": 156,
+          "doc": "",
+          "span": 25
+        },
+        {
+          "name": "resolve_effective_upscaler",
+          "line": 181,
+          "doc": "",
+          "span": 21
+        },
+        {
+          "name": "resolve_effective_frame_gen",
+          "line": 202,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "compute_upscaler_render_extent",
+          "line": 221,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "compute_upscaler_mip_bias",
+          "line": 244,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "compute_jitter_phase_count",
+          "line": 252,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "halton_sequence",
+          "line": 261,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "halton_jitter_pixels",
+          "line": 277,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "build_ray_tracing_status",
+          "line": 286,
           "doc": "",
           "span": 40
         },
         {
+          "name": "create_device",
+          "line": 326,
+          "doc": "",
+          "span": 58
+        },
+        {
           "name": "sort_translucent_back_to_front",
-          "line": 79,
+          "line": 384,
           "doc": "",
           "span": 36
         },
         {
           "name": "build_scene_fx_uniforms",
-          "line": 115,
+          "line": 420,
           "doc": "",
           "span": 48
         },
         {
           "name": "pack_studio_ambient_rgb",
-          "line": 163,
+          "line": 468,
           "doc": "",
           "span": 7
         },
         {
           "name": "unpack_studio_ambient_rgb",
-          "line": 170,
+          "line": 475,
           "doc": "",
           "span": 12
         },
         {
           "name": "evaluate_goldsrc_renderfx_alpha",
-          "line": 182,
+          "line": 487,
           "doc": "",
           "span": 61
         },
         {
           "name": "compute_camera_up_with_roll",
-          "line": 243,
+          "line": 548,
           "doc": "",
           "span": 26
         },
         {
           "name": "build_procedural_decal_atlas_rgba8",
-          "line": 269,
+          "line": 574,
           "doc": "",
           "span": 84
         },
         {
           "name": "load_pipeline_cache_bytes",
-          "line": 353,
+          "line": 658,
           "doc": "",
           "span": 14
         },
         {
           "name": "save_pipeline_cache_bytes",
-          "line": 367,
+          "line": 672,
           "doc": "",
           "span": 27
         }
@@ -8036,175 +8483,205 @@
     {
       "path": "engine/rhi/src/dx12/dx12_device.cpp",
       "module": "engine/rhi",
-      "lines": 660,
+      "lines": 800,
       "ext": ".cpp",
-      "symbol_count": 28,
+      "symbol_count": 33,
       "symbols": [
         {
           "name": "create_dx12_device",
-          "line": 7,
+          "line": 13,
           "doc": "",
           "span": 11
         },
         {
           "name": "Dx12Device::~Dx12Device",
-          "line": 18,
+          "line": 24,
           "doc": "",
           "span": 4
         },
         {
           "name": "Dx12Device::initialize",
-          "line": 22,
+          "line": 28,
           "doc": "",
-          "span": 188
+          "span": 219
         },
         {
           "name": "Dx12Device::resize",
-          "line": 210,
+          "line": 247,
           "doc": "",
-          "span": 50
+          "span": 52
         },
         {
           "name": "Dx12Device::set_vsync",
-          "line": 260,
+          "line": 299,
           "doc": "",
           "span": 4
         },
         {
           "name": "Dx12Device::set_texture_filter",
-          "line": 264,
+          "line": 303,
           "doc": "",
           "span": 13
         },
         {
           "name": "Dx12Device::set_neural_render_config",
-          "line": 277,
+          "line": 316,
           "doc": "",
           "span": 10
         },
         {
           "name": "Dx12Device::neural_render_status",
-          "line": 287,
+          "line": 326,
           "doc": "",
-          "span": 9
+          "span": 4
+        },
+        {
+          "name": "Dx12Device::set_ray_tracing_config",
+          "line": 330,
+          "doc": "",
+          "span": 46
+        },
+        {
+          "name": "Dx12Device::ray_tracing_status",
+          "line": 376,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "Dx12Device::upload_rt_world_scene",
+          "line": 396,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "Dx12Device::update_rt_frame_motion",
+          "line": 409,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "Dx12Device::rt_scene_stats",
+          "line": 419,
+          "doc": "",
+          "span": 4
         },
         {
           "name": "Dx12Device::request_temporal_reset",
-          "line": 296,
+          "line": 423,
           "doc": "",
           "span": 4
         },
         {
           "name": "Dx12Device::wait_idle",
-          "line": 300,
+          "line": 427,
           "doc": "",
           "span": 14
         },
         {
           "name": "Dx12Device::shutdown",
-          "line": 314,
+          "line": 441,
           "doc": "",
-          "span": 21
+          "span": 26
         },
         {
           "name": "Dx12Device::unmap_buffer_array",
-          "line": 335,
+          "line": 467,
           "doc": "",
           "span": 13
         },
         {
           "name": "Dx12Device::wait_for_fence_value",
-          "line": 348,
+          "line": 480,
           "doc": "",
           "span": 11
         },
         {
           "name": "Dx12Device::get_rtv_handle",
-          "line": 359,
+          "line": 491,
           "doc": "",
           "span": 6
         },
         {
           "name": "Dx12Device::get_dsv_handle",
-          "line": 365,
+          "line": 497,
           "doc": "",
           "span": 6
         },
         {
           "name": "Dx12Device::get_srv_cpu_handle",
-          "line": 371,
+          "line": 503,
           "doc": "",
           "span": 6
         },
         {
           "name": "Dx12Device::get_srv_gpu_handle",
-          "line": 377,
+          "line": 509,
           "doc": "",
           "span": 6
         },
         {
           "name": "Dx12Device::get_sampler_cpu_handle",
-          "line": 383,
+          "line": 515,
           "doc": "",
           "span": 6
         },
         {
           "name": "Dx12Device::get_sampler_gpu_handle",
-          "line": 389,
+          "line": 521,
           "doc": "",
           "span": 6
         },
         {
           "name": "Dx12Device::create_descriptor_heaps",
-          "line": 395,
+          "line": 527,
           "doc": "",
           "span": 39
         },
         {
           "name": "Dx12Device::update_samplers",
-          "line": 434,
+          "line": 566,
           "doc": "",
           "span": 49
         },
         {
           "name": "Dx12Device::create_swapchain_and_targets",
-          "line": 483,
+          "line": 615,
           "doc": "",
-          "span": 30
+          "span": 38
         },
         {
           "name": "Dx12Device::create_render_target_views",
-          "line": 513,
+          "line": 653,
           "doc": "",
           "span": 10
         },
         {
           "name": "Dx12Device::create_depth_buffer",
-          "line": 523,
+          "line": 663,
           "doc": "",
           "span": 44
         },
         {
           "name": "constexpr",
-          "line": 567,
+          "line": 707,
           "doc": "",
           "span": 18
         },
         {
           "name": "Dx12Device::create_neural_render_targets",
-          "line": 585,
+          "line": 725,
           "doc": "",
           "span": 1
         },
         {
           "name": "constexpr",
-          "line": 586,
+          "line": 726,
           "doc": "",
           "span": 63
         },
         {
           "name": "create_dx12_device",
-          "line": 649,
+          "line": 789,
           "doc": "",
           "span": 12
         }
@@ -8225,87 +8702,87 @@
     {
       "path": "engine/rhi/src/dx12/dx12_device_internal.hpp",
       "module": "engine/rhi",
-      "lines": 605,
+      "lines": 626,
       "ext": ".hpp",
       "symbol_count": 13,
       "symbols": [
         {
           "name": "make_identity_mat4",
-          "line": 121,
+          "line": 123,
           "doc": "",
           "span": 10
         },
         {
           "name": "invert_mat4",
-          "line": 131,
+          "line": 133,
           "doc": "",
           "span": 31
         },
         {
           "name": "build_skybox_vertices",
-          "line": 162,
+          "line": 164,
           "doc": "",
           "span": 27
         },
         {
           "name": "perspective_dx12",
-          "line": 189,
+          "line": 191,
           "doc": "Matches math::perspective_vk with clip-space Y un-inverted for DX12.",
           "span": 6
         },
         {
           "name": "wide_to_utf8",
-          "line": 195,
+          "line": 197,
           "doc": "",
           "span": 13
         },
         {
           "name": "make_heap_props",
-          "line": 208,
+          "line": 210,
           "doc": "",
           "span": 10
         },
         {
           "name": "make_buffer_desc",
-          "line": 218,
+          "line": 220,
           "doc": "",
           "span": 16
         },
         {
           "name": "make_transition_barrier",
-          "line": 234,
+          "line": 236,
           "doc": "",
           "span": 15
         },
         {
           "name": "make_rasterizer_desc",
-          "line": 249,
+          "line": 251,
           "doc": "",
           "span": 16
         },
         {
           "name": "make_blend_desc",
-          "line": 265,
+          "line": 267,
           "doc": "",
           "span": 37
         },
         {
           "name": "make_depth_desc",
-          "line": 302,
+          "line": 304,
           "doc": "",
           "span": 28
         },
         {
           "name": "draw",
-          "line": 330,
+          "line": 332,
           "doc": "",
           "span": 6
         },
         {
           "name": "draw_indexed",
-          "line": 336,
+          "line": 338,
           "doc": "",
-          "span": 270
+          "span": 289
         }
       ],
       "deps": [
@@ -8315,15 +8792,21 @@
     {
       "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 860,
+      "lines": 1298,
       "ext": ".cpp",
-      "symbol_count": 1,
+      "symbol_count": 2,
       "symbols": [
         {
-          "name": "Dx12Device::render_demo_frame",
-          "line": 7,
+          "name": "Dx12Device::record_rt_scene_frame",
+          "line": 13,
           "doc": "",
-          "span": 854
+          "span": 413
+        },
+        {
+          "name": "Dx12Device::render_demo_frame",
+          "line": 426,
+          "doc": "",
+          "span": 873
         }
       ],
       "deps": []
@@ -8523,6 +9006,677 @@
       "deps": []
     },
     {
+      "path": "engine/rhi/src/dx12/dx12_rt_accel.cpp",
+      "module": "engine/rhi",
+      "lines": 1070,
+      "ext": ".cpp",
+      "symbol_count": 28,
+      "symbols": [
+        {
+          "name": "align_up",
+          "line": 17,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "make_heap",
+          "line": 21,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "make_buf_desc",
+          "line": 27,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "make_transition",
+          "line": 43,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "make_uav_barrier",
+          "line": 54,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "make_tri_geom",
+          "line": 61,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "make_instance",
+          "line": 81,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "unmap_ring",
+          "line": 98,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "Dx12RtContext::~Dx12RtContext",
+          "line": 113,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "Dx12RtContext::initialize",
+          "line": 117,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "Dx12RtContext::shutdown",
+          "line": 127,
+          "doc": "",
+          "span": 99
+        },
+        {
+          "name": "Dx12RtContext::create_upload_buffer",
+          "line": 226,
+          "doc": "",
+          "span": 25
+        },
+        {
+          "name": "Dx12RtContext::create_default_buffer",
+          "line": 251,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "Dx12RtContext::retire_resource",
+          "line": 267,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::ensure_scratch_buffer",
+          "line": 273,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "Dx12RtContext::ensure_frame_lights_buffer",
+          "line": 291,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "Dx12RtContext::ensure_prev_pos_buffer",
+          "line": 314,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "Dx12RtContext::ensure_default_fallback_buffers",
+          "line": 344,
+          "doc": "",
+          "span": 56
+        },
+        {
+          "name": "Dx12RtContext::materials_gpu_va",
+          "line": 400,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "Dx12RtContext::frame_lights_gpu_va",
+          "line": 407,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "Dx12RtContext::world_prev_pos_vbv",
+          "line": 412,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::dyn_prev_pos_vbv",
+          "line": 418,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::has_world_prev_pos_stream",
+          "line": 424,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::has_dyn_prev_pos_stream",
+          "line": 430,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "Dx12RtContext::upload_world_scene",
+          "line": 435,
+          "doc": "",
+          "span": 163
+        },
+        {
+          "name": "Dx12RtContext::update_frame_motion",
+          "line": 598,
+          "doc": "",
+          "span": 66
+        },
+        {
+          "name": "Dx12RtContext::record_accel_builds",
+          "line": 664,
+          "doc": "",
+          "span": 400
+        },
+        {
+          "name": "Dx12RtContext::stats",
+          "line": 1064,
+          "doc": "",
+          "span": 7
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/dx12/dx12_rt_context.hpp",
+      "module": "engine/rhi",
+      "lines": 590,
+      "ext": ".hpp",
+      "symbol_count": 5,
+      "symbols": [
+        {
+          "name": "reset",
+          "line": 214,
+          "doc": "",
+          "span": 116
+        },
+        {
+          "name": "compute_pipelines_ready",
+          "line": 330,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "svgf_pipelines_ready",
+          "line": 334,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "has_valid_tlas",
+          "line": 337,
+          "doc": "",
+          "span": 43
+        },
+        {
+          "name": "tlas",
+          "line": 380,
+          "doc": "",
+          "span": 211
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/rhi"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/dx12/dx12_rt_gbuffer.cpp",
+      "module": "engine/rhi",
+      "lines": 1284,
+      "ext": ".cpp",
+      "symbol_count": 40,
+      "symbols": [
+        {
+          "name": "default_heap",
+          "line": 22,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "color_clear",
+          "line": 26,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "depth_clear",
+          "line": 33,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "gbuf_raster",
+          "line": 40,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "gbuf_depth",
+          "line": 49,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "gbuf_opaque_blend",
+          "line": 64,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "gbuf_translucent_blend",
+          "line": 76,
+          "doc": "and TransparencyMask (RT6), and alpha/additive blends SceneColorHDR (RT7).",
+          "span": 27
+        },
+        {
+          "name": "transition",
+          "line": 103,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "transition_many",
+          "line": 114,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "transition_raw",
+          "line": 120,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "uav",
+          "line": 130,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "flush",
+          "line": 140,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "compile_rt_hlsl",
+          "line": 152,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "write_srv",
+          "line": 176,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "write_uav",
+          "line": 191,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "Dx12RtContext::rtv_cpu",
+          "line": 201,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::dsv_cpu",
+          "line": 207,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::srv_uav_cpu",
+          "line": 213,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::srv_uav_gpu",
+          "line": 219,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Dx12RtContext::ensure_descriptor_heaps",
+          "line": 225,
+          "doc": "",
+          "span": 32
+        },
+        {
+          "name": "Dx12RtContext::create_tracked_texture",
+          "line": 257,
+          "doc": "",
+          "span": 32
+        },
+        {
+          "name": "Dx12RtContext::release_targets",
+          "line": 289,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "Dx12RtContext::ensure_targets",
+          "line": 308,
+          "doc": "",
+          "span": 98
+        },
+        {
+          "name": "Dx12RtContext::update_tlas_srv",
+          "line": 406,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "Dx12RtContext::update_tri_surfaces_srv",
+          "line": 417,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "Dx12RtContext::populate_all_descriptors",
+          "line": 435,
+          "doc": "",
+          "span": 111
+        },
+        {
+          "name": "Dx12RtContext::ensure_gbuffer_pipelines",
+          "line": 546,
+          "doc": "",
+          "span": 113
+        },
+        {
+          "name": "Dx12RtContext::create_compute_root_signature",
+          "line": 659,
+          "doc": "",
+          "span": 63
+        },
+        {
+          "name": "Dx12RtContext::build_compute_pipelines",
+          "line": 722,
+          "doc": "",
+          "span": 44
+        },
+        {
+          "name": "Dx12RtContext::begin_gbuffer_pass",
+          "line": 766,
+          "doc": "",
+          "span": 49
+        },
+        {
+          "name": "Dx12RtContext::begin_viewmodel_gbuffer_pass",
+          "line": 815,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "Dx12RtContext::end_gbuffer_pass",
+          "line": 833,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "make_rt_push_constants",
+          "line": 846,
+          "doc": "",
+          "span": 70
+        },
+        {
+          "name": "dispatch_svgf_and_composite",
+          "line": 916,
+          "doc": "",
+          "span": 138
+        },
+        {
+          "name": "Dx12RtContext::record_rt_passes_pre_upscale",
+          "line": 1054,
+          "doc": "",
+          "span": 110
+        },
+        {
+          "name": "Dx12RtContext::record_rt_post_upscaler_tonemap",
+          "line": 1164,
+          "doc": "",
+          "span": 47
+        },
+        {
+          "name": "Dx12RtContext::record_rt_svgf_fallback",
+          "line": 1211,
+          "doc": "",
+          "span": 34
+        },
+        {
+          "name": "Dx12RtContext::record_rt_history_snapshot",
+          "line": 1245,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "Dx12RtContext::record_rt_passes",
+          "line": 1260,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "Dx12RtContext::copy_hudless_to_backbuffer",
+          "line": 1265,
+          "doc": "",
+          "span": 20
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/dx12/dx12_rt_gbuffer_shaders.hpp",
+      "module": "engine/rhi",
+      "lines": 792,
+      "ext": ".hpp",
+      "symbol_count": 31,
+      "symbols": [
+        {
+          "name": "register",
+          "line": 33,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "register",
+          "line": 47,
+          "doc": "",
+          "span": 79
+        },
+        {
+          "name": "safe_normalize",
+          "line": 126,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "calc_luma",
+          "line": 131,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "srgb_to_linear",
+          "line": 135,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "eval_lightstyle",
+          "line": 142,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "unpack_studio_ambient",
+          "line": 152,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "compute_linear_depth",
+          "line": 163,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "compute_motion_pixels",
+          "line": 170,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "fetch_material",
+          "line": 183,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "get_micro_bump_scale",
+          "line": 202,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "perturb_micro_normal",
+          "line": 215,
+          "doc": "",
+          "span": 80
+        },
+        {
+          "name": "env_brdf_approx2",
+          "line": 295,
+          "doc": "Official NVIDIA DLSS-RR EnvBRDFApprox2 [Ray Tracing Gems, Ch. 32 / ProgrammingGuideDLSS_RR.md \u00a74.2.1]",
+          "span": 14
+        },
+        {
+          "name": "eval_water_ripple_normal",
+          "line": 309,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "vs_gbuffer_static",
+          "line": 332,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "vs_gbuffer_dynamic",
+          "line": 346,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "vs_gbuffer_viewmodel",
+          "line": 362,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "vs_gbuffer_skybox",
+          "line": 377,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "shade_gbuffer_common",
+          "line": 389,
+          "doc": "",
+          "span": 147
+        },
+        {
+          "name": "maybe_warp_uv",
+          "line": 536,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "ps_gbuffer_opaque",
+          "line": 547,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "ps_gbuffer_alphatest",
+          "line": 553,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "ps_gbuffer_translucent",
+          "line": 561,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "ps_gbuffer_viewmodel",
+          "line": 574,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "ps_gbuffer_skybox",
+          "line": 582,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "rt_gbuffer_hlsl_source",
+          "line": 598,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "register",
+          "line": 613,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "register",
+          "line": 630,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "linear_to_srgb",
+          "line": 669,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "aces_tonemap",
+          "line": 676,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "main",
+          "line": 684,
+          "doc": "",
+          "span": 109
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "engine/rhi/src/dx12/dx12_shaders.hpp",
       "module": "engine/rhi",
       "lines": 514,
@@ -8641,120 +9795,6 @@
       "deps": []
     },
     {
-      "path": "engine/rhi/src/dx12/streamline_dx12.cpp",
-      "module": "engine/rhi",
-      "lines": 588,
-      "ext": ".cpp",
-      "symbol_count": 15,
-      "symbols": [
-        {
-          "name": "to_sl_matrix",
-          "line": 33,
-          "doc": "",
-          "span": 16
-        },
-        {
-          "name": "get_executable_dir",
-          "line": 49,
-          "doc": "",
-          "span": 9
-        },
-        {
-          "name": "sl_log_callback",
-          "line": 58,
-          "doc": "",
-          "span": 40
-        },
-        {
-          "name": "find_file_in_any",
-          "line": 98,
-          "doc": "",
-          "span": 14
-        },
-        {
-          "name": "read_dll_file_version",
-          "line": 112,
-          "doc": "",
-          "span": 24
-        },
-        {
-          "name": "format_dll_version",
-          "line": 136,
-          "doc": "",
-          "span": 7
-        },
-        {
-          "name": "uses_sl_214_compute_vtable",
-          "line": 143,
-          "doc": "of sl::chi::ICompute, shifting all subsequent vtable slots by +2 relative to Streamline 2.12/2.13.",
-          "span": 6
-        },
-        {
-          "name": "StreamlineDx12Bridge::~StreamlineDx12Bridge",
-          "line": 149,
-          "doc": "",
-          "span": 4
-        },
-        {
-          "name": "StreamlineDx12Bridge::initialize",
-          "line": 153,
-          "doc": "",
-          "span": 230
-        },
-        {
-          "name": "StreamlineDx12Bridge::upgrade_swapchain",
-          "line": 383,
-          "doc": "",
-          "span": 17
-        },
-        {
-          "name": "StreamlineDx12Bridge::evaluate_dlss_nr",
-          "line": 400,
-          "doc": "",
-          "span": 125
-        },
-        {
-          "name": "StreamlineDx12Bridge::free_viewport_resources",
-          "line": 525,
-          "doc": "",
-          "span": 17
-        },
-        {
-          "name": "StreamlineDx12Bridge::shutdown",
-          "line": 542,
-          "doc": "",
-          "span": 34
-        },
-        {
-          "name": "StreamlineDx12Bridge::~StreamlineDx12Bridge",
-          "line": 576,
-          "doc": "",
-          "span": 4
-        },
-        {
-          "name": "StreamlineDx12Bridge::shutdown",
-          "line": 580,
-          "doc": "",
-          "span": 9
-        }
-      ],
-      "deps": [
-        "engine/core"
-      ]
-    },
-    {
-      "path": "engine/rhi/src/dx12/streamline_dx12.hpp",
-      "module": "engine/rhi",
-      "lines": 118,
-      "ext": ".hpp",
-      "symbol_count": 0,
-      "symbols": [],
-      "deps": [
-        "engine/core",
-        "engine/rhi"
-      ]
-    },
-    {
       "path": "engine/rhi/src/metal/metal_device.hpp",
       "module": "engine/rhi",
       "lines": 9,
@@ -8768,157 +9808,193 @@
     {
       "path": "engine/rhi/src/metal/metal_device.mm",
       "module": "engine/rhi",
-      "lines": 494,
+      "lines": 613,
       "ext": ".mm",
-      "symbol_count": 25,
+      "symbol_count": 31,
       "symbols": [
         {
           "name": "create_metal_device",
-          "line": 7,
+          "line": 8,
           "doc": "",
           "span": 10
         },
         {
           "name": "MetalDevice::~MetalDevice",
-          "line": 17,
+          "line": 18,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "MetalDevice::initialize",
+          "line": 38,
+          "doc": "",
+          "span": 129
+        },
+        {
+          "name": "MetalDevice::resize",
+          "line": 167,
           "doc": "",
           "span": 16
         },
         {
-          "name": "MetalDevice::initialize",
-          "line": 33,
+          "name": "MetalDevice::set_ray_tracing_config",
+          "line": 183,
           "doc": "",
-          "span": 104
+          "span": 35
         },
         {
-          "name": "MetalDevice::resize",
-          "line": 137,
+          "name": "MetalDevice::ray_tracing_status",
+          "line": 218,
           "doc": "",
-          "span": 10
+          "span": 16
+        },
+        {
+          "name": "MetalDevice::upload_rt_world_scene",
+          "line": 234,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "MetalDevice::update_rt_frame_motion",
+          "line": 245,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "MetalDevice::rt_scene_stats",
+          "line": 250,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "MetalDevice::request_temporal_reset",
+          "line": 254,
+          "doc": "",
+          "span": 8
         },
         {
           "name": "MetalDevice::upload_world",
-          "line": 147,
+          "line": 262,
           "doc": "",
-          "span": 57
+          "span": 61
         },
         {
           "name": "MetalDevice::update_world_indices",
-          "line": 204,
+          "line": 323,
           "doc": "",
           "span": 6
         },
         {
           "name": "MetalDevice::update_world_vertex_slice",
-          "line": 210,
+          "line": 329,
           "doc": "",
           "span": 15
         },
         {
           "name": "MetalDevice::update_world_lightmap",
-          "line": 225,
+          "line": 344,
           "doc": "",
           "span": 13
         },
         {
           "name": "MetalDevice::upload_skybox",
-          "line": 238,
+          "line": 357,
           "doc": "",
           "span": 14
         },
         {
           "name": "MetalDevice::upload_sprites",
-          "line": 252,
+          "line": 371,
           "doc": "",
           "span": 33
         },
         {
           "name": "MetalDevice::update_sprite_vertices",
-          "line": 285,
+          "line": 404,
           "doc": "",
           "span": 10
         },
         {
           "name": "MetalDevice::upload_hud_font",
-          "line": 295,
+          "line": 414,
           "doc": "",
           "span": 4
         },
         {
           "name": "MetalDevice::upload_ui_texture",
-          "line": 299,
+          "line": 418,
           "doc": "",
           "span": 18
         },
         {
           "name": "MetalDevice::update_hud_vertices",
-          "line": 317,
+          "line": 436,
           "doc": "",
           "span": 6
         },
         {
           "name": "MetalDevice::update_hud_batches",
-          "line": 323,
+          "line": 442,
           "doc": "",
           "span": 4
         },
         {
           "name": "MetalDevice::upload_viewmodel",
-          "line": 327,
+          "line": 446,
           "doc": "",
           "span": 52
         },
         {
           "name": "MetalDevice::update_viewmodel_vertices",
-          "line": 379,
+          "line": 498,
           "doc": "",
           "span": 6
         },
         {
           "name": "MetalDevice::upload_dynamic_entity_textures",
-          "line": 385,
+          "line": 504,
           "doc": "",
           "span": 18
         },
         {
           "name": "MetalDevice::update_dynamic_entities",
-          "line": 403,
+          "line": 522,
           "doc": "",
           "span": 17
         },
         {
           "name": "MetalDevice::update_dynamic_sprites",
-          "line": 420,
+          "line": 539,
           "doc": "",
           "span": 12
         },
         {
           "name": "MetalDevice::update_decals",
-          "line": 432,
+          "line": 551,
           "doc": "",
           "span": 12
         },
         {
           "name": "MetalDevice::set_vsync",
-          "line": 444,
+          "line": 563,
           "doc": "",
           "span": 12
         },
         {
           "name": "MetalDevice::set_texture_filter",
-          "line": 456,
+          "line": 575,
           "doc": "",
           "span": 12
         },
         {
           "name": "MetalDevice::wait_idle",
-          "line": 468,
+          "line": 587,
           "doc": "",
           "span": 15
         },
         {
           "name": "create_metal_device",
-          "line": 483,
+          "line": 602,
           "doc": "",
           "span": 12
         }
@@ -8928,9 +10004,9 @@
     {
       "path": "engine/rhi/src/metal/metal_device_internal.hpp",
       "module": "engine/rhi",
-      "lines": 370,
+      "lines": 415,
       "ext": ".hpp",
-      "symbol_count": 6,
+      "symbol_count": 7,
       "symbols": [
         {
           "name": "ObjCPtr",
@@ -8966,7 +10042,13 @@
           "name": "build_skybox_vertices",
           "line": 182,
           "doc": "",
-          "span": 189
+          "span": 26
+        },
+        {
+          "name": "invert_mat4",
+          "line": 208,
+          "doc": "",
+          "span": 208
         }
       ],
       "deps": [
@@ -8976,15 +10058,15 @@
     {
       "path": "engine/rhi/src/metal/metal_frame_record.mm",
       "module": "engine/rhi",
-      "lines": 744,
+      "lines": 808,
       "ext": ".mm",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "MetalDevice::render_demo_frame",
-          "line": 7,
+          "line": 8,
           "doc": "",
-          "span": 738
+          "span": 801
         }
       ],
       "deps": []
@@ -9055,6 +10137,305 @@
           "line": 433,
           "doc": "",
           "span": 79
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/metal/metal_rt_context.hpp",
+      "module": "engine/rhi",
+      "lines": 291,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/metal/metal_rt_context.mm",
+      "module": "engine/rhi",
+      "lines": 1174,
+      "ext": ".mm",
+      "symbol_count": 21,
+      "symbols": [
+        {
+          "name": "align_up_256",
+          "line": 22,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "bytes_per_pixel",
+          "line": 26,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "grid_groups_8x8",
+          "line": 39,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "MetalRtContext::~MetalRtContext",
+          "line": 47,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "MetalRtContext::initialize",
+          "line": 51,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "MetalRtContext::release_targets",
+          "line": 81,
+          "doc": "",
+          "span": 29
+        },
+        {
+          "name": "MetalRtContext::shutdown",
+          "line": 110,
+          "doc": "",
+          "span": 60
+        },
+        {
+          "name": "MetalRtContext::create_private_texture",
+          "line": 170,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "MetalRtContext::ensure_shared_buffer",
+          "line": 192,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "MetalRtContext::ensure_private_buffer",
+          "line": 212,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "MetalRtContext::ensure_pipelines",
+          "line": 232,
+          "doc": "",
+          "span": 79
+        },
+        {
+          "name": "MetalRtContext::ensure_ring_buffers",
+          "line": 311,
+          "doc": "",
+          "span": 29
+        },
+        {
+          "name": "MetalRtContext::ensure_targets",
+          "line": 340,
+          "doc": "",
+          "span": 82
+        },
+        {
+          "name": "MetalRtContext::upload_world_scene",
+          "line": 422,
+          "doc": "",
+          "span": 69
+        },
+        {
+          "name": "MetalRtContext::update_frame_motion",
+          "line": 491,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "MetalRtContext::request_temporal_reset",
+          "line": 507,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "MetalRtContext::sync_static_scene_and_blas",
+          "line": 512,
+          "doc": "",
+          "span": 42
+        },
+        {
+          "name": "MetalRtContext::build_and_compact_static_world_blas",
+          "line": 554,
+          "doc": "",
+          "span": 112
+        },
+        {
+          "name": "MetalRtContext::encode_dynamic_blas_and_tlas",
+          "line": 666,
+          "doc": "",
+          "span": 217
+        },
+        {
+          "name": "MetalRtContext::upload_frame_lights",
+          "line": 883,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "MetalRtContext::encode_rt_frame",
+          "line": 901,
+          "doc": "",
+          "span": 274
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/metal/metal_rt_shaders.hpp",
+      "module": "engine/rhi",
+      "lines": 1144,
+      "ext": ".hpp",
+      "symbol_count": 24,
+      "symbols": [
+        {
+          "name": "rt_safe_normalize",
+          "line": 130,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "rt_luminance",
+          "line": 135,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "pcg_hash",
+          "line": 139,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "rng_init",
+          "line": 145,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "rng_next_f32",
+          "line": 150,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "build_onb",
+          "line": 155,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "sample_cosine_hemisphere",
+          "line": 161,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "sample_ggx_half_vector",
+          "line": 172,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "fresnel_schlick",
+          "line": 185,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "eval_ggx_direct_split",
+          "line": 191,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "eval_lightstyle",
+          "line": 226,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "eval_sky_radiance",
+          "line": 233,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "approx_material_class_albedo",
+          "line": 247,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "trace_shadow_occluded",
+          "line": 266,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "shade_secondary_hit",
+          "line": 288,
+          "doc": "",
+          "span": 105
+        },
+        {
+          "name": "rt_lighting_kernel",
+          "line": 393,
+          "doc": "",
+          "span": 320
+        },
+        {
+          "name": "rt_svgf_temporal_kernel",
+          "line": 713,
+          "doc": "",
+          "span": 137
+        },
+        {
+          "name": "rt_svgf_atrous_kernel",
+          "line": 850,
+          "doc": "",
+          "span": 103
+        },
+        {
+          "name": "aces_filmic_tonemap",
+          "line": 953,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "linear_to_srgb",
+          "line": 960,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "finalize_ldr",
+          "line": 966,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "rt_composite_debug_kernel",
+          "line": 978,
+          "doc": "",
+          "span": 123
+        },
+        {
+          "name": "all_chunks_pedantic_safe",
+          "line": 1101,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "total_chunk_bytes",
+          "line": 1110,
+          "doc": "",
+          "span": 35
         }
       ],
       "deps": []
@@ -9184,55 +10565,85 @@
     {
       "path": "engine/rhi/src/null/null_device.cpp",
       "module": "engine/rhi",
-      "lines": 135,
+      "lines": 187,
       "ext": ".cpp",
-      "symbol_count": 8,
+      "symbol_count": 13,
       "symbols": [
         {
           "name": "upload_world",
-          "line": 41,
+          "line": 44,
           "doc": "",
           "span": 4
         },
         {
           "name": "update_world_indices",
-          "line": 45,
+          "line": 48,
           "doc": "",
           "span": 4
         },
         {
           "name": "update_world_lightmap",
-          "line": 49,
+          "line": 52,
           "doc": "",
           "span": 9
         },
         {
           "name": "upload_ui_texture",
-          "line": 58,
+          "line": 61,
           "doc": "",
           "span": 10
         },
         {
           "name": "update_hud_batches",
-          "line": 68,
+          "line": 71,
           "doc": "",
           "span": 6
         },
         {
           "name": "update_dynamic_entities",
-          "line": 74,
+          "line": 77,
           "doc": "",
           "span": 7
         },
         {
           "name": "render_demo_frame",
-          "line": 81,
+          "line": 84,
           "doc": "",
-          "span": 50
+          "span": 33
+        },
+        {
+          "name": "set_ray_tracing_config",
+          "line": 117,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "ray_tracing_status",
+          "line": 128,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "upload_rt_world_scene",
+          "line": 131,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "update_rt_frame_motion",
+          "line": 147,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "rt_scene_stats",
+          "line": 157,
+          "doc": "",
+          "span": 26
         },
         {
           "name": "create_null_device",
-          "line": 131,
+          "line": 183,
           "doc": "",
           "span": 5
         }
@@ -9242,87 +10653,674 @@
       ]
     },
     {
+      "path": "engine/rhi/src/upscalers/fidelityfx_adapter.cpp",
+      "module": "engine/rhi",
+      "lines": 641,
+      "ext": ".cpp",
+      "symbol_count": 21,
+      "symbols": [
+        {
+          "name": "get_executable_dir",
+          "line": 156,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "collect_fidelityfx_search_dirs",
+          "line": 162,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "to_lower_ascii",
+          "line": 201,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "wide_to_lower_ascii",
+          "line": 208,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "query_windows_build_number",
+          "line": 218,
+          "doc": "Queries true Windows build number via ntdll!RtlGetVersion (immune to manifest shims).",
+          "span": 15
+        },
+        {
+          "name": "detect_amd_rdna4",
+          "line": 233,
+          "doc": "Detects AMD RDNA 4 / Radeon RX 9000+ GPUs (PCI 0x1002 + Navi 4x IDs or naming).",
+          "span": 11
+        },
+        {
+          "name": "parse_semver",
+          "line": 244,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "ver_gt",
+          "line": 260,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "query_effect_versions",
+          "line": 264,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "pick_best",
+          "line": 288,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "make_tex",
+          "line": 297,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "ffx_message_callback",
+          "line": 305,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "create_ffx_ctx",
+          "line": 314,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "FidelityFxAdapter::reset_function_pointers",
+          "line": 344,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "FidelityFxAdapter::initialize",
+          "line": 348,
+          "doc": "",
+          "span": 119
+        },
+        {
+          "name": "FidelityFxAdapter::ensure_upscale_context",
+          "line": 467,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "FidelityFxAdapter::ensure_denoiser_context",
+          "line": 485,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "FidelityFxAdapter::ensure_frame_gen_context",
+          "line": 505,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "FidelityFxAdapter::evaluate",
+          "line": 515,
+          "doc": "",
+          "span": 88
+        },
+        {
+          "name": "FidelityFxAdapter::free_viewport_resources",
+          "line": 603,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "FidelityFxAdapter::shutdown",
+          "line": 614,
+          "doc": "",
+          "span": 28
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/upscalers/fidelityfx_adapter.hpp",
+      "module": "engine/rhi",
+      "lines": 107,
+      "ext": ".hpp",
+      "symbol_count": 2,
+      "symbols": [
+        {
+          "name": "kind",
+          "line": 36,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "capabilities",
+          "line": 40,
+          "doc": "",
+          "span": 68
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/upscalers/streamline_adapter.cpp",
+      "module": "engine/rhi",
+      "lines": 1042,
+      "ext": ".cpp",
+      "symbol_count": 24,
+      "symbols": [
+        {
+          "name": "to_sl_matrix",
+          "line": 306,
+          "doc": "in row-major order \u2014 matching Streamline row-vector multiplication (v_row * M_sl).",
+          "span": 8
+        },
+        {
+          "name": "to_sl_dlss_mode",
+          "line": 314,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "get_executable_dir",
+          "line": 325,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "get_env_path_w",
+          "line": 331,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "collect_streamline_search_dirs",
+          "line": 338,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "find_file_in_dirs",
+          "line": 376,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "read_dll_file_version",
+          "line": 386,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "format_dll_version",
+          "line": 404,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "is_sl_214_or_newer",
+          "line": 410,
+          "doc": "Streamline 2.14+ inserted latency-ID slots in sl::chi::ICompute (+2 vtable shift).",
+          "span": 4
+        },
+        {
+          "name": "sl_log_callback",
+          "line": 414,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "append_unique_str",
+          "line": 429,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "StreamlineAdapter::reset_function_pointers",
+          "line": 439,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "StreamlineAdapter::load_and_init_core",
+          "line": 448,
+          "doc": "",
+          "span": 133
+        },
+        {
+          "name": "StreamlineAdapter::probe_supported_features",
+          "line": 581,
+          "doc": "",
+          "span": 57
+        },
+        {
+          "name": "StreamlineAdapter::preload_for_vulkan",
+          "line": 638,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "StreamlineAdapter::attach_vulkan_device",
+          "line": 657,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "StreamlineAdapter::initialize",
+          "line": 685,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "StreamlineAdapter::upgrade_swapchain",
+          "line": 711,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "StreamlineAdapter::apply_low_latency",
+          "line": 718,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "StreamlineAdapter::set_pcl_marker",
+          "line": 741,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "StreamlineAdapter::evaluate",
+          "line": 750,
+          "doc": "",
+          "span": 212
+        },
+        {
+          "name": "StreamlineAdapter::tag_hudless_for_present",
+          "line": 962,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "StreamlineAdapter::free_viewport_resources",
+          "line": 990,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "StreamlineAdapter::shutdown",
+          "line": 1008,
+          "doc": "",
+          "span": 35
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/upscalers/streamline_adapter.hpp",
+      "module": "engine/rhi",
+      "lines": 159,
+      "ext": ".hpp",
+      "symbol_count": 3,
+      "symbols": [
+        {
+          "name": "kind",
+          "line": 53,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "capabilities",
+          "line": 57,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "set_neural_render_config",
+          "line": 87,
+          "doc": "Updates optional DLSS 5 (kFeatureDLSS_NR) tuning parameters.",
+          "span": 73
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/upscalers/upscaler_adapter.hpp",
+      "module": "engine/rhi",
+      "lines": 98,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": [
+        "engine/core",
+        "engine/rhi"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/upscalers/upscaler_registry.cpp",
+      "module": "engine/rhi",
+      "lines": 353,
+      "ext": ".cpp",
+      "symbol_count": 24,
+      "symbols": [
+        {
+          "name": "adapter_for_denoiser",
+          "line": 10,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "adapter_for_upscaler",
+          "line": 22,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "adapter_for_frame_gen",
+          "line": 36,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "selection_uses_adapter",
+          "line": 47,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "UpscalerRegistry::~UpscalerRegistry",
+          "line": 55,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "UpscalerRegistry::initialize",
+          "line": 59,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "UpscalerRegistry::preload_vulkan",
+          "line": 77,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "UpscalerRegistry::attach_vulkan",
+          "line": 82,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "UpscalerRegistry::merge_capabilities",
+          "line": 117,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "UpscalerRegistry::merge_adapter_capabilities",
+          "line": 121,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "UpscalerRegistry::resolve_selection",
+          "line": 136,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "UpscalerRegistry::release_stale_viewport_resources",
+          "line": 160,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "UpscalerRegistry::evaluate",
+          "line": 186,
+          "doc": "",
+          "span": 74
+        },
+        {
+          "name": "UpscalerRegistry::upgrade_swapchain",
+          "line": 260,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "UpscalerRegistry::tag_hudless_for_present",
+          "line": 267,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "UpscalerRegistry::begin_frame_low_latency",
+          "line": 279,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "UpscalerRegistry::set_reflex_marker",
+          "line": 295,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "UpscalerRegistry::set_neural_render_config",
+          "line": 302,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "UpscalerRegistry::neural_render_status",
+          "line": 306,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "UpscalerRegistry::free_viewport_resources",
+          "line": 316,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "UpscalerRegistry::shutdown",
+          "line": 323,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "UpscalerRegistry::adapter",
+          "line": 330,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "UpscalerRegistry::adapter",
+          "line": 339,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "UpscalerRegistry::diagnostic_summary",
+          "line": 348,
+          "doc": "",
+          "span": 6
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/upscalers/upscaler_registry.hpp",
+      "module": "engine/rhi",
+      "lines": 127,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
       "path": "engine/rhi/src/vulkan/vk_device.cpp",
       "module": "engine/rhi",
-      "lines": 501,
+      "lines": 868,
       "ext": ".cpp",
-      "symbol_count": 13,
+      "symbol_count": 24,
       "symbols": [
         {
           "name": "VulkanDevice::~VulkanDevice",
-          "line": 7,
+          "line": 14,
           "doc": "",
-          "span": 27
+          "span": 31
         },
         {
           "name": "VulkanDevice::initialize_presentation",
-          "line": 34,
+          "line": 45,
           "doc": "",
           "span": 25
         },
         {
           "name": "VulkanDevice::set_vsync",
-          "line": 59,
+          "line": 70,
           "doc": "",
           "span": 8
         },
         {
           "name": "VulkanDevice::set_texture_filter",
-          "line": 67,
+          "line": 78,
           "doc": "",
           "span": 86
         },
         {
+          "name": "VulkanDevice::initialize_ray_tracing_and_upscalers",
+          "line": 164,
+          "doc": "",
+          "span": 51
+        },
+        {
+          "name": "VulkanDevice::ensure_rt_compute_pipelines",
+          "line": 215,
+          "doc": "",
+          "span": 33
+        },
+        {
+          "name": "VulkanDevice::sync_pending_rt_vertices",
+          "line": 248,
+          "doc": "",
+          "span": 14
+        },
+        {
           "name": "VulkanDevice::resize",
-          "line": 153,
+          "line": 262,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "VulkanDevice::set_neural_render_config",
+          "line": 281,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "VulkanDevice::neural_render_status",
+          "line": 296,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "VulkanDevice::set_ray_tracing_config",
+          "line": 303,
+          "doc": "",
+          "span": 31
+        },
+        {
+          "name": "VulkanDevice::ray_tracing_status",
+          "line": 334,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "VulkanDevice::upload_rt_world_scene",
+          "line": 350,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "VulkanDevice::update_rt_frame_motion",
+          "line": 359,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "VulkanDevice::rt_scene_stats",
+          "line": 367,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "VulkanDevice::request_temporal_reset",
+          "line": 371,
           "doc": "",
           "span": 6
         },
         {
           "name": "VulkanDevice::wait_idle",
-          "line": 159,
+          "line": 377,
           "doc": "",
           "span": 6
         },
         {
           "name": "VulkanDevice::create_command_pool_and_sync",
-          "line": 165,
+          "line": 383,
           "doc": "",
           "span": 33
         },
         {
           "name": "VulkanDevice::recover_failed_frame_sync",
-          "line": 198,
+          "line": 416,
           "doc": "",
           "span": 22
         },
         {
           "name": "VulkanDevice::recreate_swapchain",
-          "line": 220,
+          "line": 438,
           "doc": "",
-          "span": 6
+          "span": 13
         },
         {
           "name": "VulkanDevice::init_pipeline_cache",
-          "line": 226,
+          "line": 451,
           "doc": "",
           "span": 44
         },
         {
           "name": "VulkanDevice::save_and_destroy_pipeline_cache",
-          "line": 270,
+          "line": 495,
           "doc": "",
           "span": 24
         },
         {
           "name": "create_vulkan_device",
-          "line": 294,
+          "line": 519,
           "doc": "",
-          "span": 201
+          "span": 343
         },
         {
           "name": "create_vulkan_device",
-          "line": 495,
+          "line": 862,
           "doc": "",
           "span": 7
         }
@@ -9343,147 +11341,177 @@
     {
       "path": "engine/rhi/src/vulkan/vk_device_internal.hpp",
       "module": "engine/rhi",
-      "lines": 660,
+      "lines": 777,
       "ext": ".hpp",
-      "symbol_count": 23,
+      "symbol_count": 28,
       "symbols": [
         {
           "name": "is_tile_based_vendor",
-          "line": 39,
+          "line": 42,
           "doc": "",
           "span": 37
         },
         {
           "name": "is_srgb_vk_format",
-          "line": 76,
+          "line": 79,
           "doc": "",
           "span": 11
         },
         {
           "name": "srgb_channel_to_linear",
-          "line": 87,
+          "line": 90,
           "doc": "",
           "span": 5
         },
         {
           "name": "build_skybox_vertices",
-          "line": 92,
+          "line": 95,
           "doc": "",
           "span": 25
         },
         {
           "name": "has_instance_layer",
-          "line": 117,
+          "line": 120,
           "doc": "",
           "span": 17
         },
         {
+          "name": "has_instance_extension",
+          "line": 137,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "push_unique_extension",
+          "line": 157,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "vk_handle_to_void_ptr",
+          "line": 170,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "constexpr",
+          "line": 171,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "invert_mat4",
+          "line": 178,
+          "doc": "",
+          "span": 31
+        },
+        {
           "name": "has_device_extension",
-          "line": 134,
+          "line": 209,
           "doc": "",
           "span": 21
         },
         {
           "name": "valid",
-          "line": 155,
+          "line": 230,
           "doc": "",
           "span": 8
         },
         {
           "name": "find_queue_families",
-          "line": 163,
+          "line": 238,
           "doc": "",
           "span": 29
         },
         {
           "name": "find_memory_type",
-          "line": 192,
+          "line": 267,
           "doc": "",
           "span": 12
         },
         {
           "name": "choose_depth_format",
-          "line": 204,
+          "line": 279,
           "doc": "",
           "span": 16
         },
         {
           "name": "choose_surface_format",
-          "line": 220,
+          "line": 295,
           "doc": "",
           "span": 15
         },
         {
           "name": "choose_composite_alpha",
-          "line": 235,
+          "line": 310,
           "doc": "",
           "span": 13
         },
         {
           "name": "is_rotated_90_or_270",
-          "line": 248,
+          "line": 323,
           "doc": "",
           "span": 5
         },
         {
           "name": "make_pre_transform_matrix",
-          "line": 253,
+          "line": 328,
           "doc": "",
           "span": 13
         },
         {
           "name": "create_native_surface",
-          "line": 266,
+          "line": 341,
           "doc": "",
           "span": 35
         },
         {
           "name": "has_native_surface_request",
-          "line": 301,
+          "line": 376,
           "doc": "",
           "span": 11
         },
         {
           "name": "choose_present_mode",
-          "line": 312,
+          "line": 387,
           "doc": "",
           "span": 22
         },
         {
           "name": "present_mode_name",
-          "line": 334,
+          "line": 409,
           "doc": "",
-          "span": 61
+          "span": 66
         },
         {
           "name": "display_extent",
-          "line": 395,
+          "line": 475,
           "doc": "",
           "span": 4
         },
         {
           "name": "vsync_enabled",
-          "line": 399,
+          "line": 479,
           "doc": "",
           "span": 4
         },
         {
           "name": "texture_filter_linear",
-          "line": 403,
+          "line": 483,
           "doc": "",
           "span": 3
         },
         {
           "name": "texture_anisotropy",
-          "line": 406,
+          "line": 486,
           "doc": "",
           "span": 3
         },
         {
           "name": "last_frame_stats",
-          "line": 409,
+          "line": 489,
           "doc": "",
-          "span": 252
+          "span": 289
         }
       ],
       "deps": [
@@ -9493,27 +11521,33 @@
     {
       "path": "engine/rhi/src/vulkan/vk_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 991,
+      "lines": 1162,
       "ext": ".cpp",
-      "symbol_count": 3,
+      "symbol_count": 4,
       "symbols": [
         {
           "name": "VulkanDevice::render_demo_frame",
           "line": 7,
           "doc": "",
-          "span": 110
+          "span": 114
         },
         {
           "name": "VulkanDevice::record_world_buffer_uploads",
-          "line": 117,
+          "line": 121,
           "doc": "",
           "span": 161
         },
         {
           "name": "VulkanDevice::record_frame_commands",
-          "line": 278,
+          "line": 282,
           "doc": "",
-          "span": 714
+          "span": 773
+        },
+        {
+          "name": "VulkanDevice::record_rt_post_world_passes",
+          "line": 1055,
+          "doc": "",
+          "span": 108
         }
       ],
       "deps": []
@@ -9707,9 +11741,469 @@
       "deps": []
     },
     {
+      "path": "engine/rhi/src/vulkan/vk_rt_accel.cpp",
+      "module": "engine/rhi",
+      "lines": 847,
+      "ext": ".cpp",
+      "symbol_count": 15,
+      "symbols": [
+        {
+          "name": "make_identity_vk_transform",
+          "line": 16,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "VkRtContext::destroy_acceleration_structures",
+          "line": 27,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "VkRtContext::record_accel_to_accel_barrier",
+          "line": 57,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "VkRtContext::record_accel_to_compute_barrier",
+          "line": 79,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "VkRtContext::destroy_accel_struct",
+          "line": 103,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "VkRtContext::defer_destroy_accel_struct",
+          "line": 114,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "VkRtContext::allocate_scratch_slice",
+          "line": 124,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "VkRtContext::create_accel_struct_storage",
+          "line": 163,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "VkRtContext::build_static_world_blas",
+          "line": 201,
+          "doc": "",
+          "span": 171
+        },
+        {
+          "name": "VkRtContext::try_compact_static_blas",
+          "line": 372,
+          "doc": "",
+          "span": 65
+        },
+        {
+          "name": "VkRtContext::build_or_refit_dynamic_submodel_blas",
+          "line": 437,
+          "doc": "",
+          "span": 113
+        },
+        {
+          "name": "VkRtContext::build_or_refit_dynamic_entity_blas",
+          "line": 550,
+          "doc": "",
+          "span": 97
+        },
+        {
+          "name": "VkRtContext::build_tlas",
+          "line": 647,
+          "doc": "",
+          "span": 128
+        },
+        {
+          "name": "VkRtContext::try_compact_static_blas",
+          "line": 775,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "VkRtContext::record_acceleration_structure_builds",
+          "line": 781,
+          "doc": "",
+          "span": 67
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/vulkan/vk_rt_buffers.cpp",
+      "module": "engine/rhi",
+      "lines": 823,
+      "ext": ".cpp",
+      "symbol_count": 24,
+      "symbols": [
+        {
+          "name": "ranges_overlap",
+          "line": 16,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "VkRtContext::~VkRtContext",
+          "line": 25,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "VkRtContext::initialize",
+          "line": 29,
+          "doc": "",
+          "span": 87
+        },
+        {
+          "name": "VkRtContext::shutdown",
+          "line": 116,
+          "doc": "",
+          "span": 48
+        },
+        {
+          "name": "VkRtContext::streamline_vulkan_info",
+          "line": 164,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "VkRtContext::begin_frame_slot",
+          "line": 183,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "VkRtContext::request_temporal_reset",
+          "line": 191,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "VkRtContext::find_memory_type",
+          "line": 197,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "VkRtContext::align_up",
+          "line": 209,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "VkRtContext::get_buffer_device_address",
+          "line": 214,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "VkRtContext::get_acceleration_structure_device_address",
+          "line": 231,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "VkRtContext::create_rt_buffer",
+          "line": 245,
+          "doc": "",
+          "span": 76
+        },
+        {
+          "name": "VkRtContext::destroy_rt_buffer",
+          "line": 321,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "VkRtContext::defer_destroy_buffer",
+          "line": 335,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "VkRtContext::ensure_host_ssbo",
+          "line": 344,
+          "doc": "",
+          "span": 34
+        },
+        {
+          "name": "VkRtContext::ensure_default_scene_buffers",
+          "line": 378,
+          "doc": "",
+          "span": 80
+        },
+        {
+          "name": "VkRtContext::destroy_scene_buffers",
+          "line": 458,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "VkRtContext::flush_deferred_destroy_slot",
+          "line": 481,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "VkRtContext::upload_rt_world_scene",
+          "line": 499,
+          "doc": "",
+          "span": 133
+        },
+        {
+          "name": "VkRtContext::upload_world_vertices",
+          "line": 632,
+          "doc": "",
+          "span": 37
+        },
+        {
+          "name": "VkRtContext::update_world_vertex_slice",
+          "line": 669,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "VkRtContext::upload_dynamic_entity_vertices",
+          "line": 688,
+          "doc": "",
+          "span": 34
+        },
+        {
+          "name": "VkRtContext::update_rt_frame_motion",
+          "line": 722,
+          "doc": "",
+          "span": 78
+        },
+        {
+          "name": "VkRtContext::accel_stats",
+          "line": 800,
+          "doc": "",
+          "span": 24
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/vulkan/vk_rt_context.hpp",
+      "module": "engine/rhi",
+      "lines": 684,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": [
+        "engine/core",
+        "engine/rhi"
+      ]
+    },
+    {
+      "path": "engine/rhi/src/vulkan/vk_rt_gbuffer.cpp",
+      "module": "engine/rhi",
+      "lines": 421,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "VkRtContext::create_rt_image",
+          "line": 16,
+          "doc": "",
+          "span": 97
+        },
+        {
+          "name": "VkRtContext::destroy_rt_image",
+          "line": 113,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "VkRtContext::create_samplers",
+          "line": 125,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "VkRtContext::destroy_samplers",
+          "line": 160,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "VkRtContext::ensure_targets",
+          "line": 173,
+          "doc": "",
+          "span": 125
+        },
+        {
+          "name": "VkRtContext::destroy_targets",
+          "line": 298,
+          "doc": "",
+          "span": 37
+        },
+        {
+          "name": "VkRtContext::record_image_layout_transition",
+          "line": 335,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "VkRtContext::record_copy_image",
+          "line": 363,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "VkRtContext::record_compute_to_compute_barrier",
+          "line": 401,
+          "doc": "",
+          "span": 21
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/rhi/src/vulkan/vk_rt_pipelines.cpp",
+      "module": "engine/rhi",
+      "lines": 1003,
+      "ext": ".cpp",
+      "symbol_count": 20,
+      "symbols": [
+        {
+          "name": "ceil_div",
+          "line": 17,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "make_sampled_image_info",
+          "line": 21,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "make_storage_image_info",
+          "line": 29,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "make_buffer_write",
+          "line": 37,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "make_image_write",
+          "line": 53,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "VkRtContext::mark_all_descriptors_dirty",
+          "line": 71,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "VkRtContext::ensure_descriptor_layouts_and_pool",
+          "line": 77,
+          "doc": "",
+          "span": 183
+        },
+        {
+          "name": "VkRtContext::destroy_descriptor_layouts_and_pool",
+          "line": 260,
+          "doc": "",
+          "span": 27
+        },
+        {
+          "name": "VkRtContext::create_compute_pipeline",
+          "line": 287,
+          "doc": "",
+          "span": 53
+        },
+        {
+          "name": "VkRtContext::create_compute_pipelines",
+          "line": 340,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "VkRtContext::destroy_compute_pipelines",
+          "line": 349,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "VkRtContext::has_compute_pipeline",
+          "line": 362,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "VkRtContext::all_compute_pipelines_ready",
+          "line": 367,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "VkRtContext::refresh_lighting_descriptor_set",
+          "line": 374,
+          "doc": "",
+          "span": 79
+        },
+        {
+          "name": "VkRtContext::refresh_svgf_and_composite_descriptor_sets",
+          "line": 453,
+          "doc": "",
+          "span": 135
+        },
+        {
+          "name": "VkRtContext::update_frame_uniforms",
+          "line": 588,
+          "doc": "",
+          "span": 103
+        },
+        {
+          "name": "VkRtContext::record_rt_lighting_pass",
+          "line": 691,
+          "doc": "",
+          "span": 63
+        },
+        {
+          "name": "VkRtContext::record_svgf_denoise_passes",
+          "line": 754,
+          "doc": "",
+          "span": 142
+        },
+        {
+          "name": "VkRtContext::record_composite_debug_pass",
+          "line": 896,
+          "doc": "",
+          "span": 88
+        },
+        {
+          "name": "VkRtContext::record_rt_passes",
+          "line": 984,
+          "doc": "",
+          "span": 20
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "engine/rhi/src/vulkan/vk_scene_uploads.cpp",
       "module": "engine/rhi",
-      "lines": 918,
+      "lines": 948,
       "ext": ".cpp",
       "symbol_count": 17,
       "symbols": [
@@ -9759,59 +12253,59 @@
           "name": "VulkanDevice::update_dynamic_entities",
           "line": 217,
           "doc": "",
-          "span": 82
+          "span": 93
         },
         {
           "name": "VulkanDevice::update_dynamic_sprites",
-          "line": 299,
+          "line": 310,
           "doc": "",
           "span": 73
         },
         {
           "name": "VulkanDevice::update_decals",
-          "line": 372,
+          "line": 383,
           "doc": "",
           "span": 62
         },
         {
           "name": "VulkanDevice::upload_world",
-          "line": 434,
+          "line": 445,
           "doc": "",
-          "span": 255
+          "span": 264
         },
         {
           "name": "VulkanDevice::update_world_indices",
-          "line": 689,
+          "line": 709,
           "doc": "",
           "span": 18
         },
         {
           "name": "VulkanDevice::update_world_vertex_slice",
-          "line": 707,
+          "line": 727,
           "doc": "",
-          "span": 40
+          "span": 50
         },
         {
           "name": "VulkanDevice::update_world_lightmap",
-          "line": 747,
+          "line": 777,
           "doc": "",
           "span": 24
         },
         {
           "name": "VulkanDevice::upload_skybox",
-          "line": 771,
+          "line": 801,
           "doc": "",
           "span": 54
         },
         {
           "name": "VulkanDevice::upload_sprites",
-          "line": 825,
+          "line": 855,
           "doc": "",
           "span": 78
         },
         {
           "name": "VulkanDevice::update_sprite_vertices",
-          "line": 903,
+          "line": 933,
           "doc": "",
           "span": 16
         }
@@ -9821,39 +12315,57 @@
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 956,
+      "lines": 1004,
       "ext": ".hpp",
-      "symbol_count": 5,
+      "symbol_count": 8,
       "symbols": [
         {
           "name": "hit_test_launcher",
-          "line": 122,
+          "line": 124,
           "doc": "",
           "span": 149
         },
         {
           "name": "view_punch_angle_deg",
-          "line": 271,
+          "line": 273,
           "doc": "",
           "span": 7
         },
         {
           "name": "has_active_weapon_loop_sound",
-          "line": 278,
+          "line": 280,
           "doc": "",
           "span": 128
         },
         {
           "name": "active_graphics_backend",
-          "line": 406,
+          "line": 408,
           "doc": "",
           "span": 3
         },
         {
           "name": "neural_render_status",
-          "line": 409,
+          "line": 411,
           "doc": "",
-          "span": 548
+          "span": 3
+        },
+        {
+          "name": "ray_tracing_caps",
+          "line": 414,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "ray_tracing_status",
+          "line": 417,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "rt_scene_stats",
+          "line": 420,
+          "doc": "",
+          "span": 585
         }
       ],
       "deps": [
@@ -9881,7 +12393,7 @@
     {
       "path": "engine/runtime/src/dialog_controller.cpp",
       "module": "engine/runtime",
-      "lines": 819,
+      "lines": 820,
       "ext": ".cpp",
       "symbol_count": 11,
       "symbols": [
@@ -9937,17 +12449,17 @@
           "name": "Engine::handle_vgui_dialog_click",
           "line": 222,
           "doc": "",
-          "span": 453
+          "span": 454
         },
         {
           "name": "Engine::handle_vgui_dialog_char",
-          "line": 675,
+          "line": 676,
           "doc": "",
           "span": 34
         },
         {
           "name": "Engine::handle_vgui_dialog_key",
-          "line": 709,
+          "line": 710,
           "doc": "",
           "span": 111
         }
@@ -9960,7 +12472,7 @@
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1308,
+      "lines": 1311,
       "ext": ".cpp",
       "symbol_count": 42,
       "symbols": [
@@ -10142,77 +12654,77 @@
           "name": "Engine::upload_active_viewmodel",
           "line": 402,
           "doc": "",
-          "span": 131
+          "span": 134
         },
         {
           "name": "Engine::update_viewmodel_animation",
-          "line": 533,
+          "line": 536,
           "doc": "",
           "span": 134
         },
         {
           "name": "Engine::step_world_sound_fx_and_sentences",
-          "line": 667,
+          "line": 670,
           "doc": "",
           "span": 176
         },
         {
           "name": "Engine::step_compat_bridges_and_changelevel",
-          "line": 843,
+          "line": 846,
           "doc": "",
           "span": 89
         },
         {
           "name": "Engine::resize",
-          "line": 932,
+          "line": 935,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::tick_once",
-          "line": 940,
+          "line": 943,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::shutdown",
-          "line": 949,
+          "line": 952,
           "doc": "",
           "span": 92
         },
         {
           "name": "Engine::serialize_save_state",
-          "line": 1041,
+          "line": 1044,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::deserialize_save_state",
-          "line": 1068,
+          "line": 1071,
           "doc": "",
           "span": 133
         },
         {
           "name": "Engine::take_restored_view_angles",
-          "line": 1201,
+          "line": 1204,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::save_game",
-          "line": 1209,
+          "line": 1212,
           "doc": "",
           "span": 30
         },
         {
           "name": "Engine::has_save_slot",
-          "line": 1239,
+          "line": 1242,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::load_game",
-          "line": 1252,
+          "line": 1255,
           "doc": "",
           "span": 57
         }
@@ -10226,7 +12738,7 @@
     {
       "path": "engine/runtime/src/engine_ai_studio.cpp",
       "module": "engine/runtime",
-      "lines": 695,
+      "lines": 703,
       "ext": ".cpp",
       "symbol_count": 16,
       "symbols": [
@@ -10276,53 +12788,53 @@
           "name": "Engine::ai_debug_studio_cycle_bot",
           "line": 101,
           "doc": "",
-          "span": 9
+          "span": 13
         },
         {
           "name": "Engine::ai_debug_studio_cycle_cam",
-          "line": 110,
+          "line": 114,
           "doc": "",
-          "span": 9
+          "span": 13
         },
         {
           "name": "Engine::enqueue_ai_studio_command",
-          "line": 119,
+          "line": 127,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::apply_ai_studio_command",
-          "line": 126,
+          "line": 134,
           "doc": "",
           "span": 167
         },
         {
           "name": "Engine::poll_ai_studio_bridge",
-          "line": 293,
+          "line": 301,
           "doc": "",
           "span": 43
         },
         {
           "name": "Engine::read_cached_ai_studio_snapshot",
-          "line": 336,
+          "line": 344,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::refresh_ai_studio_cached_snapshot",
-          "line": 341,
+          "line": 349,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::update_ai_debug_studio_camera",
-          "line": 348,
+          "line": 356,
           "doc": "",
           "span": 62
         },
         {
           "name": "Engine::export_ai_studio_snapshot",
-          "line": 410,
+          "line": 418,
           "doc": "",
           "span": 286
         }
@@ -10588,7 +13100,7 @@
     {
       "path": "engine/runtime/src/engine_combat.cpp",
       "module": "engine/runtime",
-      "lines": 1311,
+      "lines": 1315,
       "ext": ".cpp",
       "symbol_count": 23,
       "symbols": [
@@ -10728,7 +13240,7 @@
           "name": "Engine::respawn_player",
           "line": 1225,
           "doc": "",
-          "span": 87
+          "span": 91
         }
       ],
       "deps": [
@@ -10740,7 +13252,7 @@
     {
       "path": "engine/runtime/src/engine_commands.cpp",
       "module": "engine/runtime",
-      "lines": 1302,
+      "lines": 1350,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -10748,7 +13260,7 @@
           "name": "Engine::register_default_cvars_and_commands",
           "line": 31,
           "doc": "",
-          "span": 1272
+          "span": 1320
         }
       ],
       "deps": [
@@ -10873,9 +13385,9 @@
     {
       "path": "engine/runtime/src/engine_internal.hpp",
       "module": "engine/runtime",
-      "lines": 361,
+      "lines": 450,
       "ext": ".hpp",
-      "symbol_count": 11,
+      "symbol_count": 14,
       "symbols": [
         {
           "name": "read_host_file",
@@ -10941,7 +13453,25 @@
           "name": "cs_weapon_buy_category",
           "line": 349,
           "doc": "",
-          "span": 13
+          "span": 12
+        },
+        {
+          "name": "sanitize_hd_texture_stem",
+          "line": 361,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "apply_hd_world_texture_overrides",
+          "line": 381,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "apply_hd_mdl_texture_overrides",
+          "line": 411,
+          "doc": "",
+          "span": 40
         }
       ],
       "deps": [
@@ -11155,7 +13685,7 @@
     {
       "path": "engine/runtime/src/engine_net_diag.cpp",
       "module": "engine/runtime",
-      "lines": 806,
+      "lines": 814,
       "ext": ".cpp",
       "symbol_count": 30,
       "symbols": [
@@ -11205,137 +13735,137 @@
           "name": "Engine::cycle_spectator_cam_mode",
           "line": 382,
           "doc": "",
-          "span": 5
+          "span": 9
         },
         {
           "name": "Engine::cycle_spectator_target",
-          "line": 387,
+          "line": 391,
           "doc": "",
-          "span": 21
+          "span": 25
         },
         {
           "name": "Engine::discover_steam_halflife_root",
-          "line": 408,
+          "line": 416,
           "doc": "",
           "span": 60
         },
         {
           "name": "Engine::active_backend_display_name",
-          "line": 468,
+          "line": 476,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::format_system_diagnostics",
-          "line": 477,
+          "line": 485,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::capture_bug_report",
-          "line": 510,
+          "line": 518,
           "doc": "",
           "span": 29
         },
         {
           "name": "Engine::build_github_bug_url",
-          "line": 539,
+          "line": 547,
           "doc": "",
           "span": 60
         },
         {
           "name": "Engine::is_hl1_campaign_map",
-          "line": 599,
+          "line": 607,
           "doc": "",
           "span": 19
         },
         {
           "name": "Engine::send_chat_message",
-          "line": 618,
+          "line": 626,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::open_chat_input",
-          "line": 628,
+          "line": 636,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::chat_input_append_char",
-          "line": 634,
+          "line": 642,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::chat_input_backspace",
-          "line": 641,
+          "line": 649,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::chat_input_submit",
-          "line": 647,
+          "line": 655,
           "doc": "",
           "span": 11
         },
         {
           "name": "Engine::chat_input_cancel",
-          "line": 658,
+          "line": 666,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::start_lan_scan",
-          "line": 663,
+          "line": 671,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::scan_internet_servers",
-          "line": 667,
+          "line": 675,
           "doc": "",
           "span": 15
         },
         {
           "name": "Engine::probe_server_addresses",
-          "line": 682,
+          "line": 690,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::load_multiplayer_stores",
-          "line": 686,
+          "line": 694,
           "doc": "",
           "span": 15
         },
         {
           "name": "Engine::save_multiplayer_stores",
-          "line": 701,
+          "line": 709,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::generate_active_invite_code",
-          "line": 706,
+          "line": 714,
           "doc": "",
           "span": 19
         },
         {
           "name": "Engine::join_by_invite_code",
-          "line": 725,
+          "line": 733,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::multiplayer_status_summary",
-          "line": 734,
+          "line": 742,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::drain_net_client_events",
-          "line": 750,
+          "line": 758,
           "doc": "",
           "span": 57
         }
@@ -11349,7 +13879,7 @@
     {
       "path": "engine/runtime/src/engine_remote_models.cpp",
       "module": "engine/runtime",
-      "lines": 1316,
+      "lines": 1396,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -11363,43 +13893,43 @@
           "name": "Engine::ensure_remote_player_model_loaded",
           "line": 94,
           "doc": "",
-          "span": 45
+          "span": 48
         },
         {
           "name": "Engine::classify_weapon_grip",
-          "line": 139,
+          "line": 142,
           "doc": "",
           "span": 38
         },
         {
           "name": "Engine::resolve_held_weapon_model_candidates",
-          "line": 177,
+          "line": 180,
           "doc": "",
           "span": 117
         },
         {
           "name": "Engine::resolve_held_weapon_mdl",
-          "line": 294,
+          "line": 297,
           "doc": "",
           "span": 14
         },
         {
           "name": "Engine::get_or_load_world_mdl",
-          "line": 308,
+          "line": 311,
           "doc": "",
-          "span": 145
+          "span": 148
         },
         {
           "name": "Engine::rebuild_dynamic_entity_texture_atlas",
-          "line": 453,
+          "line": 459,
           "doc": "",
           "span": 21
         },
         {
           "name": "Engine::update_remote_player_meshes",
-          "line": 474,
+          "line": 480,
           "doc": "",
-          "span": 843
+          "span": 917
         }
       ],
       "deps": [
@@ -11411,7 +13941,7 @@
     {
       "path": "engine/runtime/src/engine_render.cpp",
       "module": "engine/runtime",
-      "lines": 794,
+      "lines": 821,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -11419,7 +13949,69 @@
           "name": "Engine::render_frame",
           "line": 30,
           "doc": "",
-          "span": 765
+          "span": 792
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats",
+        "engine/runtime"
+      ]
+    },
+    {
+      "path": "engine/runtime/src/engine_rt_scene.cpp",
+      "module": "engine/runtime",
+      "lines": 637,
+      "ext": ".cpp",
+      "symbol_count": 8,
+      "symbols": [
+        {
+          "name": "pack_rgba8",
+          "line": 21,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "encode_oct_normal",
+          "line": 28,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "wrap_angle_delta_rad",
+          "line": 42,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "camera_forward_yup",
+          "line": 50,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "Engine::build_and_upload_rt_world_scene",
+          "line": 61,
+          "doc": "",
+          "span": 363
+        },
+        {
+          "name": "Engine::upload_world_vertex_slice_tracked",
+          "line": 424,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "Engine::resolve_dynamic_entity_prev_positions",
+          "line": 459,
+          "doc": "",
+          "span": 58
+        },
+        {
+          "name": "Engine::submit_rt_frame_motion",
+          "line": 517,
+          "doc": "",
+          "span": 121
         }
       ],
       "deps": [
@@ -11431,9 +14023,9 @@
     {
       "path": "engine/runtime/src/engine_vgui_menus.cpp",
       "module": "engine/runtime",
-      "lines": 1072,
+      "lines": 1149,
       "ext": ".cpp",
-      "symbol_count": 26,
+      "symbol_count": 27,
       "symbols": [
         {
           "name": "parse_vox_modifier_group",
@@ -11445,149 +14037,155 @@
           "name": "strip_motd_html_to_text",
           "line": 60,
           "doc": "",
+          "span": 39
+        },
+        {
+          "name": "build_rt_ui_caps",
+          "line": 99,
+          "doc": "",
           "span": 45
         },
         {
           "name": "Engine::parse_goldsrc_sentence_tokens",
-          "line": 105,
+          "line": 144,
           "doc": "=============================================================================",
           "span": 126
         },
         {
           "name": "Engine::load_sentences_from_text",
-          "line": 231,
+          "line": 270,
           "doc": "",
           "span": 22
         },
         {
           "name": "Engine::enqueue_sentence_or_vox",
-          "line": 253,
+          "line": 292,
           "doc": "",
           "span": 49
         },
         {
           "name": "Engine::open_options_dialog",
-          "line": 302,
+          "line": 341,
           "doc": "=============================================================================",
-          "span": 44
+          "span": 47
         },
         {
           "name": "Engine::apply_options_dialog_to_cvars",
-          "line": 346,
+          "line": 388,
           "doc": "",
-          "span": 41
+          "span": 61
         },
         {
           "name": "Engine::adjust_options_dialog_row",
-          "line": 387,
+          "line": 449,
           "doc": "",
-          "span": 75
+          "span": 90
         },
         {
           "name": "Engine::load_map_motd",
-          "line": 462,
+          "line": 539,
           "doc": "",
           "span": 45
         },
         {
           "name": "Engine::open_motd_dialog",
-          "line": 507,
+          "line": 584,
           "doc": "",
           "span": 21
         },
         {
           "name": "Engine::open_class_menu",
-          "line": 528,
+          "line": 605,
           "doc": "",
           "span": 12
         },
         {
           "name": "Engine::class_menu_move",
-          "line": 540,
+          "line": 617,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::class_menu_select",
-          "line": 545,
+          "line": 622,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::toggle_radio_menu",
-          "line": 561,
+          "line": 638,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::radio_menu_move",
-          "line": 581,
+          "line": 658,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::radio_menu_select",
-          "line": 588,
+          "line": 665,
           "doc": "",
           "span": 51
         },
         {
           "name": "Engine::collect_bucket_entries",
-          "line": 639,
+          "line": 716,
           "doc": "=============================================================================",
           "span": 21
         },
         {
           "name": "Engine::handle_fastswitch_slot_key",
-          "line": 660,
+          "line": 737,
           "doc": "",
           "span": 25
         },
         {
           "name": "Engine::cycle_fastswitch_preview",
-          "line": 685,
+          "line": 762,
           "doc": "",
           "span": 40
         },
         {
           "name": "Engine::confirm_fastswitch_preview",
-          "line": 725,
+          "line": 802,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::cancel_fastswitch_preview",
-          "line": 752,
+          "line": 829,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::populate_crosshair_and_menu_hud",
-          "line": 759,
+          "line": 836,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::console_scroll",
-          "line": 792,
+          "line": 869,
           "doc": "=============================================================================",
           "span": 6
         },
         {
           "name": "Engine::collect_console_argument_candidates",
-          "line": 798,
+          "line": 875,
           "doc": "",
           "span": 47
         },
         {
           "name": "Engine::compute_console_autocomplete_hint",
-          "line": 845,
+          "line": 922,
           "doc": "",
           "span": 25
         },
         {
           "name": "Engine::register_batch5_cvars_and_commands",
-          "line": 870,
+          "line": 947,
           "doc": "",
           "span": 203
         }
@@ -11601,7 +14199,7 @@
     {
       "path": "engine/runtime/src/engine_world_assets.cpp",
       "module": "engine/runtime",
-      "lines": 696,
+      "lines": 707,
       "ext": ".cpp",
       "symbol_count": 6,
       "symbols": [
@@ -11639,7 +14237,7 @@
           "name": "Engine::unload_world",
           "line": 589,
           "doc": "",
-          "span": 108
+          "span": 119
         }
       ],
       "deps": [
@@ -11651,9 +14249,9 @@
     {
       "path": "engine/runtime/src/engine_world_load.cpp",
       "module": "engine/runtime",
-      "lines": 1220,
+      "lines": 1248,
       "ext": ".cpp",
-      "symbol_count": 7,
+      "symbol_count": 8,
       "symbols": [
         {
           "name": "Engine::load_bundled_testchamber",
@@ -11665,37 +14263,43 @@
           "name": "Engine::set_game_folder",
           "line": 35,
           "doc": "",
-          "span": 95
+          "span": 98
+        },
+        {
+          "name": "Engine::mount_hd_pack",
+          "line": 133,
+          "doc": "",
+          "span": 12
         },
         {
           "name": "Engine::start_new_game",
-          "line": 130,
+          "line": 145,
           "doc": "",
           "span": 17
         },
         {
           "name": "Engine::start_hazard_course",
-          "line": 147,
+          "line": 162,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::load_bsp_file",
-          "line": 157,
+          "line": 172,
           "doc": "",
           "span": 28
         },
         {
           "name": "Engine::load_and_upload_skybox",
-          "line": 185,
+          "line": 200,
           "doc": "",
           "span": 45
         },
         {
           "name": "Engine::load_bsp_memory",
-          "line": 230,
+          "line": 245,
           "doc": "",
-          "span": 991
+          "span": 1004
         }
       ],
       "deps": [
@@ -11730,9 +14334,69 @@
       ]
     },
     {
+      "path": "engine/ui/include/gsr/ui/rt_options_model.hpp",
+      "module": "engine/ui",
+      "lines": 249,
+      "ext": ".hpp",
+      "symbol_count": 8,
+      "symbols": [
+        {
+          "name": "cycle_rt_option_row",
+          "line": 213,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "format_rt_status_badge",
+          "line": 217,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "row_view",
+          "line": 221,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "build_rows",
+          "line": 225,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "serialize_cvar_commands",
+          "line": 229,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "serialize_cvar_script",
+          "line": 233,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "load_from_console",
+          "line": 237,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "apply_to_console",
+          "line": 241,
+          "doc": "",
+          "span": 9
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
       "path": "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
       "module": "engine/ui",
-      "lines": 127,
+      "lines": 137,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -12150,111 +14814,388 @@
       ]
     },
     {
+      "path": "engine/ui/src/rt_options_model.cpp",
+      "module": "engine/ui",
+      "lines": 819,
+      "ext": ".cpp",
+      "symbol_count": 40,
+      "symbols": [
+        {
+          "name": "normalize_token_lower",
+          "line": 38,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "canonical_denoiser_token",
+          "line": 57,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "canonical_upscaler_token",
+          "line": 66,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "canonical_quality_token",
+          "line": 75,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "canonical_frame_gen_token",
+          "line": 84,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "canonical_reflex_token",
+          "line": 92,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "wrap_index",
+          "line": 99,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "cycle_token_choices",
+          "line": 105,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "any_upscaler_available",
+          "line": 128,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "any_frame_gen_available",
+          "line": 132,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "short_denoiser_badge",
+          "line": 136,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "short_upscaler_badge",
+          "line": 144,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "short_fg_badge",
+          "line": 151,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "row_meta",
+          "line": 157,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "rt_option_cvar_name",
+          "line": 167,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "rt_option_label",
+          "line": 171,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "rt_option_description",
+          "line": 175,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "rt_option_triggers_temporal_reset",
+          "line": 179,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "format_rt_mode_label",
+          "line": 183,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "format_rt_debug_label",
+          "line": 191,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "format_rt_denoiser_label",
+          "line": 207,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "format_upscaler_label",
+          "line": 216,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "format_upscaler_quality_label",
+          "line": 225,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "format_frame_gen_label",
+          "line": 234,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "format_reflex_label",
+          "line": 242,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "normalize_rt_option_token",
+          "line": 249,
+          "doc": "",
+          "span": 40
+        },
+        {
+          "name": "rt_caps_can_trace",
+          "line": 289,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "resolve_effective_denoiser_token",
+          "line": 293,
+          "doc": "",
+          "span": 21
+        },
+        {
+          "name": "resolve_effective_upscaler_token",
+          "line": 314,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "resolve_effective_frame_gen_token",
+          "line": 328,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "is_rt_option_row_interactive",
+          "line": 341,
+          "doc": "",
+          "span": 33
+        },
+        {
+          "name": "cycle_rt_option_row",
+          "line": 374,
+          "doc": "",
+          "span": 105
+        },
+        {
+          "name": "format_rt_status_badge",
+          "line": 479,
+          "doc": "",
+          "span": 110
+        },
+        {
+          "name": "build_rt_option_row_view",
+          "line": 589,
+          "doc": "",
+          "span": 141
+        },
+        {
+          "name": "build_rt_option_rows",
+          "line": 730,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "serialize_rt_option_cvar_command",
+          "line": 741,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "serialize_rt_cvar_commands",
+          "line": 765,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "serialize_rt_cvar_script",
+          "line": 774,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "load_rt_options_from_console",
+          "line": 782,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "apply_rt_options_to_console",
+          "line": 797,
+          "doc": "",
+          "span": 23
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/ui"
+      ]
+    },
+    {
       "path": "engine/ui/src/vgui_options_menus.cpp",
       "module": "engine/ui",
-      "lines": 475,
+      "lines": 653,
       "ext": ".cpp",
-      "symbol_count": 17,
+      "symbol_count": 21,
       "symbols": [
         {
           "name": "contains",
           "line": 17,
           "doc": "",
-          "span": 20
+          "span": 21
         },
         {
           "name": "options_row_count_for_tab",
-          "line": 37,
+          "line": 38,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "compute_options_layout",
+          "line": 49,
+          "doc": "",
+          "span": 78
+        },
+        {
+          "name": "match_rt_features_preset",
+          "line": 127,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "clip_ui_text",
+          "line": 141,
           "doc": "",
           "span": 10
         },
         {
-          "name": "compute_options_layout",
-          "line": 47,
-          "doc": "",
-          "span": 47
-        },
-        {
           "name": "fmt_pct",
-          "line": 94,
+          "line": 151,
           "doc": "",
           "span": 6
         },
         {
           "name": "fmt_f2",
-          "line": 100,
+          "line": 157,
           "doc": "",
           "span": 6
         },
         {
           "name": "crosshair_color_label",
-          "line": 106,
+          "line": 163,
           "doc": "",
           "span": 20
         },
         {
           "name": "compute_motd_layout",
-          "line": 126,
+          "line": 183,
           "doc": "",
           "span": 51
         },
         {
-          "name": "draw_options_dialog",
-          "line": 177,
+          "name": "format_rt_features_preset_label",
+          "line": 234,
           "doc": "",
-          "span": 98
+          "span": 19
+        },
+        {
+          "name": "cycle_rt_features_preset",
+          "line": 253,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "draw_options_dialog",
+          "line": 275,
+          "doc": "",
+          "span": 177
         },
         {
           "name": "hit_test_options_dialog",
-          "line": 275,
+          "line": 452,
           "doc": "",
-          "span": 28
+          "span": 29
         },
         {
           "name": "draw_motd_dialog",
-          "line": 303,
+          "line": 481,
           "doc": "",
           "span": 37
         },
         {
           "name": "hit_test_motd_dialog",
-          "line": 340,
+          "line": 518,
           "doc": "",
           "span": 14
         },
         {
           "name": "cs_radio_menu_items",
-          "line": 354,
+          "line": 532,
           "doc": "",
           "span": 9
         },
         {
           "name": "cs_radio_menu_title",
-          "line": 363,
+          "line": 541,
           "doc": "",
           "span": 9
         },
         {
           "name": "cs_class_model_name",
-          "line": 372,
+          "line": 550,
           "doc": "",
           "span": 11
         },
         {
           "name": "cs_class_display_label",
-          "line": 383,
+          "line": 561,
           "doc": "",
           "span": 19
         },
         {
           "name": "draw_cs_class_menu_vgui",
-          "line": 402,
+          "line": 580,
           "doc": "",
           "span": 36
         },
         {
           "name": "draw_cs_radio_menu_vgui",
-          "line": 438,
+          "line": 616,
           "doc": "",
           "span": 38
         }
@@ -16165,7 +19106,7 @@
     {
       "path": "platform/desktop/main.cpp",
       "module": "platform/desktop",
-      "lines": 276,
+      "lines": 281,
       "ext": ".cpp",
       "symbol_count": 3,
       "symbols": [
@@ -16179,11 +19120,11 @@
           "name": "print_usage",
           "line": 28,
           "doc": "",
-          "span": 245
+          "span": 250
         },
         {
           "name": "main",
-          "line": 273,
+          "line": 278,
           "doc": "",
           "span": 4
         }
@@ -16439,7 +19380,7 @@
     {
       "path": "platform/windows/launcher/build.rs",
       "module": "platform/windows",
-      "lines": 61,
+      "lines": 67,
       "ext": ".rs",
       "symbol_count": 1,
       "symbols": [
@@ -16447,7 +19388,7 @@
           "name": "main",
           "line": 4,
           "doc": "",
-          "span": 58
+          "span": 64
         }
       ],
       "deps": []
@@ -16748,51 +19689,51 @@
     {
       "path": "platform/windows/launcher/src/main.rs",
       "module": "platform/windows",
-      "lines": 266,
+      "lines": 314,
       "ext": ".rs",
       "symbol_count": 7,
       "symbols": [
         {
           "name": "log_path",
-          "line": 19,
+          "line": 20,
           "doc": "",
           "span": 7
         },
         {
           "name": "append_log",
-          "line": 26,
+          "line": 27,
           "doc": "",
           "span": 9
         },
         {
           "name": "show_error_dialog",
-          "line": 35,
+          "line": 36,
           "doc": "",
           "span": 9
         },
         {
           "name": "MessageBoxW",
-          "line": 44,
+          "line": 45,
           "doc": "",
           "span": 24
         },
         {
           "name": "show_error_dialog",
-          "line": 68,
+          "line": 69,
           "doc": "",
           "span": 4
         },
         {
           "name": "run_self_test",
-          "line": 72,
+          "line": 73,
           "doc": "",
           "span": 124
         },
         {
           "name": "main",
-          "line": 196,
+          "line": 197,
           "doc": "",
-          "span": 71
+          "span": 118
         }
       ],
       "deps": []
@@ -16800,39 +19741,151 @@
     {
       "path": "platform/windows/launcher/src/profile.rs",
       "module": "platform/windows",
-      "lines": 106,
+      "lines": 138,
       "ext": ".rs",
-      "symbol_count": 5,
+      "symbol_count": 6,
       "symbols": [
         {
           "name": "default",
           "line": 23,
           "doc": "",
-          "span": 30
+          "span": 27
         },
         {
           "name": "default",
-          "line": 53,
+          "line": 50,
           "doc": "",
-          "span": 19
+          "span": 34
+        },
+        {
+          "name": "default",
+          "line": 84,
+          "doc": "",
+          "span": 20
         },
         {
           "name": "profile_path",
-          "line": 72,
+          "line": 104,
           "doc": "",
           "span": 15
         },
         {
           "name": "load",
-          "line": 87,
+          "line": 119,
           "doc": "",
           "span": 8
         },
         {
           "name": "save",
-          "line": 95,
+          "line": 127,
           "doc": "",
           "span": 12
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "platform/windows/launcher/src/sdks.rs",
+      "module": "platform/windows",
+      "lines": 293,
+      "ext": ".rs",
+      "symbol_count": 16,
+      "symbols": [
+        {
+          "name": "nvidia_ready",
+          "line": 33,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "amd_ready",
+          "line": 37,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "agility_ready",
+          "line": 41,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "runtime_home",
+          "line": 46,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "victory_runtime_home",
+          "line": 65,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "auto_fetch_disabled",
+          "line": 75,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "find_dir_with",
+          "line": 79,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "collect_search_candidates",
+          "line": 83,
+          "doc": "",
+          "span": 63
+        },
+        {
+          "name": "probe_runtime_status",
+          "line": 146,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "auto_wire_runtime_paths",
+          "line": 181,
+          "doc": "automatically without manual DLL copying.",
+          "span": 25
+        },
+        {
+          "name": "run_embedded_ps1",
+          "line": 206,
+          "doc": "",
+          "span": 40
+        },
+        {
+          "name": "get_dlss",
+          "line": 246,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "get_fsr",
+          "line": 254,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "get_d3d12",
+          "line": 262,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "get_all_runtimes",
+          "line": 270,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "ensure_for_play",
+          "line": 278,
+          "doc": "(skipped when `GSR_NO_AUTO_FETCH=1` or when `auto_fetch` is false).",
+          "span": 16
         }
       ],
       "deps": []
@@ -16950,7 +20003,7 @@
     {
       "path": "platform/windows/launcher/src/theme.rs",
       "module": "platform/windows",
-      "lines": 90,
+      "lines": 91,
       "ext": ".rs",
       "symbol_count": 4,
       "symbols": [
@@ -16970,11 +20023,11 @@
           "name": "status_badge",
           "line": 72,
           "doc": "",
-          "span": 12
+          "span": 13
         },
         {
           "name": "accent_button",
-          "line": 84,
+          "line": 85,
           "doc": "",
           "span": 7
         }
@@ -16984,133 +20037,139 @@
     {
       "path": "platform/windows/launcher/src/ui.rs",
       "module": "platform/windows",
-      "lines": 1232,
+      "lines": 1575,
       "ext": ".rs",
-      "symbol_count": 21,
+      "symbol_count": 22,
       "symbols": [
         {
           "name": "new",
-          "line": 54,
+          "line": 72,
           "doc": "",
-          "span": 37
+          "span": 41
         },
         {
           "name": "rescan_mods",
-          "line": 91,
+          "line": 113,
           "doc": "",
           "span": 29
         },
         {
           "name": "selected_mod",
-          "line": 120,
+          "line": 142,
           "doc": "",
           "span": 7
         },
         {
           "name": "set_status",
-          "line": 127,
+          "line": 149,
           "doc": "",
           "span": 5
         },
         {
           "name": "find_log_path",
-          "line": 132,
+          "line": 154,
           "doc": "",
           "span": 15
         },
         {
           "name": "read_log_text",
-          "line": 147,
+          "line": 169,
           "doc": "",
           "span": 8
         },
         {
           "name": "read_log_tail_static",
-          "line": 155,
+          "line": 177,
           "doc": "",
           "span": 31
         },
         {
           "name": "refresh_log_contents",
-          "line": 186,
+          "line": 208,
           "doc": "",
           "span": 4
         },
         {
           "name": "build_startup_cmd",
-          "line": 190,
+          "line": 212,
           "doc": "",
-          "span": 44
+          "span": 73
         },
         {
           "name": "build_base_launch_options",
-          "line": 234,
+          "line": 285,
           "doc": "",
           "span": 38
         },
         {
           "name": "spawn_engine_task",
-          "line": 272,
+          "line": 323,
           "doc": "",
-          "span": 43
+          "span": 45
+        },
+        {
+          "name": "spawn_runtime_fetch",
+          "line": 368,
+          "doc": "",
+          "span": 33
         },
         {
           "name": "spawn_server_refresh",
-          "line": 315,
+          "line": 401,
           "doc": "",
           "span": 20
         },
         {
           "name": "poll_background_tasks",
-          "line": 335,
+          "line": 421,
           "doc": "",
-          "span": 40
+          "span": 57
         },
         {
           "name": "render_header",
-          "line": 375,
+          "line": 478,
           "doc": "",
           "span": 87
         },
         {
           "name": "render_play_and_mods",
-          "line": 462,
+          "line": 565,
           "doc": "",
           "span": 196
         },
         {
           "name": "render_multiplayer",
-          "line": 658,
+          "line": 761,
           "doc": "",
           "span": 207
         },
         {
           "name": "render_bots_and_ai",
-          "line": 865,
+          "line": 968,
           "doc": "",
           "span": 123
         },
         {
           "name": "render_graphics_and_config",
-          "line": 988,
+          "line": 1091,
           "doc": "",
-          "span": 81
+          "span": 321
         },
         {
           "name": "render_diagnostics_and_logs",
-          "line": 1069,
+          "line": 1412,
           "doc": "",
           "span": 78
         },
         {
           "name": "update",
-          "line": 1147,
+          "line": 1490,
           "doc": "",
           "span": 82
         },
         {
           "name": "on_exit",
-          "line": 1229,
+          "line": 1572,
           "doc": "",
           "span": 4
         }
@@ -17118,10 +20177,127 @@
       "deps": []
     },
     {
+      "path": "platform/windows/launcher/src/sdks/get-amd-fsr.ps1",
+      "module": "platform/windows",
+      "lines": 98,
+      "ext": ".ps1",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "platform/windows/launcher/src/sdks/get-d3d12.ps1",
+      "module": "platform/windows",
+      "lines": 84,
+      "ext": ".ps1",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "platform/windows/launcher/src/sdks/get-nvidia-sdks.ps1",
+      "module": "platform/windows",
+      "lines": 374,
+      "ext": ".ps1",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
       "path": "shaders/README.md",
       "module": "shaders",
-      "lines": 10,
+      "lines": 12,
       "ext": ".md",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_canary.comp",
+      "module": "shaders",
+      "lines": 30,
+      "ext": ".comp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_canary.hlsl",
+      "module": "shaders",
+      "lines": 23,
+      "ext": ".hlsl",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_composite_debug.comp",
+      "module": "shaders",
+      "lines": 577,
+      "ext": ".comp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_composite_debug.hlsl",
+      "module": "shaders",
+      "lines": 640,
+      "ext": ".hlsl",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_lighting.comp",
+      "module": "shaders",
+      "lines": 1522,
+      "ext": ".comp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_lighting.hlsl",
+      "module": "shaders",
+      "lines": 1642,
+      "ext": ".hlsl",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_svgf_atrous.comp",
+      "module": "shaders",
+      "lines": 354,
+      "ext": ".comp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_svgf_atrous.hlsl",
+      "module": "shaders",
+      "lines": 404,
+      "ext": ".hlsl",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_svgf_temporal.comp",
+      "module": "shaders",
+      "lines": 426,
+      "ext": ".comp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_svgf_temporal.hlsl",
+      "module": "shaders",
+      "lines": 580,
+      "ext": ".hlsl",
       "symbol_count": 0,
       "symbols": [],
       "deps": []
@@ -17390,7 +20566,7 @@
     {
       "path": "tests/test_core_formats.cpp",
       "module": "tests",
-      "lines": 709,
+      "lines": 711,
       "ext": ".cpp",
       "symbol_count": 16,
       "symbols": [
@@ -17482,13 +20658,13 @@
           "name": "test_v01023_vfs_pak_and_console",
           "line": 605,
           "doc": "",
-          "span": 85
+          "span": 86
         },
         {
           "name": "run_core_formats_tests",
-          "line": 690,
+          "line": 691,
           "doc": "",
-          "span": 20
+          "span": 21
         }
       ],
       "deps": []
@@ -17907,6 +21083,74 @@
         }
       ],
       "deps": []
+    },
+    {
+      "path": "tests/test_rt_foundation.cpp",
+      "module": "tests",
+      "lines": 974,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "test_rt_denoiser_mutual_exclusion_and_upscaler_contracts",
+          "line": 16,
+          "doc": "",
+          "span": 146
+        },
+        {
+          "name": "test_rt_canary_shaders_and_engine_cvars",
+          "line": 162,
+          "doc": "",
+          "span": 63
+        },
+        {
+          "name": "test_rt_pr2_scene_lights_materials_and_motion",
+          "line": 225,
+          "doc": "",
+          "span": 155
+        },
+        {
+          "name": "test_rt_pr3_4_5_options_ui_and_hardware_pipeline",
+          "line": 380,
+          "doc": "",
+          "span": 188
+        },
+        {
+          "name": "build_minimal_tga_24",
+          "line": 568,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "build_synthetic_zip",
+          "line": 586,
+          "doc": "",
+          "span": 62
+        },
+        {
+          "name": "test_zip_vfs_and_hd_texture_pack_overrides",
+          "line": 648,
+          "doc": "",
+          "span": 185
+        },
+        {
+          "name": "test_rt_blas_partition_and_emissive_stability",
+          "line": 833,
+          "doc": "",
+          "span": 134
+        },
+        {
+          "name": "run_rt_foundation_tests",
+          "line": 967,
+          "doc": "",
+          "span": 8
+        }
+      ],
+      "deps": [
+        "engine/formats",
+        "engine/rhi",
+        "engine/ui"
+      ]
     },
     {
       "path": "tests/test_v0104_batch3.cpp",
@@ -18756,6 +22000,181 @@
   ],
   "releases": [
     {
+      "tag": "main @ 73da105",
+      "date": "2026-12-20",
+      "title": "Unreleased main Work (4 commits ahead of v0.10.5)",
+      "prev_tag": "v0.10.5",
+      "summary": "93 files changed, 28911 insertions(+), 860 deletions(-)",
+      "commits": [
+        "73da105 feat(rhi,rt,vfs,launcher): Hardware Ray Tracing (DX12/Vulkan/Metal), DLSS-RR/SR/G & FSR 2.4 Adapters, and Native .zip HD Texture Packs (#83)",
+        "f960f8c Update planned release version for Half-Life 1 Campaign",
+        "a738ce8 Change planned release version for Half-Life 1 Campaign",
+        "17890ed Revise roadmap for v0.11.0 and v0.12.0 releases"
+      ],
+      "touched_files": [
+        {
+          "file": ".github/workflows/ci.yml",
+          "changes": "11 +-"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "137 +++++++-"
+        },
+        {
+          "file": "README.md",
+          "changes": "4 +-"
+        },
+        {
+          "file": "cmake/EmbedDxil.cmake",
+          "changes": "36 +++"
+        },
+        {
+          "file": "docs/README.md",
+          "changes": "1 +"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "15 +-"
+        },
+        {
+          "file": "docs/specs/RAY_TRACING.md",
+          "changes": "179 +++++++++++"
+        },
+        {
+          "file": "docs/specs/SHADERS_AND_RHI.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/core/include/gsr/core/vfs.hpp",
+          "changes": "9 +-"
+        },
+        {
+          "file": "engine/core/src/vfs.cpp",
+          "changes": "114 ++++++-"
+        },
+        {
+          "file": "engine/core/src/zip_archive.cpp",
+          "changes": "597 +++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/core/src/zip_archive.hpp",
+          "changes": "43 +++"
+        },
+        {
+          "file": "engine/formats/include/gsr/formats/rt_scene_extract.hpp",
+          "changes": "151 +++++++++"
+        },
+        {
+          "file": "engine/formats/src/bsp30.cpp",
+          "changes": "26 +-"
+        },
+        {
+          "file": "engine/formats/src/rt_scene_extract.cpp",
+          "changes": "1060 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/include/gsr/rhi/rhi_device.hpp",
+          "changes": "8 +"
+        },
+        {
+          "file": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
+          "changes": "368 ++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_device.cpp",
+          "changes": "162 +++++++++-"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_device_internal.hpp",
+          "changes": "21 ++"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_frame_record.cpp",
+          "changes": "486 ++++++++++++++++++++++++++--"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_rt_accel.cpp",
+          "changes": "1070 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_rt_context.hpp",
+          "changes": "590 ++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_rt_gbuffer.cpp",
+          "changes": "1284 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_rt_gbuffer_shaders.hpp",
+          "changes": "792 ++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/dx12/streamline_dx12.cpp",
+          "changes": "588 ----------------------------------"
+        },
+        {
+          "file": "engine/rhi/src/dx12/streamline_dx12.hpp",
+          "changes": "118 -------"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_device.mm",
+          "changes": "119 +++++++"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_device_internal.hpp",
+          "changes": "45 +++"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_frame_record.mm",
+          "changes": "64 ++++"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_rt_context.hpp",
+          "changes": "291 +++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_rt_context.mm",
+          "changes": "1174 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_rt_shaders.hpp",
+          "changes": "1144 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/null/null_device.cpp",
+          "changes": "52 +++"
+        },
+        {
+          "file": "engine/rhi/src/rhi_factory.cpp",
+          "changes": "307 +++++++++++++++++-"
+        },
+        {
+          "file": "engine/rhi/src/upscalers/fidelityfx_adapter.cpp",
+          "changes": "641 +++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/upscalers/fidelityfx_adapter.hpp",
+          "changes": "107 +++++++"
+        },
+        {
+          "file": "engine/rhi/src/upscalers/streamline_adapter.cpp",
+          "changes": "1042 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/upscalers/streamline_adapter.hpp",
+          "changes": "159 ++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/upscalers/upscaler_adapter.hpp",
+          "changes": "98 ++++++"
+        },
+        {
+          "file": "engine/rhi/src/upscalers/upscaler_registry.cpp",
+          "changes": "353 +++++++++++++++++++++"
+        }
+      ]
+    },
+    {
       "tag": "v0.10.5",
       "date": "2026-12-19",
       "title": "GoldSrc Reborn v0.10.5 \u2014 Smart Bot AI, Posed OBB Hitboxes, Live PiP Bot Camera, Puppeteer Debugger, Bot Physics & Net Bot Replication",
@@ -18876,7 +22295,7 @@
       "date": "2026-12-18",
       "title": "GoldSrc Reborn v0.10.4 \u2014 GoldSrc Engine Parity Overhaul (Android versionCode 54)",
       "prev_tag": "v0.10.3",
-      "summary": "138 files changed, 45287 insertions(+), 28370 deletions(-)",
+      "summary": "151 files changed, 47772 insertions(+), 27769 deletions(-)",
       "commits": [
         "c9502f5 chore(release): GoldSrc Reborn v0.10.4 (Android versionCode 54) (#71)",
         "c97b707 feat(v0.10.4): Batch 5 \u2014 Audio Engine DSP/MP3/ADPCM, VGUI2 Menus & Console UX (#70)",
@@ -18884,7 +22303,11 @@
         "e3003e4 feat(v0.10.4): Batch 3 \u2014 Physics Movetypes, Studio OBB Hitgroups, Authentic CS 1.6 Gunplay & Controllable Vehicles/Turrets (#68)",
         "f7872a1 refactor: decompose 23 massive monolith files into cohesive <1,350-line modules (#67)",
         "036756b feat(formats): v0.10.4 Batch 2 \u2014 Studio MDL v10 hitboxes/controllers, BSP v30 64-lightstyles/R_LightPoint & GoldSrc aux formats (#66)",
-        "fdd5708 feat(core,runtime): GoldSrc CVar flags, Cbuf/wait, live keybinds, VFS search chain & POSIX asset parity (#61)"
+        "fdd5708 feat(core,runtime): GoldSrc CVar flags, Cbuf/wait, live keybinds, VFS search chain & POSIX asset parity (#61)",
+        "1bfc1be refactor(ai-studio): native Rust eframe/egui AI Debug Studio + C-ABI FFI & v0.10.3 refresh (#60)",
+        "7bf952d refactor(ai): split Half-Life FFA vs Counter-Strike T/CT features & fix v0.10.3 bot oscillation (#59)",
+        "dd49b72 fix(mdl10): two-layer gait/aim skeleton, multi-blend pitch, real-time gait & STUDIO_MERGE p_*.mdl weapons (#58)",
+        "9aee982 fix(world): rework Hazard Course spinning bridge & v0.10.3 entity/HUD/RHI fixes (#57)"
       ],
       "touched_files": [
         {
@@ -18893,11 +22316,11 @@
         },
         {
           "file": "CHANGELOG.md",
-          "changes": "22 +"
+          "changes": "60 +-"
         },
         {
           "file": "CMakeLists.txt",
-          "changes": "70 +-"
+          "changes": "71 +-"
         },
         {
           "file": "README.md",
@@ -18906,6 +22329,10 @@
         {
           "file": "docs/ROADMAP.md",
           "changes": "12 +-"
+        },
+        {
+          "file": "engine/ai/src/dm_arena_adapter.cpp",
+          "changes": "3 +-"
         },
         {
           "file": "engine/ai/src/nav_graph.cpp",
@@ -18961,7 +22388,7 @@
         },
         {
           "file": "engine/formats/include/gsr/formats/bsp30.hpp",
-          "changes": "100 ++-"
+          "changes": "106 ++-"
         },
         {
           "file": "engine/formats/include/gsr/formats/goldsrc_aux.hpp",
@@ -18969,7 +22396,7 @@
         },
         {
           "file": "engine/formats/include/gsr/formats/mdl10.hpp",
-          "changes": "205 ++++-"
+          "changes": "242 +++++-"
         },
         {
           "file": "engine/formats/include/gsr/formats/spr.hpp",
@@ -18981,25 +22408,17 @@
         },
         {
           "file": "engine/formats/src/bsp30.cpp",
-          "changes": "981 +++++-----------------"
-        },
-        {
-          "file": "engine/formats/src/bsp30_internal.hpp",
-          "changes": "180 ++++"
+          "changes": "984 +++++-----------------"
         }
       ]
     },
     {
       "tag": "v0.10.3",
-      "date": "2026-12-17",
-      "title": "GoldSrc Reborn v0.10.3",
+      "date": "2026-12-16",
+      "title": "GoldSrc Reborn v0.10.3 \u2014 Smart Bot Scavenging, Dynamic Confidence, Vent Crouching, AI Debug Studio & Hazard Course Fixes",
       "prev_tag": "v0.10.2.3",
-      "summary": "66 files changed, 7751 insertions(+), 763 deletions(-)",
+      "summary": "49 files changed, 4280 insertions(+), 378 deletions(-)",
       "commits": [
-        "1bfc1be refactor(ai-studio): native Rust eframe/egui AI Debug Studio + C-ABI FFI & v0.10.3 refresh (#60)",
-        "7bf952d refactor(ai): split Half-Life FFA vs Counter-Strike T/CT features & fix v0.10.3 bot oscillation (#59)",
-        "dd49b72 fix(mdl10): two-layer gait/aim skeleton, multi-blend pitch, real-time gait & STUDIO_MERGE p_*.mdl weapons (#58)",
-        "9aee982 fix(world): rework Hazard Course spinning bridge & v0.10.3 entity/HUD/RHI fixes (#57)",
         "e91bf84 chore(release): v0.10.3 \u2014 Smart Bot Scavenging, Vent Crouching, AI Debug Studio & Hazard Course Fixes (#56)",
         "3a38050 fix(world,formats,runtime): Hazard Course spinning bridge, wall progress lights, and firing range (#55)",
         "beaa4f6 fix(world): Hazard Course weapons, changelevel loop & broken crates (#54)",
@@ -19015,15 +22434,15 @@
         },
         {
           "file": "AGENTS.md",
-          "changes": "20 +-"
+          "changes": "20 ++--"
         },
         {
           "file": "CHANGELOG.md",
-          "changes": "19 ++"
+          "changes": "21 ++++"
         },
         {
           "file": "CMakeLists.txt",
-          "changes": "2 +-"
+          "changes": "3 +-"
         },
         {
           "file": "CONTRIBUTING.md",
@@ -19031,11 +22450,11 @@
         },
         {
           "file": "README.md",
-          "changes": "36 +--"
+          "changes": "36 +++----"
         },
         {
           "file": "docs/COMPATIBILITY.md",
-          "changes": "36 +--"
+          "changes": "36 +++----"
         },
         {
           "file": "docs/ROADMAP.md",
@@ -19043,11 +22462,11 @@
         },
         {
           "file": "docs/operations/RELEASE_PLAYBOOK.md",
-          "changes": "29 ++-"
+          "changes": "29 ++++--"
         },
         {
           "file": "engine/ai/include/gsr/ai/utility_ai.hpp",
-          "changes": "12 +"
+          "changes": "12 +++"
         },
         {
           "file": "engine/ai/include/gsr/ai/world_view.hpp",
@@ -19055,59 +22474,59 @@
         },
         {
           "file": "engine/ai/src/dm_arena_adapter.cpp",
-          "changes": "51 +++--"
+          "changes": "50 +++++++---"
         },
         {
           "file": "engine/ai/src/nav_graph.cpp",
-          "changes": "94 +++++---"
+          "changes": "94 +++++++++++-------"
         },
         {
           "file": "engine/formats/include/gsr/formats/bsp30.hpp",
-          "changes": "10 +"
-        },
-        {
-          "file": "engine/formats/include/gsr/formats/mdl10.hpp",
-          "changes": "49 +++-"
+          "changes": "8 ++"
         },
         {
           "file": "engine/formats/src/bsp30.cpp",
-          "changes": "163 ++++++++++++--"
-        },
-        {
-          "file": "engine/formats/src/mdl10.cpp",
-          "changes": "624 ++++++++++++++++++++++++++++++++++++++++-----------"
-        },
-        {
-          "file": "engine/net/include/gsr/net/udp_socket.hpp",
-          "changes": "3 +"
-        },
-        {
-          "file": "engine/net/src/udp_socket.cpp",
-          "changes": "16 +-"
-        },
-        {
-          "file": "engine/rhi/include/gsr/rhi/rhi_device.hpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "engine/rhi/src/dx12/dx12_device.cpp",
-          "changes": "12 +"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_device.mm",
-          "changes": "10 +"
-        },
-        {
-          "file": "engine/rhi/src/null/null_device.cpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "engine/rhi/src/vulkan/vk_device.cpp",
-          "changes": "16 ++"
+          "changes": "142 +++++++++++++++++++++++---"
         },
         {
           "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "111 ++++++++-"
+          "changes": "48 ++++++++-"
+        },
+        {
+          "file": "engine/runtime/src/engine.cpp",
+          "changes": "82 +++++++++++++++"
+        },
+        {
+          "file": "engine/runtime/src/engine_combat.cpp",
+          "changes": "122 ++++++++++++++++++-----"
+        },
+        {
+          "file": "engine/runtime/src/engine_commands.cpp",
+          "changes": "53 ++++++++++"
+        },
+        {
+          "file": "engine/runtime/src/engine_ffi.cpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_frame.cpp",
+          "changes": "542 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--"
+        },
+        {
+          "file": "engine/runtime/src/engine_net_diag.cpp",
+          "changes": "9 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_world_load.cpp",
+          "changes": "115 +++++++++++++++++++---"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/ai_debug_studio.hpp",
+          "changes": "152 ++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
+          "changes": "4 +-"
         }
       ]
     },

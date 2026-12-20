@@ -640,7 +640,7 @@ def collect_releases(repo: Path):
             releases.append({
                 "tag": f"main @ {head_short}",
                 "date": head_date,
-                "title": f"Unreleased v0.10.4 Work ({ahead_cnt} commits ahead of {latest_tag})",
+                "title": f"Unreleased main Work ({ahead_cnt} commits ahead of {latest_tag})",
                 "prev_tag": latest_tag,
                 "summary": summary_line,
                 "commits": commits,
@@ -772,11 +772,12 @@ def main():
     js_path = out_dir / "codemap_data.js"
     lines_js_path = out_dir / "codemap_lines.js"
     raw = json.dumps(payload, indent=2)
-    json_path.write_text(raw, encoding="utf-8")
-    js_path.write_text("window.CODEMAP_DATA = " + raw + ";\n", encoding="utf-8")
+    json_path.write_text(raw + "\n", encoding="utf-8", newline="\n")
+    js_path.write_text("window.CODEMAP_DATA = " + raw + ";\n", encoding="utf-8", newline="\n")
     lines_js_path.write_text(
         "window.CODEMAP_SOURCES = " + json.dumps(source_map, separators=(",", ":")) + ";\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"Indexed {payload['totals']['files']} files ({payload['totals']['lines']:,} lines, {payload['totals']['symbols']} symbols) -> {json_path} + {lines_js_path}")
 
