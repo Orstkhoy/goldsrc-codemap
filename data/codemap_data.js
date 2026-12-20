@@ -1,11 +1,11 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-20 02:39 UTC",
-  "head_sha": "73da105",
-  "latest_tag": "v0.10.5",
+  "generated_at": "2026-12-20 08:50 UTC",
+  "head_sha": "a409296",
+  "latest_tag": "v0.11.0",
   "totals": {
     "files": 306,
-    "lines": 150525,
+    "lines": 150536,
     "modules": 21,
     "symbols": 2833
   },
@@ -854,7 +854,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1649,
+      "total_lines": 1666,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -873,7 +873,7 @@ window.CODEMAP_DATA = {
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
       "file_count": 11,
-      "total_lines": 748,
+      "total_lines": 742,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -1046,7 +1046,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 403,
+      "lines": 419,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1082,7 +1082,7 @@ window.CODEMAP_DATA = {
     {
       "path": "README.md",
       "module": "(root)",
-      "lines": 248,
+      "lines": 249,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1208,7 +1208,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 74,
+      "lines": 68,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -22000,12 +22000,13 @@ window.CODEMAP_DATA = {
   ],
   "releases": [
     {
-      "tag": "main @ 73da105",
+      "tag": "v0.11.0",
       "date": "2026-12-20",
-      "title": "Unreleased main Work (4 commits ahead of v0.10.5)",
+      "title": "v0.11.0 \u2014 Hardware Ray Tracing (DX12 / Vulkan / Metal), AI Denoising & Upscalers (DLSS / FSR) & Native HD Texture Packs",
       "prev_tag": "v0.10.5",
-      "summary": "93 files changed, 28911 insertions(+), 860 deletions(-)",
+      "summary": "104 files changed, 28975 insertions(+), 913 deletions(-)",
       "commits": [
+        "a409296 chore(release): GoldSrc Reborn v0.11.0 (Android versionCode 56) (#84)",
         "73da105 feat(rhi,rt,vfs,launcher): Hardware Ray Tracing (DX12/Vulkan/Metal), DLSS-RR/SR/G & FSR 2.4 Adapters, and Native .zip HD Texture Packs (#83)",
         "f960f8c Update planned release version for Half-Life 1 Campaign",
         "a738ce8 Change planned release version for Half-Life 1 Campaign",
@@ -22017,16 +22018,28 @@ window.CODEMAP_DATA = {
           "changes": "11 +-"
         },
         {
+          "file": ".github/workflows/release.yml",
+          "changes": "4 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "16 +"
+        },
+        {
           "file": "CMakeLists.txt",
-          "changes": "137 +++++++-"
+          "changes": "139 +++++++-"
         },
         {
           "file": "README.md",
-          "changes": "4 +-"
+          "changes": "37 +--"
         },
         {
           "file": "cmake/EmbedDxil.cmake",
           "changes": "36 +++"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "42 +--"
         },
         {
           "file": "docs/README.md",
@@ -22034,7 +22047,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "docs/ROADMAP.md",
-          "changes": "15 +-"
+          "changes": "9 +-"
         },
         {
           "file": "docs/specs/RAY_TRACING.md",
@@ -22099,78 +22112,6 @@ window.CODEMAP_DATA = {
         {
           "file": "engine/rhi/src/dx12/dx12_rt_context.hpp",
           "changes": "590 ++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/dx12/dx12_rt_gbuffer.cpp",
-          "changes": "1284 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/dx12/dx12_rt_gbuffer_shaders.hpp",
-          "changes": "792 ++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/dx12/streamline_dx12.cpp",
-          "changes": "588 ----------------------------------"
-        },
-        {
-          "file": "engine/rhi/src/dx12/streamline_dx12.hpp",
-          "changes": "118 -------"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_device.mm",
-          "changes": "119 +++++++"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_device_internal.hpp",
-          "changes": "45 +++"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_frame_record.mm",
-          "changes": "64 ++++"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_rt_context.hpp",
-          "changes": "291 +++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_rt_context.mm",
-          "changes": "1174 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/metal/metal_rt_shaders.hpp",
-          "changes": "1144 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/null/null_device.cpp",
-          "changes": "52 +++"
-        },
-        {
-          "file": "engine/rhi/src/rhi_factory.cpp",
-          "changes": "307 +++++++++++++++++-"
-        },
-        {
-          "file": "engine/rhi/src/upscalers/fidelityfx_adapter.cpp",
-          "changes": "641 +++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/upscalers/fidelityfx_adapter.hpp",
-          "changes": "107 +++++++"
-        },
-        {
-          "file": "engine/rhi/src/upscalers/streamline_adapter.cpp",
-          "changes": "1042 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/upscalers/streamline_adapter.hpp",
-          "changes": "159 ++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/upscalers/upscaler_adapter.hpp",
-          "changes": "98 ++++++"
-        },
-        {
-          "file": "engine/rhi/src/upscalers/upscaler_registry.cpp",
-          "changes": "353 +++++++++++++++++++++"
         }
       ]
     },
@@ -22295,7 +22236,7 @@ window.CODEMAP_DATA = {
       "date": "2026-12-18",
       "title": "GoldSrc Reborn v0.10.4 \u2014 GoldSrc Engine Parity Overhaul (Android versionCode 54)",
       "prev_tag": "v0.10.3",
-      "summary": "151 files changed, 47772 insertions(+), 27769 deletions(-)",
+      "summary": "138 files changed, 45287 insertions(+), 28370 deletions(-)",
       "commits": [
         "c9502f5 chore(release): GoldSrc Reborn v0.10.4 (Android versionCode 54) (#71)",
         "c97b707 feat(v0.10.4): Batch 5 \u2014 Audio Engine DSP/MP3/ADPCM, VGUI2 Menus & Console UX (#70)",
@@ -22303,11 +22244,7 @@ window.CODEMAP_DATA = {
         "e3003e4 feat(v0.10.4): Batch 3 \u2014 Physics Movetypes, Studio OBB Hitgroups, Authentic CS 1.6 Gunplay & Controllable Vehicles/Turrets (#68)",
         "f7872a1 refactor: decompose 23 massive monolith files into cohesive <1,350-line modules (#67)",
         "036756b feat(formats): v0.10.4 Batch 2 \u2014 Studio MDL v10 hitboxes/controllers, BSP v30 64-lightstyles/R_LightPoint & GoldSrc aux formats (#66)",
-        "fdd5708 feat(core,runtime): GoldSrc CVar flags, Cbuf/wait, live keybinds, VFS search chain & POSIX asset parity (#61)",
-        "1bfc1be refactor(ai-studio): native Rust eframe/egui AI Debug Studio + C-ABI FFI & v0.10.3 refresh (#60)",
-        "7bf952d refactor(ai): split Half-Life FFA vs Counter-Strike T/CT features & fix v0.10.3 bot oscillation (#59)",
-        "dd49b72 fix(mdl10): two-layer gait/aim skeleton, multi-blend pitch, real-time gait & STUDIO_MERGE p_*.mdl weapons (#58)",
-        "9aee982 fix(world): rework Hazard Course spinning bridge & v0.10.3 entity/HUD/RHI fixes (#57)"
+        "fdd5708 feat(core,runtime): GoldSrc CVar flags, Cbuf/wait, live keybinds, VFS search chain & POSIX asset parity (#61)"
       ],
       "touched_files": [
         {
@@ -22316,11 +22253,11 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "CHANGELOG.md",
-          "changes": "60 +-"
+          "changes": "22 +"
         },
         {
           "file": "CMakeLists.txt",
-          "changes": "71 +-"
+          "changes": "70 +-"
         },
         {
           "file": "README.md",
@@ -22329,10 +22266,6 @@ window.CODEMAP_DATA = {
         {
           "file": "docs/ROADMAP.md",
           "changes": "12 +-"
-        },
-        {
-          "file": "engine/ai/src/dm_arena_adapter.cpp",
-          "changes": "3 +-"
         },
         {
           "file": "engine/ai/src/nav_graph.cpp",
@@ -22388,7 +22321,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/formats/include/gsr/formats/bsp30.hpp",
-          "changes": "106 ++-"
+          "changes": "100 ++-"
         },
         {
           "file": "engine/formats/include/gsr/formats/goldsrc_aux.hpp",
@@ -22396,7 +22329,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/formats/include/gsr/formats/mdl10.hpp",
-          "changes": "242 +++++-"
+          "changes": "205 ++++-"
         },
         {
           "file": "engine/formats/include/gsr/formats/spr.hpp",
@@ -22408,17 +22341,25 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/formats/src/bsp30.cpp",
-          "changes": "984 +++++-----------------"
+          "changes": "981 +++++-----------------"
+        },
+        {
+          "file": "engine/formats/src/bsp30_internal.hpp",
+          "changes": "180 ++++"
         }
       ]
     },
     {
       "tag": "v0.10.3",
-      "date": "2026-12-16",
-      "title": "GoldSrc Reborn v0.10.3 \u2014 Smart Bot Scavenging, Dynamic Confidence, Vent Crouching, AI Debug Studio & Hazard Course Fixes",
+      "date": "2026-12-17",
+      "title": "GoldSrc Reborn v0.10.3",
       "prev_tag": "v0.10.2.3",
-      "summary": "49 files changed, 4280 insertions(+), 378 deletions(-)",
+      "summary": "66 files changed, 7751 insertions(+), 763 deletions(-)",
       "commits": [
+        "1bfc1be refactor(ai-studio): native Rust eframe/egui AI Debug Studio + C-ABI FFI & v0.10.3 refresh (#60)",
+        "7bf952d refactor(ai): split Half-Life FFA vs Counter-Strike T/CT features & fix v0.10.3 bot oscillation (#59)",
+        "dd49b72 fix(mdl10): two-layer gait/aim skeleton, multi-blend pitch, real-time gait & STUDIO_MERGE p_*.mdl weapons (#58)",
+        "9aee982 fix(world): rework Hazard Course spinning bridge & v0.10.3 entity/HUD/RHI fixes (#57)",
         "e91bf84 chore(release): v0.10.3 \u2014 Smart Bot Scavenging, Vent Crouching, AI Debug Studio & Hazard Course Fixes (#56)",
         "3a38050 fix(world,formats,runtime): Hazard Course spinning bridge, wall progress lights, and firing range (#55)",
         "beaa4f6 fix(world): Hazard Course weapons, changelevel loop & broken crates (#54)",
@@ -22434,15 +22375,15 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "AGENTS.md",
-          "changes": "20 ++--"
+          "changes": "20 +-"
         },
         {
           "file": "CHANGELOG.md",
-          "changes": "21 ++++"
+          "changes": "19 ++"
         },
         {
           "file": "CMakeLists.txt",
-          "changes": "3 +-"
+          "changes": "2 +-"
         },
         {
           "file": "CONTRIBUTING.md",
@@ -22450,11 +22391,11 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "README.md",
-          "changes": "36 +++----"
+          "changes": "36 +--"
         },
         {
           "file": "docs/COMPATIBILITY.md",
-          "changes": "36 +++----"
+          "changes": "36 +--"
         },
         {
           "file": "docs/ROADMAP.md",
@@ -22462,11 +22403,11 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "docs/operations/RELEASE_PLAYBOOK.md",
-          "changes": "29 ++++--"
+          "changes": "29 ++-"
         },
         {
           "file": "engine/ai/include/gsr/ai/utility_ai.hpp",
-          "changes": "12 +++"
+          "changes": "12 +"
         },
         {
           "file": "engine/ai/include/gsr/ai/world_view.hpp",
@@ -22474,59 +22415,59 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/ai/src/dm_arena_adapter.cpp",
-          "changes": "50 +++++++---"
+          "changes": "51 +++--"
         },
         {
           "file": "engine/ai/src/nav_graph.cpp",
-          "changes": "94 +++++++++++-------"
+          "changes": "94 +++++---"
         },
         {
           "file": "engine/formats/include/gsr/formats/bsp30.hpp",
-          "changes": "8 ++"
+          "changes": "10 +"
+        },
+        {
+          "file": "engine/formats/include/gsr/formats/mdl10.hpp",
+          "changes": "49 +++-"
         },
         {
           "file": "engine/formats/src/bsp30.cpp",
-          "changes": "142 +++++++++++++++++++++++---"
+          "changes": "163 ++++++++++++--"
+        },
+        {
+          "file": "engine/formats/src/mdl10.cpp",
+          "changes": "624 ++++++++++++++++++++++++++++++++++++++++-----------"
+        },
+        {
+          "file": "engine/net/include/gsr/net/udp_socket.hpp",
+          "changes": "3 +"
+        },
+        {
+          "file": "engine/net/src/udp_socket.cpp",
+          "changes": "16 +-"
+        },
+        {
+          "file": "engine/rhi/include/gsr/rhi/rhi_device.hpp",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_device.cpp",
+          "changes": "12 +"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_device.mm",
+          "changes": "10 +"
+        },
+        {
+          "file": "engine/rhi/src/null/null_device.cpp",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_device.cpp",
+          "changes": "16 ++"
         },
         {
           "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "48 ++++++++-"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "82 +++++++++++++++"
-        },
-        {
-          "file": "engine/runtime/src/engine_combat.cpp",
-          "changes": "122 ++++++++++++++++++-----"
-        },
-        {
-          "file": "engine/runtime/src/engine_commands.cpp",
-          "changes": "53 ++++++++++"
-        },
-        {
-          "file": "engine/runtime/src/engine_ffi.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "engine/runtime/src/engine_frame.cpp",
-          "changes": "542 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--"
-        },
-        {
-          "file": "engine/runtime/src/engine_net_diag.cpp",
-          "changes": "9 +-"
-        },
-        {
-          "file": "engine/runtime/src/engine_world_load.cpp",
-          "changes": "115 +++++++++++++++++++---"
-        },
-        {
-          "file": "engine/ui/include/gsr/ui/ai_debug_studio.hpp",
-          "changes": "152 ++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
-          "changes": "4 +-"
+          "changes": "111 ++++++++-"
         }
       ]
     },
@@ -24070,10 +24011,24 @@ window.CODEMAP_DATA = {
       "tag": "v0.9.4",
       "date": "2026-12-13",
       "title": "GoldSrc Reborn v0.9.4 \u2014 Major CS 1.6 & HL1 QA Bugfix Pass",
-      "prev_tag": "v0.9.3",
+      "prev_tag": "",
       "summary": "14 files changed, 469 insertions(+), 68 deletions(-)",
       "commits": [
-        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs"
+        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
+        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
+        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
+        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
+        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
+        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
+        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
+        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
+        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
+        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
+        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
+        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
+        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
+        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
+        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17"
       ],
       "touched_files": [
         {
@@ -24131,124 +24086,6 @@ window.CODEMAP_DATA = {
         {
           "file": "tests/core_tests.cpp",
           "changes": "80 ++++++++++++++++++++++++++++++++++++++-"
-        }
-      ]
-    },
-    {
-      "tag": "v0.9.3",
-      "date": "2026-12-13",
-      "title": "GoldSrc Reborn v0.9.3 \u2014 Classic CS 1.6 Create Server, Server Browser, Friends & gsr_relay (DLSS 5 temporarily removed)",
-      "prev_tag": "",
-      "summary": "23 files changed, 3894 insertions(+), 306 deletions(-)",
-      "commits": [
-        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
-        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
-        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
-        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
-        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
-        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
-        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
-        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
-        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
-        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
-        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
-        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
-        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
-        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17",
-        "97a5974 v0.8.17: Offline CS bots, bomb/hostage objectives, grenades, buyzones & voice chat"
-      ],
-      "touched_files": [
-        {
-          "file": "CMakeLists.txt",
-          "changes": "18 +-"
-        },
-        {
-          "file": "README.md",
-          "changes": "19 +-"
-        },
-        {
-          "file": "docs/FRIENDS_AND_INVITES.md",
-          "changes": "2 +-"
-        },
-        {
-          "file": "docs/ROADMAP.md",
-          "changes": "7 +-"
-        },
-        {
-          "file": "engine/net/include/gsr/net/friends.hpp",
-          "changes": "68 ++++++-"
-        },
-        {
-          "file": "engine/net/include/gsr/net/protocol.hpp",
-          "changes": "21 +++"
-        },
-        {
-          "file": "engine/net/include/gsr/net/server.hpp",
-          "changes": "11 ++"
-        },
-        {
-          "file": "engine/net/include/gsr/net/server_list_store.hpp",
-          "changes": "86 +++++++++"
-        },
-        {
-          "file": "engine/net/src/client.cpp",
-          "changes": "5 +-"
-        },
-        {
-          "file": "engine/net/src/friends.cpp",
-          "changes": "484 +++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/net/src/server.cpp",
-          "changes": "35 +++-"
-        },
-        {
-          "file": "engine/net/src/server_list_store.cpp",
-          "changes": "446 +++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/rhi/src/dx12/dx12_device.cpp",
-          "changes": "71 +------"
-        },
-        {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "44 ++++-"
-        },
-        {
-          "file": "engine/runtime/src/dialog_controller.cpp",
-          "changes": "710 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "144 ++++++++++++--"
-        },
-        {
-          "file": "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
-          "changes": "284 ++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/ui/src/multiplayer_dialogs.cpp",
-          "changes": "1059 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "platform/android/app/build.gradle.kts",
-          "changes": "4 +-"
-        },
-        {
-          "file": "platform/desktop/main.cpp",
-          "changes": "235 ++++++++---------------"
-        },
-        {
-          "file": "platform/desktop/main_macos.mm",
-          "changes": "2 +-"
-        },
-        {
-          "file": "tests/core_tests.cpp",
-          "changes": "165 +++++++++++-----"
-        },
-        {
-          "file": "tools/gsr_relay.cpp",
-          "changes": "280 +++++++++++++++++++++++++++"
         }
       ]
     }
