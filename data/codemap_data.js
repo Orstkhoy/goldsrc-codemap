@@ -1,13 +1,13 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-21 01:28 UTC",
-  "head_sha": "245d4cb",
+  "generated_at": "2026-12-21 17:04 UTC",
+  "head_sha": "532d278",
   "latest_tag": "v0.11.0.1",
   "totals": {
-    "files": 310,
-    "lines": 152282,
+    "files": 314,
+    "lines": 154686,
     "modules": 21,
-    "symbols": 2858
+    "symbols": 2911
   },
   "cmake_graph": {
     "layers": [
@@ -273,7 +273,7 @@ window.CODEMAP_DATA = {
       "layer": "Graphics",
       "summary": "Strictly isolated multi-backend GPU abstraction split into cohesive device, pipeline, resource, upload, and frame-recording modules across Vulkan (volk), DirectX 12, Apple Metal (ARC), and headless Null.",
       "file_count": 45,
-      "total_lines": 27240,
+      "total_lines": 27327,
       "files": [
         "engine/rhi/include/gsr/rhi/rhi_command_list.hpp",
         "engine/rhi/include/gsr/rhi/rhi_device.hpp",
@@ -385,7 +385,7 @@ window.CODEMAP_DATA = {
       "layer": "Core Runtime",
       "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
       "file_count": 22,
-      "total_lines": 18775,
+      "total_lines": 19206,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -433,7 +433,7 @@ window.CODEMAP_DATA = {
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
       "file_count": 19,
-      "total_lines": 13153,
+      "total_lines": 13314,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
@@ -521,13 +521,15 @@ window.CODEMAP_DATA = {
       "title": "HUD Renderer & VGUI2 Menus/Dialogs",
       "layer": "UI",
       "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_hl1_weapons, hud_menus, multiplayer_dialogs, vgui_options_menus, rt_options_model) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
-      "file_count": 12,
-      "total_lines": 7218,
+      "file_count": 16,
+      "total_lines": 8855,
       "files": [
         "engine/ui/include/gsr/ui/hud_hl1_weapons.hpp",
         "engine/ui/include/gsr/ui/hud_renderer.hpp",
         "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
         "engine/ui/include/gsr/ui/rt_options_model.hpp",
+        "engine/ui/include/gsr/ui/ui_font.hpp",
+        "engine/ui/include/gsr/ui/ui_widgets.hpp",
         "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
         "engine/ui/src/hud_goldsrc.cpp",
         "engine/ui/src/hud_hl1_weapons.cpp",
@@ -535,6 +537,8 @@ window.CODEMAP_DATA = {
         "engine/ui/src/hud_renderer.cpp",
         "engine/ui/src/multiplayer_dialogs.cpp",
         "engine/ui/src/rt_options_model.cpp",
+        "engine/ui/src/ui_font.cpp",
+        "engine/ui/src/ui_widgets.cpp",
         "engine/ui/src/vgui_options_menus.cpp"
       ],
       "depends_on": [
@@ -553,7 +557,7 @@ window.CODEMAP_DATA = {
       "layer": "Graphics",
       "summary": "GLSL 450 vertex and fragment shaders compiled to embedded SPIR-V headers (with matching HLSL/MSL pipelines in engine/rhi) for opaque/alpha-test/translucent BSP, skybox, sprites, and 2D HUD.",
       "file_count": 22,
-      "total_lines": 7167,
+      "total_lines": 7174,
       "files": [
         "shaders/README.md",
         "shaders/rt/rt_canary.comp",
@@ -663,7 +667,7 @@ window.CODEMAP_DATA = {
       "layer": "Platform",
       "summary": "Modularized native desktop hosts (main, desktop_menu, desktop_menu_actions, platform_win32, platform_x11, main_macos, macos_menu) with raw mouse input, live keybind routing, and built-in launcher.",
       "file_count": 9,
-      "total_lines": 6171,
+      "total_lines": 6250,
       "files": [
         "platform/desktop/desktop_common.hpp",
         "platform/desktop/desktop_menu.cpp",
@@ -858,7 +862,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1684,
+      "total_lines": 1686,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -977,6 +981,12 @@ window.CODEMAP_DATA = {
       "symbol_count": 48
     },
     {
+      "path": "engine/runtime/src/engine_vgui_menus.cpp",
+      "module": "engine/runtime",
+      "lines": 1342,
+      "symbol_count": 30
+    },
+    {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
       "lines": 1331,
@@ -991,14 +1001,20 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_combat.cpp",
       "module": "engine/runtime",
-      "lines": 1315,
+      "lines": 1316,
       "symbol_count": 23
     },
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1311,
+      "lines": 1313,
       "symbol_count": 42
+    },
+    {
+      "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
+      "module": "engine/rhi",
+      "lines": 1307,
+      "symbol_count": 2
     },
     {
       "path": "platform/windows/launcher/src/ai_studio.rs",
@@ -1013,28 +1029,16 @@ window.CODEMAP_DATA = {
       "symbol_count": 9
     },
     {
-      "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
-      "module": "engine/rhi",
-      "lines": 1298,
-      "symbol_count": 2
-    },
-    {
       "path": "engine/rhi/src/dx12/dx12_rt_gbuffer.cpp",
       "module": "engine/rhi",
       "lines": 1284,
       "symbol_count": 40
     },
     {
-      "path": "engine/world/src/cs_match_bots.cpp",
-      "module": "engine/world",
-      "lines": 1262,
-      "symbol_count": 1
-    },
-    {
-      "path": "engine/runtime/src/engine_world_load.cpp",
-      "module": "engine/runtime",
-      "lines": 1248,
-      "symbol_count": 8
+      "path": "platform/desktop/platform_win32.cpp",
+      "module": "platform/desktop",
+      "lines": 1269,
+      "symbol_count": 10
     }
   ],
   "files": [
@@ -1059,7 +1063,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 754,
+      "lines": 756,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -8228,7 +8232,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
       "module": "engine/rhi",
-      "lines": 732,
+      "lines": 737,
       "ext": ".hpp",
       "symbol_count": 9,
       "symbols": [
@@ -8284,7 +8288,7 @@ window.CODEMAP_DATA = {
           "name": "to_string",
           "line": 250,
           "doc": "",
-          "span": 483
+          "span": 488
         }
       ],
       "deps": [
@@ -8802,7 +8806,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 1298,
+      "lines": 1307,
       "ext": ".cpp",
       "symbol_count": 2,
       "symbols": [
@@ -8816,7 +8820,7 @@ window.CODEMAP_DATA = {
           "name": "Dx12Device::render_demo_frame",
           "line": 426,
           "doc": "",
-          "span": 873
+          "span": 882
         }
       ],
       "deps": []
@@ -10068,7 +10072,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/metal/metal_frame_record.mm",
       "module": "engine/rhi",
-      "lines": 808,
+      "lines": 826,
       "ext": ".mm",
       "symbol_count": 1,
       "symbols": [
@@ -10076,7 +10080,7 @@ window.CODEMAP_DATA = {
           "name": "MetalDevice::render_demo_frame",
           "line": 8,
           "doc": "",
-          "span": 801
+          "span": 819
         }
       ],
       "deps": []
@@ -11531,7 +11535,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 1162,
+      "lines": 1217,
       "ext": ".cpp",
       "symbol_count": 4,
       "symbols": [
@@ -11551,11 +11555,11 @@ window.CODEMAP_DATA = {
           "name": "VulkanDevice::record_frame_commands",
           "line": 282,
           "doc": "",
-          "span": 773
+          "span": 828
         },
         {
           "name": "VulkanDevice::record_rt_post_world_passes",
-          "line": 1055,
+          "line": 1110,
           "doc": "",
           "span": 108
         }
@@ -12325,7 +12329,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 1004,
+      "lines": 1018,
       "ext": ".hpp",
       "symbol_count": 8,
       "symbols": [
@@ -12333,49 +12337,49 @@ window.CODEMAP_DATA = {
           "name": "hit_test_launcher",
           "line": 124,
           "doc": "",
-          "span": 149
+          "span": 156
         },
         {
           "name": "view_punch_angle_deg",
-          "line": 273,
+          "line": 280,
           "doc": "",
           "span": 7
         },
         {
           "name": "has_active_weapon_loop_sound",
-          "line": 280,
+          "line": 287,
           "doc": "",
           "span": 128
         },
         {
           "name": "active_graphics_backend",
-          "line": 408,
+          "line": 415,
           "doc": "",
           "span": 3
         },
         {
           "name": "neural_render_status",
-          "line": 411,
+          "line": 418,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_caps",
-          "line": 414,
+          "line": 421,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_status",
-          "line": 417,
+          "line": 424,
           "doc": "",
           "span": 3
         },
         {
           "name": "rt_scene_stats",
-          "line": 420,
+          "line": 427,
           "doc": "",
-          "span": 585
+          "span": 592
         }
       ],
       "deps": [
@@ -12403,9 +12407,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/dialog_controller.cpp",
       "module": "engine/runtime",
-      "lines": 823,
+      "lines": 988,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 15,
       "symbols": [
         {
           "name": "append_text_char",
@@ -12459,19 +12463,43 @@ window.CODEMAP_DATA = {
           "name": "Engine::handle_vgui_dialog_click",
           "line": 223,
           "doc": "",
-          "span": 456
+          "span": 529
         },
         {
           "name": "Engine::handle_vgui_dialog_char",
-          "line": 679,
+          "line": 752,
           "doc": "",
           "span": 34
         },
         {
           "name": "Engine::handle_vgui_dialog_key",
-          "line": 713,
+          "line": 786,
           "doc": "",
-          "span": 111
+          "span": 121
+        },
+        {
+          "name": "Engine::handle_vgui_dialog_mouse_move",
+          "line": 907,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "Engine::handle_vgui_dialog_mouse_up",
+          "line": 923,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "Engine::handle_vgui_dialog_wheel",
+          "line": 931,
+          "doc": "",
+          "span": 31
+        },
+        {
+          "name": "Engine::handle_vgui_dialog_bind_capture",
+          "line": 962,
+          "doc": "",
+          "span": 27
         }
       ],
       "deps": [
@@ -12482,7 +12510,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1311,
+      "lines": 1313,
       "ext": ".cpp",
       "symbol_count": 42,
       "symbols": [
@@ -12700,41 +12728,41 @@ window.CODEMAP_DATA = {
           "name": "Engine::shutdown",
           "line": 952,
           "doc": "",
-          "span": 92
+          "span": 94
         },
         {
           "name": "Engine::serialize_save_state",
-          "line": 1044,
+          "line": 1046,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::deserialize_save_state",
-          "line": 1071,
+          "line": 1073,
           "doc": "",
           "span": 133
         },
         {
           "name": "Engine::take_restored_view_angles",
-          "line": 1204,
+          "line": 1206,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::save_game",
-          "line": 1212,
+          "line": 1214,
           "doc": "",
           "span": 30
         },
         {
           "name": "Engine::has_save_slot",
-          "line": 1242,
+          "line": 1244,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::load_game",
-          "line": 1255,
+          "line": 1257,
           "doc": "",
           "span": 57
         }
@@ -12858,9 +12886,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_audio_ui.cpp",
       "module": "engine/runtime",
-      "lines": 660,
+      "lines": 707,
       "ext": ".cpp",
-      "symbol_count": 17,
+      "symbol_count": 18,
       "symbols": [
         {
           "name": "Engine::ensure_sound_loaded",
@@ -12899,68 +12927,74 @@ window.CODEMAP_DATA = {
           "span": 72
         },
         {
-          "name": "Engine::play_ui_sound",
+          "name": "Engine::push_pickup_notice",
           "line": 230,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "Engine::play_ui_sound",
+          "line": 243,
           "doc": "",
           "span": 14
         },
         {
           "name": "Engine::load_original_ui_resources",
-          "line": 244,
+          "line": 257,
           "doc": "",
-          "span": 96
+          "span": 122
         },
         {
           "name": "Engine::update_buy_preview_texture",
-          "line": 340,
+          "line": 379,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::toggle_buy_menu",
-          "line": 360,
+          "line": 399,
           "doc": "",
           "span": 21
         },
         {
           "name": "Engine::buy_menu_move",
-          "line": 381,
+          "line": 420,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::can_buy_now",
-          "line": 397,
+          "line": 436,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::buy_menu_select_number",
-          "line": 417,
+          "line": 456,
           "doc": "",
-          "span": 130
+          "span": 138
         },
         {
           "name": "Engine::buy_menu_confirm",
-          "line": 547,
+          "line": 594,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::toggle_team_menu",
-          "line": 567,
+          "line": 614,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::team_menu_move",
-          "line": 580,
+          "line": 627,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::team_menu_select",
-          "line": 585,
+          "line": 632,
           "doc": "",
           "span": 76
         }
@@ -13111,7 +13145,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_combat.cpp",
       "module": "engine/runtime",
-      "lines": 1315,
+      "lines": 1316,
       "ext": ".cpp",
       "symbol_count": 23,
       "symbols": [
@@ -13179,77 +13213,77 @@ window.CODEMAP_DATA = {
           "name": "Engine::apply_cs_match_events",
           "line": 292,
           "doc": "",
-          "span": 158
+          "span": 159
         },
         {
           "name": "Engine::spawn_impact_sparks",
-          "line": 450,
+          "line": 451,
           "doc": "",
           "span": 35
         },
         {
           "name": "Engine::spawn_debris_chunks",
-          "line": 485,
+          "line": 486,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::spawn_bullet_decal",
-          "line": 518,
+          "line": 519,
           "doc": "",
           "span": 18
         },
         {
           "name": "Engine::spawn_explosion_fx",
-          "line": 536,
+          "line": 537,
           "doc": "",
           "span": 17
         },
         {
           "name": "Engine::detonate_explosion",
-          "line": 553,
+          "line": 554,
           "doc": "",
           "span": 103
         },
         {
           "name": "Engine::step_projectiles",
-          "line": 656,
+          "line": 657,
           "doc": "",
           "span": 155
         },
         {
           "name": "Engine::step_sparks_and_decals",
-          "line": 811,
+          "line": 812,
           "doc": "",
           "span": 296
         },
         {
           "name": "Engine::trigger_screen_flash",
-          "line": 1107,
+          "line": 1108,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::apply_damage",
-          "line": 1114,
+          "line": 1115,
           "doc": "",
           "span": 41
         },
         {
           "name": "Engine::active_net_weapon_id",
-          "line": 1155,
+          "line": 1156,
           "doc": "",
           "span": 31
         },
         {
           "name": "Engine::apply_cs_damage",
-          "line": 1186,
+          "line": 1187,
           "doc": "",
           "span": 39
         },
         {
           "name": "Engine::respawn_player",
-          "line": 1225,
+          "line": 1226,
           "doc": "",
           "span": 91
         }
@@ -13376,7 +13410,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_frame.cpp",
       "module": "engine/runtime",
-      "lines": 1055,
+      "lines": 1092,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13384,7 +13418,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::step_player",
           "line": 30,
           "doc": "",
-          "span": 1026
+          "span": 1063
         }
       ],
       "deps": [
@@ -13952,7 +13986,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_render.cpp",
       "module": "engine/runtime",
-      "lines": 832,
+      "lines": 844,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13960,7 +13994,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::render_frame",
           "line": 30,
           "doc": "",
-          "span": 803
+          "span": 815
         }
       ],
       "deps": [
@@ -14034,9 +14068,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_vgui_menus.cpp",
       "module": "engine/runtime",
-      "lines": 1189,
+      "lines": 1342,
       "ext": ".cpp",
-      "symbol_count": 27,
+      "symbol_count": 30,
       "symbols": [
         {
           "name": "parse_vox_modifier_group",
@@ -14078,125 +14112,143 @@ window.CODEMAP_DATA = {
           "name": "Engine::open_options_dialog",
           "line": 341,
           "doc": "=============================================================================",
-          "span": 61
+          "span": 66
+        },
+        {
+          "name": "Engine::sync_options_keybinds",
+          "line": 407,
+          "doc": "",
+          "span": 67
+        },
+        {
+          "name": "Engine::set_options_dialog_slider",
+          "line": 474,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "Engine::select_options_dialog_dropdown_item",
+          "line": 493,
+          "doc": "",
+          "span": 45
         },
         {
           "name": "Engine::apply_options_dialog_to_cvars",
-          "line": 402,
+          "line": 538,
           "doc": "",
           "span": 68
         },
         {
           "name": "Engine::adjust_options_dialog_row",
-          "line": 470,
+          "line": 606,
           "doc": "",
           "span": 109
         },
         {
           "name": "Engine::load_map_motd",
-          "line": 579,
+          "line": 715,
           "doc": "",
           "span": 45
         },
         {
           "name": "Engine::open_motd_dialog",
-          "line": 624,
+          "line": 760,
           "doc": "",
           "span": 21
         },
         {
           "name": "Engine::open_class_menu",
-          "line": 645,
+          "line": 781,
           "doc": "",
           "span": 12
         },
         {
           "name": "Engine::class_menu_move",
-          "line": 657,
+          "line": 793,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::class_menu_select",
-          "line": 662,
+          "line": 798,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::toggle_radio_menu",
-          "line": 678,
+          "line": 814,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::radio_menu_move",
-          "line": 698,
+          "line": 834,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::radio_menu_select",
-          "line": 705,
+          "line": 841,
           "doc": "",
           "span": 51
         },
         {
           "name": "Engine::collect_bucket_entries",
-          "line": 756,
+          "line": 892,
           "doc": "=============================================================================",
           "span": 21
         },
         {
           "name": "Engine::handle_fastswitch_slot_key",
-          "line": 777,
+          "line": 913,
           "doc": "",
-          "span": 25
+          "span": 32
         },
         {
           "name": "Engine::cycle_fastswitch_preview",
-          "line": 802,
+          "line": 945,
           "doc": "",
-          "span": 40
+          "span": 41
         },
         {
           "name": "Engine::confirm_fastswitch_preview",
-          "line": 842,
+          "line": 986,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::cancel_fastswitch_preview",
-          "line": 869,
+          "line": 1013,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::populate_crosshair_and_menu_hud",
-          "line": 876,
+          "line": 1020,
           "doc": "",
-          "span": 33
+          "span": 42
         },
         {
           "name": "Engine::console_scroll",
-          "line": 909,
+          "line": 1062,
           "doc": "=============================================================================",
           "span": 6
         },
         {
           "name": "Engine::collect_console_argument_candidates",
-          "line": 915,
+          "line": 1068,
           "doc": "",
           "span": 47
         },
         {
           "name": "Engine::compute_console_autocomplete_hint",
-          "line": 962,
+          "line": 1115,
           "doc": "",
           "span": 25
         },
         {
           "name": "Engine::register_batch5_cvars_and_commands",
-          "line": 987,
+          "line": 1140,
           "doc": "",
           "span": 203
         }
@@ -14335,13 +14387,14 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ui/include/gsr/ui/hud_renderer.hpp",
       "module": "engine/ui",
-      "lines": 466,
+      "lines": 507,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
       "deps": [
         "engine/core",
-        "engine/formats"
+        "engine/formats",
+        "engine/ui"
       ]
     },
     {
@@ -14418,9 +14471,45 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "path": "engine/ui/include/gsr/ui/ui_font.hpp",
+      "module": "engine/ui",
+      "lines": 49,
+      "ext": ".hpp",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "engine/ui/include/gsr/ui/ui_widgets.hpp",
+      "module": "engine/ui",
+      "lines": 177,
+      "ext": ".hpp",
+      "symbol_count": 2,
+      "symbols": [
+        {
+          "name": "contains",
+          "line": 18,
+          "doc": "",
+          "span": 32
+        },
+        {
+          "name": "modern_ui_theme",
+          "line": 50,
+          "doc": "",
+          "span": 128
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/ui"
+      ]
+    },
+    {
       "path": "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
       "module": "engine/ui",
-      "lines": 141,
+      "lines": 173,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -14432,15 +14521,33 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ui/src/hud_goldsrc.cpp",
       "module": "engine/ui",
-      "lines": 948,
+      "lines": 879,
       "ext": ".cpp",
-      "symbol_count": 1,
+      "symbol_count": 4,
       "symbols": [
         {
-          "name": "HudRenderer::draw_goldsrc_hud",
-          "line": 15,
+          "name": "snap_px",
+          "line": 17,
           "doc": "",
-          "span": 934
+          "span": 4
+        },
+        {
+          "name": "to_lower_str",
+          "line": 21,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "find_weapon_aux_sprite",
+          "line": 30,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "HudRenderer::draw_goldsrc_hud",
+          "line": 46,
+          "doc": "",
+          "span": 834
         }
       ],
       "deps": [
@@ -14450,45 +14557,63 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ui/src/hud_hl1_weapons.cpp",
       "module": "engine/ui",
-      "lines": 364,
+      "lines": 385,
       "ext": ".cpp",
-      "symbol_count": 6,
+      "symbol_count": 9,
       "symbols": [
         {
+          "name": "snap_px",
+          "line": 12,
+          "doc": "",
+          "span": 4
+        },
+        {
           "name": "to_lower_ascii",
-          "line": 11,
+          "line": 16,
           "doc": "",
           "span": 9
         },
         {
-          "name": "draw_scaled_sprite_centered",
-          "line": 20,
+          "name": "weapon_has_no_ammo_bar",
+          "line": 25,
           "doc": "",
-          "span": 34
+          "span": 7
+        },
+        {
+          "name": "lookup_weapon_card_sprite",
+          "line": 32,
+          "doc": "",
+          "span": 27
+        },
+        {
+          "name": "draw_goldsrc_ammo_bar",
+          "line": 59,
+          "doc": "",
+          "span": 32
         },
         {
           "name": "parse_weapon_hud_sprite_defs",
-          "line": 54,
+          "line": 91,
           "doc": "",
           "span": 30
         },
         {
           "name": "hl1_weapon_intentionally_no_crosshair",
-          "line": 84,
+          "line": 121,
           "doc": "",
           "span": 14
         },
         {
           "name": "draw_hl1_crosshair",
-          "line": 98,
+          "line": 135,
           "doc": "",
-          "span": 61
+          "span": 60
         },
         {
           "name": "draw_hl1_weapon_buckets",
-          "line": 159,
+          "line": 195,
           "doc": "",
-          "span": 206
+          "span": 191
         }
       ],
       "deps": [
@@ -14500,49 +14625,43 @@ window.CODEMAP_DATA = {
       "module": "engine/ui",
       "lines": 982,
       "ext": ".cpp",
-      "symbol_count": 9,
+      "symbol_count": 8,
       "symbols": [
         {
           "name": "compute_menu_layout",
-          "line": 29,
+          "line": 28,
           "doc": "",
           "span": 48
         },
         {
           "name": "HudRenderer::draw_main_menu",
-          "line": 77,
+          "line": 76,
           "doc": "",
-          "span": 148
+          "span": 162
         },
         {
           "name": "HudRenderer::hit_test_main_menu",
-          "line": 225,
+          "line": 238,
           "doc": "",
           "span": 10
         },
         {
           "name": "HudRenderer::draw_console_overlay",
-          "line": 235,
+          "line": 248,
           "doc": "",
-          "span": 125
+          "span": 119
         },
         {
           "name": "contains",
-          "line": 360,
+          "line": 367,
           "doc": "",
           "span": 53
         },
         {
           "name": "compute_launcher_layout",
-          "line": 413,
+          "line": 420,
           "doc": "",
-          "span": 157
-        },
-        {
-          "name": "clip_text_to_width",
-          "line": 570,
-          "doc": "",
-          "span": 11
+          "span": 161
         },
         {
           "name": "HudRenderer::draw_launcher",
@@ -14564,165 +14683,207 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ui/src/hud_renderer.cpp",
       "module": "engine/ui",
-      "lines": 1115,
+      "lines": 904,
       "ext": ".cpp",
-      "symbol_count": 26,
+      "symbol_count": 33,
       "symbols": [
         {
-          "name": "ascii_to_cell",
-          "line": 99,
+          "name": "snap_px",
+          "line": 17,
           "doc": "",
-          "span": 8
+          "span": 6
+        },
+        {
+          "name": "compute_goldsrc_hud_scale",
+          "line": 23,
+          "doc": "",
+          "span": 16
         },
         {
           "name": "parse_hud_txt",
-          "line": 107,
+          "line": 39,
           "doc": "",
           "span": 32
         },
         {
           "name": "HudRenderer::HudRenderer",
-          "line": 139,
+          "line": 71,
           "doc": "",
           "span": 6
         },
         {
           "name": "resolve_death_notice_weapon",
-          "line": 145,
+          "line": 77,
           "doc": "",
-          "span": 115
+          "span": 114
         },
         {
           "name": "sort_scoreboard_entries",
-          "line": 260,
+          "line": 191,
           "doc": "",
           "span": 9
         },
         {
           "name": "HudRenderer::set_hud_sprite_entries",
-          "line": 269,
+          "line": 200,
           "doc": "",
           "span": 22
         },
         {
           "name": "HudRenderer::find_hud_sprite",
-          "line": 291,
+          "line": 222,
           "doc": "",
           "span": 19
         },
         {
           "name": "HudRenderer::build_bitmap_font_atlas",
-          "line": 310,
+          "line": 241,
           "doc": "",
-          "span": 99
+          "span": 10
         },
         {
-          "name": "HudRenderer::begin_frame",
-          "line": 409,
+          "name": "HudRenderer::measure_text",
+          "line": 251,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "HudRenderer::clip_text",
+          "line": 255,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "HudRenderer::push_clip_rect",
+          "line": 259,
           "doc": "",
           "span": 25
         },
         {
-          "name": "HudRenderer::push_quad",
-          "line": 434,
-          "doc": "",
-          "span": 31
-        },
-        {
-          "name": "HudRenderer::draw_rect",
-          "line": 465,
+          "name": "HudRenderer::pop_clip_rect",
+          "line": 284,
           "doc": "",
           "span": 6
         },
         {
+          "name": "HudRenderer::clear_clip_rects",
+          "line": 290,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "HudRenderer::begin_frame",
+          "line": 294,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "HudRenderer::push_quad",
+          "line": 320,
+          "doc": "",
+          "span": 52
+        },
+        {
+          "name": "HudRenderer::draw_rect",
+          "line": 372,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "HudRenderer::draw_outline_rect",
+          "line": 378,
+          "doc": "",
+          "span": 4
+        },
+        {
           "name": "HudRenderer::draw_textured_rect",
-          "line": 471,
+          "line": 382,
           "doc": "",
           "span": 10
         },
         {
           "name": "HudRenderer::draw_text",
-          "line": 481,
+          "line": 392,
           "doc": "",
-          "span": 40
+          "span": 32
         },
         {
           "name": "HudRenderer::draw_vgui_window",
-          "line": 521,
+          "line": 424,
           "doc": "",
-          "span": 23
+          "span": 4
         },
         {
           "name": "HudRenderer::draw_vgui_panel",
-          "line": 544,
+          "line": 428,
           "doc": "",
-          "span": 12
+          "span": 4
         },
         {
           "name": "HudRenderer::draw_vgui_button",
-          "line": 556,
+          "line": 432,
           "doc": "",
-          "span": 29
+          "span": 4
         },
         {
           "name": "HudRenderer::draw_hud_sprite",
-          "line": 585,
+          "line": 436,
           "doc": "",
           "span": 17
         },
         {
           "name": "HudRenderer::draw_hud_number",
-          "line": 602,
+          "line": 453,
           "doc": "",
           "span": 29
         },
         {
           "name": "HudRenderer::draw_crosshair",
-          "line": 631,
+          "line": 482,
           "doc": "",
-          "span": 15
+          "span": 14
         },
         {
           "name": "HudRenderer::draw_cs_radar",
-          "line": 646,
+          "line": 496,
           "doc": "",
-          "span": 81
+          "span": 60
         },
         {
           "name": "HudRenderer::draw_cs_objective_icons",
-          "line": 727,
+          "line": 556,
           "doc": "",
-          "span": 63
+          "span": 55
         },
         {
           "name": "HudRenderer::draw_action_progress_bar",
-          "line": 790,
+          "line": 611,
           "doc": "",
-          "span": 38
+          "span": 22
         },
         {
           "name": "HudRenderer::draw_voice_indicators",
-          "line": 828,
+          "line": 633,
           "doc": "",
-          "span": 50
+          "span": 34
         },
         {
           "name": "HudRenderer::draw_cs_buy_menu_vgui",
-          "line": 878,
+          "line": 667,
           "doc": "",
-          "span": 79
+          "span": 86
         },
         {
           "name": "HudRenderer::draw_cs_team_menu_vgui",
-          "line": 957,
+          "line": 753,
           "doc": "",
           "span": 25
         },
         {
           "name": "HudRenderer::draw_scoreboard_vgui",
-          "line": 982,
+          "line": 778,
           "doc": "",
-          "span": 134
+          "span": 127
         }
       ],
       "deps": [
@@ -14732,151 +14893,151 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/ui/src/multiplayer_dialogs.cpp",
       "module": "engine/ui",
-      "lines": 1129,
+      "lines": 1126,
       "ext": ".cpp",
       "symbol_count": 24,
       "symbols": [
         {
           "name": "contains",
-          "line": 18,
+          "line": 19,
           "doc": "",
           "span": 5
         },
         {
           "name": "compute_ui_scale",
-          "line": 23,
+          "line": 24,
           "doc": "",
           "span": 5
         },
         {
           "name": "contains_ci",
-          "line": 28,
+          "line": 29,
           "doc": "",
           "span": 17
         },
         {
           "name": "truncate_str",
-          "line": 45,
+          "line": 46,
           "doc": "",
           "span": 10
         },
         {
           "name": "draw_close_x",
-          "line": 55,
+          "line": 56,
           "doc": "=============================================================================",
           "span": 4
         },
         {
           "name": "draw_vgui_tab",
-          "line": 59,
+          "line": 60,
           "doc": "",
-          "span": 17
+          "span": 4
         },
         {
           "name": "draw_vgui_checkbox",
-          "line": 76,
+          "line": 64,
           "doc": "",
-          "span": 13
+          "span": 18
         },
         {
           "name": "draw_vgui_radio",
-          "line": 89,
+          "line": 82,
           "doc": "",
-          "span": 13
+          "span": 15
         },
         {
           "name": "draw_vgui_textbox",
-          "line": 102,
+          "line": 97,
           "doc": "",
           "span": 64
         },
         {
           "name": "compute_create_server_layout",
-          "line": 166,
+          "line": 161,
           "doc": "",
           "span": 79
         },
         {
           "name": "draw_stepper_val",
-          "line": 245,
+          "line": 240,
           "doc": "",
           "span": 12
         },
         {
           "name": "draw_create_server_dialog",
-          "line": 257,
+          "line": 252,
           "doc": "",
           "span": 137
         },
         {
           "name": "hit_test_create_server_dialog",
-          "line": 394,
+          "line": 389,
           "doc": "",
           "span": 85
         },
         {
           "name": "filter_and_sort_server_rows",
-          "line": 479,
+          "line": 474,
           "doc": "=============================================================================",
           "span": 73
         },
         {
           "name": "compute_server_browser_layout",
-          "line": 552,
+          "line": 547,
           "doc": "",
           "span": 69
         },
         {
           "name": "draw_server_browser_dialog",
-          "line": 621,
+          "line": 616,
           "doc": "",
-          "span": 177
+          "span": 179
         },
         {
           "name": "hit_test_server_browser_dialog",
-          "line": 798,
+          "line": 795,
           "doc": "",
           "span": 86
         },
         {
           "name": "compute_friends_layout",
-          "line": 884,
+          "line": 881,
           "doc": "",
           "span": 38
         },
         {
           "name": "presence_label",
-          "line": 922,
+          "line": 919,
           "doc": "",
           "span": 13
         },
         {
           "name": "draw_friends_dialog",
-          "line": 935,
+          "line": 932,
           "doc": "",
           "span": 106
         },
         {
           "name": "hit_test_friends_dialog",
-          "line": 1041,
+          "line": 1038,
           "doc": "",
           "span": 49
         },
         {
           "name": "compute_toast_rects",
-          "line": 1090,
+          "line": 1087,
           "doc": "",
           "span": 13
         },
         {
           "name": "draw_invite_toast",
-          "line": 1103,
+          "line": 1100,
           "doc": "",
           "span": 15
         },
         {
           "name": "hit_test_invite_toast",
-          "line": 1118,
+          "line": 1115,
           "doc": "",
           "span": 12
         }
@@ -15139,137 +15300,341 @@ window.CODEMAP_DATA = {
       ]
     },
     {
-      "path": "engine/ui/src/vgui_options_menus.cpp",
+      "path": "engine/ui/src/ui_font.cpp",
       "module": "engine/ui",
-      "lines": 666,
+      "lines": 806,
       "ext": ".cpp",
-      "symbol_count": 21,
+      "symbol_count": 10,
       "symbols": [
         {
-          "name": "contains",
-          "line": 17,
+          "name": "line",
+          "line": 30,
           "doc": "",
-          "span": 21
+          "span": 4
         },
         {
-          "name": "options_row_count_for_tab",
+          "name": "quad",
+          "line": 34,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "dot",
           "line": 38,
           "doc": "",
-          "span": 11
+          "span": 5
         },
         {
-          "name": "compute_options_layout",
-          "line": 49,
+          "name": "oval",
+          "line": 43,
+          "doc": "Smooth 4-quadrant oval from (cx - rx, cy - ry) to (cx + rx, cy + ry)",
+          "span": 9
+        },
+        {
+          "name": "dist_to_segment",
+          "line": 52,
           "doc": "",
-          "span": 78
+          "span": 13
+        },
+        {
+          "name": "dist_to_prim",
+          "line": 65,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "define_glyph",
+          "line": 85,
+          "doc": "",
+          "span": 567
+        },
+        {
+          "name": "build_proportional_ui_font_atlas",
+          "line": 652,
+          "doc": "",
+          "span": 82
+        },
+        {
+          "name": "measure_ui_text_width",
+          "line": 734,
+          "doc": "",
+          "span": 29
+        },
+        {
+          "name": "clip_ui_text_to_px",
+          "line": 763,
+          "doc": "",
+          "span": 44
+        }
+      ],
+      "deps": [
+        "engine/ui"
+      ]
+    },
+    {
+      "path": "engine/ui/src/ui_widgets.cpp",
+      "module": "engine/ui",
+      "lines": 450,
+      "ext": ".cpp",
+      "symbol_count": 17,
+      "symbols": [
+        {
+          "name": "snap_px",
+          "line": 10,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "slider_value_box_w",
+          "line": 14,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "slider_track_hit_rect",
+          "line": 18,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "draw_modern_outline",
+          "line": 27,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "draw_modern_window",
+          "line": 44,
+          "doc": "",
+          "span": 45
+        },
+        {
+          "name": "draw_modern_panel",
+          "line": 89,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "draw_modern_button",
+          "line": 105,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "draw_modern_tab",
+          "line": 140,
+          "doc": "",
+          "span": 34
+        },
+        {
+          "name": "slider_norm_from_mouse_x",
+          "line": 174,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "draw_modern_slider",
+          "line": 182,
+          "doc": "",
+          "span": 56
+        },
+        {
+          "name": "draw_modern_toggle",
+          "line": 238,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "draw_modern_dropdown",
+          "line": 277,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "compute_modern_dropdown_menu_rect",
+          "line": 315,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "draw_modern_dropdown_menu",
+          "line": 331,
+          "doc": "",
+          "span": 40
+        },
+        {
+          "name": "hit_test_modern_dropdown_menu",
+          "line": 371,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "draw_modern_keybind_badge",
+          "line": 391,
+          "doc": "",
+          "span": 35
+        },
+        {
+          "name": "draw_modern_scrollbar",
+          "line": 426,
+          "doc": "",
+          "span": 25
+        }
+      ],
+      "deps": [
+        "engine/ui"
+      ]
+    },
+    {
+      "path": "engine/ui/src/vgui_options_menus.cpp",
+      "module": "engine/ui",
+      "lines": 1010,
+      "ext": ".cpp",
+      "symbol_count": 24,
+      "symbols": [
+        {
+          "name": "snap_px",
+          "line": 14,
+          "doc": "",
+          "span": 73
         },
         {
           "name": "match_rt_features_preset",
-          "line": 127,
+          "line": 87,
           "doc": "",
           "span": 14
         },
         {
-          "name": "clip_ui_text",
-          "line": 141,
-          "doc": "",
-          "span": 10
-        },
-        {
           "name": "fmt_pct",
-          "line": 151,
+          "line": 101,
           "doc": "",
           "span": 6
         },
         {
           "name": "fmt_f2",
-          "line": 157,
+          "line": 107,
           "doc": "",
           "span": 6
         },
         {
           "name": "crosshair_color_label",
-          "line": 163,
+          "line": 113,
           "doc": "",
-          "span": 20
+          "span": 9
+        },
+        {
+          "name": "format_rhi_display",
+          "line": 122,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "build_options_rows",
+          "line": 131,
+          "doc": "",
+          "span": 146
+        },
+        {
+          "name": "compute_options_layout",
+          "line": 277,
+          "doc": "",
+          "span": 90
+        },
+        {
+          "name": "draw_live_crosshair_preview",
+          "line": 367,
+          "doc": "",
+          "span": 58
         },
         {
           "name": "compute_motd_layout",
-          "line": 183,
+          "line": 425,
           "doc": "",
           "span": 51
         },
         {
+          "name": "options_tab_row_count",
+          "line": 476,
+          "doc": "",
+          "span": 12
+        },
+        {
           "name": "format_rt_features_preset_label",
-          "line": 234,
+          "line": 488,
           "doc": "",
           "span": 19
         },
         {
           "name": "cycle_rt_features_preset",
-          "line": 253,
+          "line": 507,
           "doc": "",
           "span": 22
         },
         {
           "name": "draw_options_dialog",
-          "line": 275,
+          "line": 529,
           "doc": "",
-          "span": 190
+          "span": 197
+        },
+        {
+          "name": "compute_options_slider_drag_norm",
+          "line": 726,
+          "doc": "",
+          "span": 12
         },
         {
           "name": "hit_test_options_dialog",
-          "line": 465,
+          "line": 738,
           "doc": "",
-          "span": 29
+          "span": 96
         },
         {
           "name": "draw_motd_dialog",
-          "line": 494,
+          "line": 834,
           "doc": "",
-          "span": 37
+          "span": 38
         },
         {
           "name": "hit_test_motd_dialog",
-          "line": 531,
+          "line": 872,
           "doc": "",
           "span": 14
         },
         {
           "name": "cs_radio_menu_items",
-          "line": 545,
+          "line": 886,
           "doc": "",
           "span": 9
         },
         {
           "name": "cs_radio_menu_title",
-          "line": 554,
+          "line": 895,
           "doc": "",
           "span": 9
         },
         {
           "name": "cs_class_model_name",
-          "line": 563,
+          "line": 904,
           "doc": "",
           "span": 11
         },
         {
           "name": "cs_class_display_label",
-          "line": 574,
+          "line": 915,
           "doc": "",
           "span": 19
         },
         {
           "name": "draw_cs_class_menu_vgui",
-          "line": 593,
+          "line": 934,
           "doc": "",
-          "span": 36
+          "span": 37
         },
         {
           "name": "draw_cs_radio_menu_vgui",
-          "line": 629,
+          "line": 971,
           "doc": "",
-          "span": 38
+          "span": 40
         }
       ],
       "deps": [
@@ -19273,7 +19638,7 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/desktop/main_macos.mm",
       "module": "platform/desktop",
-      "lines": 1241,
+      "lines": 1266,
       "ext": ".mm",
       "symbol_count": 21,
       "symbols": [
@@ -19395,11 +19760,11 @@ window.CODEMAP_DATA = {
           "name": "run_macos_windowed",
           "line": 328,
           "doc": "",
-          "span": 678
+          "span": 703
         },
         {
           "name": "main",
-          "line": 1006,
+          "line": 1031,
           "doc": "",
           "span": 236
         }
@@ -19412,7 +19777,7 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/desktop/platform_win32.cpp",
       "module": "platform/desktop",
-      "lines": 1245,
+      "lines": 1269,
       "ext": ".cpp",
       "symbol_count": 10,
       "symbols": [
@@ -19450,29 +19815,29 @@ window.CODEMAP_DATA = {
           "name": "win32_wnd_proc",
           "line": 193,
           "doc": "",
-          "span": 616
+          "span": 640
         },
         {
           "name": "start",
-          "line": 809,
+          "line": 833,
           "doc": "",
           "span": 30
         },
         {
           "name": "poll",
-          "line": 839,
+          "line": 863,
           "doc": "",
           "span": 18
         },
         {
           "name": "stop",
-          "line": 857,
+          "line": 881,
           "doc": "",
           "span": 19
         },
         {
           "name": "run_win32_windowed",
-          "line": 876,
+          "line": 900,
           "doc": "",
           "span": 370
         }
@@ -19482,7 +19847,7 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/desktop/platform_x11.cpp",
       "module": "platform/desktop",
-      "lines": 715,
+      "lines": 745,
       "ext": ".cpp",
       "symbol_count": 3,
       "symbols": [
@@ -19502,7 +19867,7 @@ window.CODEMAP_DATA = {
           "name": "run_x11_windowed",
           "line": 59,
           "doc": "",
-          "span": 657
+          "span": 687
         }
       ],
       "deps": []
@@ -20444,7 +20809,7 @@ window.CODEMAP_DATA = {
     {
       "path": "shaders/ui/hud_2d.frag",
       "module": "shaders",
-      "lines": 33,
+      "lines": 40,
       "ext": ".frag",
       "symbol_count": 0,
       "symbols": [],
@@ -21156,7 +21521,7 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_multiplayer_ui_v09.cpp",
       "module": "tests",
-      "lines": 1093,
+      "lines": 1095,
       "ext": ".cpp",
       "symbol_count": 11,
       "symbols": [
@@ -21188,41 +21553,41 @@ window.CODEMAP_DATA = {
           "name": "test_v096_launcher_friends_and_bug_report",
           "line": 414,
           "doc": "",
-          "span": 76
+          "span": 78
         },
         {
           "name": "test_v0961_gameplay_hotfix",
-          "line": 490,
+          "line": 492,
           "doc": "",
           "span": 111
         },
         {
           "name": "test_v0962_multiplayer_hotfix",
-          "line": 601,
+          "line": 603,
           "doc": "",
           "span": 100
         },
         {
           "name": "test_v0963_physics_and_map_hotfix",
-          "line": 701,
+          "line": 703,
           "doc": "",
           "span": 122
         },
         {
           "name": "test_v097_multiplayer_and_cs_overhaul",
-          "line": 823,
+          "line": 825,
           "doc": "",
           "span": 104
         },
         {
           "name": "test_v0971_deathmatch_multiplayer_and_spectator_hotfix",
-          "line": 927,
+          "line": 929,
           "doc": "",
           "span": 155
         },
         {
           "name": "run_multiplayer_ui_v09_tests",
-          "line": 1082,
+          "line": 1084,
           "doc": "",
           "span": 12
         }
@@ -21451,9 +21816,9 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_v01101_hud_vgui.cpp",
       "module": "tests",
-      "lines": 285,
+      "lines": 444,
       "ext": ".cpp",
-      "symbol_count": 7,
+      "symbol_count": 8,
       "symbols": [
         {
           "name": "make_synthetic_spr2",
@@ -21489,13 +21854,19 @@ window.CODEMAP_DATA = {
           "name": "test_issue62_pre_hev_suit_hud_gate",
           "line": 257,
           "doc": "",
-          "span": 23
+          "span": 22
+        },
+        {
+          "name": "test_v0111_authentic_hud_and_modern_settings",
+          "line": 279,
+          "doc": "",
+          "span": 159
         },
         {
           "name": "run_v01101_hud_vgui_tests",
-          "line": 280,
+          "line": 438,
           "doc": "",
-          "span": 6
+          "span": 7
         }
       ],
       "deps": [
@@ -22244,6 +22615,146 @@ window.CODEMAP_DATA = {
     }
   ],
   "releases": [
+    {
+      "tag": "main @ 532d278",
+      "date": "2026-12-21",
+      "title": "Unreleased main Work (1 commits ahead of v0.11.0.1)",
+      "prev_tag": "v0.11.0.1",
+      "summary": "32 files changed, 4285 insertions(+), 1881 deletions(-)",
+      "commits": [
+        "532d278 feat(ui,hud): exact 1:1 original HL1/CS player HUD and modern dark-glass menus & Settings overhaul (#90)"
+      ],
+      "touched_files": [
+        {
+          "file": "CMakeLists.txt",
+          "changes": "2 +"
+        },
+        {
+          "file": "engine/rhi/include/gsr/rhi/rhi_types.hpp",
+          "changes": "5 +"
+        },
+        {
+          "file": "engine/rhi/src/dx12/dx12_frame_record.cpp",
+          "changes": "31 ++-"
+        },
+        {
+          "file": "engine/rhi/src/metal/metal_frame_record.mm",
+          "changes": "18 ++"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_frame_record.cpp",
+          "changes": "63 +++++-"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "14 ++"
+        },
+        {
+          "file": "engine/runtime/src/dialog_controller.cpp",
+          "changes": "177 +++++++++++++++-"
+        },
+        {
+          "file": "engine/runtime/src/engine.cpp",
+          "changes": "2 +"
+        },
+        {
+          "file": "engine/runtime/src/engine_audio_ui.cpp",
+          "changes": "55 ++++-"
+        },
+        {
+          "file": "engine/runtime/src/engine_combat.cpp",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/runtime/src/engine_commands.cpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_frame.cpp",
+          "changes": "37 ++++"
+        },
+        {
+          "file": "engine/runtime/src/engine_render.cpp",
+          "changes": "26 ++-"
+        },
+        {
+          "file": "engine/runtime/src/engine_vgui_menus.cpp",
+          "changes": "157 ++++++++++++++-"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
+          "changes": "73 +++++--"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/ui_font.hpp",
+          "changes": "49 +++++"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/ui_widgets.hpp",
+          "changes": "177 ++++++++++++++++"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
+          "changes": "52 ++++-"
+        },
+        {
+          "file": "engine/ui/src/hud_goldsrc.cpp",
+          "changes": "1141 ++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------------------------------"
+        },
+        {
+          "file": "engine/ui/src/hud_hl1_weapons.cpp",
+          "changes": "367 +++++++++++++++++----------------"
+        },
+        {
+          "file": "engine/ui/src/hud_menus.cpp",
+          "changes": "162 +++++++--------"
+        },
+        {
+          "file": "engine/ui/src/hud_renderer.cpp",
+          "changes": "891 +++++++++++++++++++++++++++++++-------------------------------------------------"
+        },
+        {
+          "file": "engine/ui/src/multiplayer_dialogs.cpp",
+          "changes": "73 ++++---"
+        },
+        {
+          "file": "engine/ui/src/ui_font.cpp",
+          "changes": "806 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/ui/src/ui_widgets.cpp",
+          "changes": "450 +++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/ui/src/vgui_options_menus.cpp",
+          "changes": "1062 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------------------------------"
+        },
+        {
+          "file": "platform/desktop/main_macos.mm",
+          "changes": "29 ++-"
+        },
+        {
+          "file": "platform/desktop/platform_win32.cpp",
+          "changes": "24 +++"
+        },
+        {
+          "file": "platform/desktop/platform_x11.cpp",
+          "changes": "44 +++-"
+        },
+        {
+          "file": "shaders/ui/hud_2d.frag",
+          "changes": "11 +-"
+        },
+        {
+          "file": "tests/test_multiplayer_ui_v09.cpp",
+          "changes": "6 +-"
+        },
+        {
+          "file": "tests/test_v01101_hud_vgui.cpp",
+          "changes": "159 +++++++++++++++"
+        }
+      ]
+    },
     {
       "tag": "v0.11.0.1",
       "date": "2026-12-21",
