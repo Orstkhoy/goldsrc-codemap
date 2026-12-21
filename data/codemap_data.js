@@ -1,11 +1,11 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-21 01:25 UTC",
-  "head_sha": "29e74f5",
-  "latest_tag": "v0.11.0",
+  "generated_at": "2026-12-21 01:28 UTC",
+  "head_sha": "245d4cb",
+  "latest_tag": "v0.11.0.1",
   "totals": {
     "files": 310,
-    "lines": 152266,
+    "lines": 152282,
     "modules": 21,
     "symbols": 2858
   },
@@ -333,7 +333,7 @@ window.CODEMAP_DATA = {
       "id": "engine/world",
       "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
       "layer": "Gameplay",
-      "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
+      "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles, world_sim_pushables), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
       "file_count": 29,
       "total_lines": 21486,
       "files": [
@@ -433,7 +433,7 @@ window.CODEMAP_DATA = {
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
       "file_count": 19,
-      "total_lines": 13146,
+      "total_lines": 13153,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
@@ -520,7 +520,7 @@ window.CODEMAP_DATA = {
       "id": "engine/ui",
       "title": "HUD Renderer & VGUI2 Menus/Dialogs",
       "layer": "UI",
-      "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs, vgui_options_menus) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
+      "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_hl1_weapons, hud_menus, multiplayer_dialogs, vgui_options_menus, rt_options_model) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
       "file_count": 12,
       "total_lines": 7218,
       "files": [
@@ -625,7 +625,7 @@ window.CODEMAP_DATA = {
       "layer": "Networking",
       "summary": "Authoritative UDP NetServer (server, server_gameplay) and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
       "file_count": 17,
-      "total_lines": 6659,
+      "total_lines": 6652,
       "files": [
         "engine/net/include/gsr/net/bitbuf.hpp",
         "engine/net/include/gsr/net/client.hpp",
@@ -858,7 +858,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1669,
+      "total_lines": 1684,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -877,7 +877,7 @@ window.CODEMAP_DATA = {
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
       "file_count": 11,
-      "total_lines": 742,
+      "total_lines": 743,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -1050,7 +1050,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 419,
+      "lines": 434,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1212,7 +1212,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 68,
+      "lines": 69,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -6643,7 +6643,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/net/src/client.cpp",
       "module": "engine/net",
-      "lines": 1217,
+      "lines": 1210,
       "ext": ".cpp",
       "symbol_count": 41,
       "symbols": [
@@ -6741,155 +6741,155 @@ window.CODEMAP_DATA = {
           "name": "NetClient::send_user_cmd",
           "line": 249,
           "doc": "",
-          "span": 58
+          "span": 54
         },
         {
           "name": "NetClient::handle_oob",
-          "line": 307,
+          "line": 303,
           "doc": "",
           "span": 68
         },
         {
           "name": "NetClient::handle_payload",
-          "line": 375,
+          "line": 371,
           "doc": "",
           "span": 320
         },
         {
           "name": "NetClient::update_bandwidth_stats",
-          "line": 695,
+          "line": 691,
           "doc": "",
           "span": 23
         },
         {
           "name": "NetClient::net_graph_stats",
-          "line": 718,
+          "line": 714,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetClient::poll",
-          "line": 734,
+          "line": 730,
           "doc": "",
-          "span": 52
+          "span": 49
         },
         {
           "name": "NetClient::reconcile_local_player",
-          "line": 786,
+          "line": 779,
           "doc": "",
           "span": 87
         },
         {
           "name": "NetClient::sample_reconcile_offset_goldsrc",
-          "line": 873,
+          "line": 866,
           "doc": "",
           "span": 17
         },
         {
           "name": "NetClient::sample_remote_players",
-          "line": 890,
+          "line": 883,
           "doc": "",
           "span": 118
         },
         {
           "name": "NetClient::active_players",
-          "line": 1008,
+          "line": 1001,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetClient::local_player_state",
-          "line": 1024,
+          "line": 1017,
           "doc": "",
           "span": 5
         },
         {
           "name": "NetClient::take_chat_events",
-          "line": 1029,
+          "line": 1022,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_kill_events",
-          "line": 1035,
+          "line": 1028,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_weapon_fire_events",
-          "line": 1041,
+          "line": 1034,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_world_entity_states",
-          "line": 1047,
+          "line": 1040,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetClient::take_map_change_event",
-          "line": 1055,
+          "line": 1048,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_hit_confirm_events",
-          "line": 1061,
+          "line": 1054,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_projectile_events",
-          "line": 1067,
+          "line": 1060,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_npc_states",
-          "line": 1073,
+          "line": 1066,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetClient::take_rcon_replies",
-          "line": 1081,
+          "line": 1074,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::consume_voice_packets",
-          "line": 1087,
+          "line": 1080,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::active_voice_speakers",
-          "line": 1093,
+          "line": 1086,
           "doc": "",
           "span": 18
         },
         {
           "name": "LanScanner::start_scan",
-          "line": 1111,
+          "line": 1104,
           "doc": "=============================================================================",
           "span": 16
         },
         {
           "name": "LanScanner::query_a2s_info",
-          "line": 1127,
+          "line": 1120,
           "doc": "",
           "span": 13
         },
         {
           "name": "LanScanner::poll",
-          "line": 1140,
+          "line": 1133,
           "doc": "",
           "span": 73
         },
         {
           "name": "LanScanner::stop",
-          "line": 1213,
+          "line": 1206,
           "doc": "",
           "span": 5
         }
@@ -21060,15 +21060,15 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_hl1_dm_track4.cpp",
       "module": "tests",
-      "lines": 194,
+      "lines": 201,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "run_track4_tests",
-          "line": 3,
+          "line": 6,
           "doc": "",
-          "span": 192
+          "span": 196
         }
       ],
       "deps": []
@@ -21713,6 +21713,44 @@ window.CODEMAP_DATA = {
   ],
   "traces": [
     {
+      "id": "v01101-bots-hud-hazard",
+      "title": "1:1 Bot PlayerMove Physics, VGUI2 Graphics API Switcher, Original HL1 Crosshairs & 640hud Weapon UI, Vanilla Shift & Hazard Course Fixes",
+      "category": "Gameplay, HUD & Physics Parity (v0.11.0.1)",
+      "summary": "Complete bot physics migration onto physics::PlayerMove (#77), in-game VGUI2 RHI backend switcher + config persistence (#79), authentic crosshairs.spr reticles (#80), 640hud1..7.spr 5-bucket weapon UI (#81), pre-suit HEV gate (#62), vanilla HL1 Always-Run + cl_hl1_shift_mode & sv_allow_sprint (#82), func_pushable +use pulling/sweep (#63), and t0a0d elevator button fixes (#64).",
+      "steps": [
+        {
+          "file": "engine/world/src/cs_match_bot_physics.cpp",
+          "symbol": "CsMatchSystem::step_bot_player_move",
+          "role": "Steps CS 1.6 and HL1 DM bots directly through physics::PlayerMove for 1:1 gravity, Hull-1/Hull-3 crouch transitions, 18u step-up, ladders, and water."
+        },
+        {
+          "file": "engine/ui/src/vgui_options_menus.cpp",
+          "symbol": "draw_options_dialog",
+          "role": "Exposes GRAPHICS API (RHI) (Auto/DX12/Vulkan/Metal) in OPTIONS -> VIDEO and SHIFT KEY MODE (cl_hl1_shift_mode 0/1/2) in OPTIONS -> MOUSE."
+        },
+        {
+          "file": "engine/ui/src/hud_hl1_weapons.cpp",
+          "symbol": "draw_hl1_original_weapon_buckets",
+          "role": "Renders authentic Half-Life 640hud1..7.spr 5-bucket headers, collapsed bucket0 pips, weapon/weapon_s silhouettes, additive selection frames, and reserve ammo bars."
+        },
+        {
+          "file": "engine/ui/src/hud_goldsrc.cpp",
+          "symbol": "GoldSrcHudAssets::load_weapon_txt_hud_sprites",
+          "role": "Parses sprites/weapon_*.txt and sprites/hud.txt crosshair entries (crosshairs.spr) and suppresses reticles on melee/throwables/empty hands."
+        },
+        {
+          "file": "engine/world/src/world_sim_pushables.cpp",
+          "symbol": "WorldSimulation::resolve_player_pushable_separation",
+          "role": "Implements CPushable::Use (+use crate pulling within 64u) and swept solid AABB hull separation against static BSP, dynamic brushes, and the player."
+        },
+        {
+          "file": "engine/world/src/world_sim_triggers.cpp",
+          "symbol": "WorldSimulation::interact_use",
+          "role": "Prioritizes aimed buttons over passive/hologram monster_generic guides, adds inflated look-ray AABB intersection for recessed buttons, and carries parented elevator buttons."
+        }
+      ]
+    },
+    {
       "id": "v0105-bot-pip-ballistics-physics-net",
       "title": "Live PiP Bot Camera, Posed OBB Hitboxes, Puppeteer, Shot-Time Ballistics, Bot Physics & Net Bot Replication",
       "category": "Smart Bots & Debugger (v0.10.5)",
@@ -22207,20 +22245,41 @@ window.CODEMAP_DATA = {
   ],
   "releases": [
     {
-      "tag": "main @ 29e74f5",
+      "tag": "v0.11.0.1",
       "date": "2026-12-21",
-      "title": "Unreleased main Work (3 commits ahead of v0.11.0)",
+      "title": "GoldSrc Reborn v0.11.0.1 \u2014 Bot PlayerMove Physics, In-Game RHI Switcher, Authentic HL1 Crosshairs & 640hud Weapon UI, Vanilla Shift Mode & Hazard Course Fixes",
       "prev_tag": "v0.11.0",
-      "summary": "42 files changed, 1896 insertions(+), 166 deletions(-)",
+      "summary": "55 files changed, 1972 insertions(+), 226 deletions(-)",
       "commits": [
+        "245d4cb chore(release): GoldSrc Reborn v0.11.0.1 (Android versionCode 57) (#88)",
         "29e74f5 feat(hl1,world): vanilla HL1 Shift switch & server setting, func_pushable +use pulling/sweep, and t0a0d elevator button fix (Fixes #82, #63, #64) (#87)",
         "33e5bb9 feat(hud,vgui): VGUI2 Graphics API switcher, original HL1 crosshairs & 640hud weapon UI, and HEV HUD gate (Fixes #79, #80, #81, #62) (#86)",
         "53068d5 fix(bots): rework bot movement & hull physics 1:1 onto PlayerMove (Fixes #77) (#85)"
       ],
       "touched_files": [
         {
+          "file": ".github/workflows/release.yml",
+          "changes": "4 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "15 +++++"
+        },
+        {
           "file": "CMakeLists.txt",
-          "changes": "3 +"
+          "changes": "5 +-"
+        },
+        {
+          "file": "README.md",
+          "changes": "36 +++++-----"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "34 +++++-----"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "1 +"
         },
         {
           "file": "engine/net/include/gsr/net/protocol.hpp",
@@ -22232,7 +22291,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/net/src/client.cpp",
-          "changes": "4 +-"
+          "changes": "11 +--"
         },
         {
           "file": "engine/net/src/server.cpp",
@@ -22247,6 +22306,10 @@ window.CODEMAP_DATA = {
           "changes": "11 ++-"
         },
         {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "6 +-"
+        },
+        {
           "file": "engine/runtime/src/dialog_controller.cpp",
           "changes": "3 +"
         },
@@ -22257,6 +22320,10 @@ window.CODEMAP_DATA = {
         {
           "file": "engine/runtime/src/engine_commands.cpp",
           "changes": "4 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_ffi.cpp",
+          "changes": "2 +-"
         },
         {
           "file": "engine/runtime/src/engine_frame.cpp",
@@ -22280,7 +22347,7 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
-          "changes": "4 ++"
+          "changes": "6 +-"
         },
         {
           "file": "engine/ui/include/gsr/ui/multiplayer_dialogs.hpp",
@@ -22289,94 +22356,6 @@ window.CODEMAP_DATA = {
         {
           "file": "engine/ui/include/gsr/ui/vgui_options_menus.hpp",
           "changes": "4 ++"
-        },
-        {
-          "file": "engine/ui/src/hud_goldsrc.cpp",
-          "changes": "45 ++++++++-----"
-        },
-        {
-          "file": "engine/ui/src/hud_hl1_weapons.cpp",
-          "changes": "364 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/ui/src/multiplayer_dialogs.cpp",
-          "changes": "5 ++"
-        },
-        {
-          "file": "engine/ui/src/vgui_options_menus.cpp",
-          "changes": "17 ++++-"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "9 +++"
-        },
-        {
-          "file": "engine/world/include/gsr/world/world_simulation.hpp",
-          "changes": "15 +++++"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_combat.cpp",
-          "changes": "33 ++++++++-"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_locomotion.cpp",
-          "changes": "100 ++++++++++++++++++++++++----"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_physics.cpp",
-          "changes": "72 +++++++++++++++++++-"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_puppeteer.cpp",
-          "changes": "24 +++++--"
-        },
-        {
-          "file": "engine/world/src/cs_match_bots.cpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "engine/world/src/world_sim_load.cpp",
-          "changes": "29 ++++++++"
-        },
-        {
-          "file": "engine/world/src/world_sim_pushables.cpp",
-          "changes": "361 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/src/world_sim_triggers.cpp",
-          "changes": "6 +-"
-        },
-        {
-          "file": "engine/world/src/world_simulation.cpp",
-          "changes": "213 +++++++++++++++++++++++++++++++---------------------------"
-        },
-        {
-          "file": "platform/desktop/main_macos.mm",
-          "changes": "2 +-"
-        },
-        {
-          "file": "platform/desktop/platform_win32.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "platform/desktop/platform_x11.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "platform/windows/launcher/src/sdks.rs",
-          "changes": "2 +"
-        },
-        {
-          "file": "tests/test_ai_bots_physics.cpp",
-          "changes": "79 ++++++++++++++++++++++"
-        },
-        {
-          "file": "tests/test_harness.hpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "tests/test_main.cpp",
-          "changes": "1 +"
         }
       ]
     },
@@ -24308,10 +24287,24 @@ window.CODEMAP_DATA = {
       "tag": "v0.9.5",
       "date": "2026-12-13",
       "title": "GoldSrc Reborn v0.9.5",
-      "prev_tag": "v0.9.4",
+      "prev_tag": "",
       "summary": "18 files changed, 1002 insertions(+), 157 deletions(-)",
       "commits": [
-        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes"
+        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes",
+        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
+        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
+        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
+        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
+        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
+        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
+        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
+        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
+        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
+        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
+        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
+        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
+        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
+        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement"
       ],
       "touched_files": [
         {
@@ -24385,88 +24378,6 @@ window.CODEMAP_DATA = {
         {
           "file": "tests/core_tests.cpp",
           "changes": "126 +++++++++++++++++++++++++++++++++++-"
-        }
-      ]
-    },
-    {
-      "tag": "v0.9.4",
-      "date": "2026-12-13",
-      "title": "GoldSrc Reborn v0.9.4 \u2014 Major CS 1.6 & HL1 QA Bugfix Pass",
-      "prev_tag": "",
-      "summary": "14 files changed, 469 insertions(+), 68 deletions(-)",
-      "commits": [
-        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
-        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
-        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
-        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
-        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
-        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
-        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
-        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
-        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
-        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
-        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI",
-        "1147f3a v0.8.20: Animated CS 1.6 bot models, NavGraph A* tactical AI, live graphics settings & desktop fullscreen",
-        "1231932 v0.8.19: Full-codebase audit fixes across CS bots/C4/hostages/economy, radar/HUD, Vulkan/shaders/formats, physics/HL1, netcode/voice/audio, desktop/Android & compat",
-        "d959aa3 v0.8.18: Playtest bugfixes \u2014 right-handed viewmodels, lethal C4 & real w_*.mdl models, 3D explosions, edge-triggered jump, team-change death & buyzone enforcement",
-        "f432893 Fix Win32 win_mic scope and Android state_mutex voice queue for v0.8.17"
-      ],
-      "touched_files": [
-        {
-          "file": "CMakeLists.txt",
-          "changes": "2 +-"
-        },
-        {
-          "file": "README.md",
-          "changes": "26 +++++++++----"
-        },
-        {
-          "file": "docs/ROADMAP.md",
-          "changes": "6 +++"
-        },
-        {
-          "file": "engine/formats/include/gsr/formats/mdl10.hpp",
-          "changes": "2 +"
-        },
-        {
-          "file": "engine/formats/src/mdl10.cpp",
-          "changes": "21 ++++++++---"
-        },
-        {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "3 ++"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "205 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------"
-        },
-        {
-          "file": "engine/ui/src/hud_renderer.cpp",
-          "changes": "5 +--"
-        },
-        {
-          "file": "engine/world/include/gsr/world/world_simulation.hpp",
-          "changes": "4 ++"
-        },
-        {
-          "file": "engine/world/src/world_simulation.cpp",
-          "changes": "134 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++--------"
-        },
-        {
-          "file": "platform/android/app/build.gradle.kts",
-          "changes": "4 +-"
-        },
-        {
-          "file": "platform/desktop/main.cpp",
-          "changes": "43 ++++++++++++---------"
-        },
-        {
-          "file": "platform/desktop/main_macos.mm",
-          "changes": "2 +-"
-        },
-        {
-          "file": "tests/core_tests.cpp",
-          "changes": "80 ++++++++++++++++++++++++++++++++++++++-"
         }
       ]
     }
