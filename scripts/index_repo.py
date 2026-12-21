@@ -37,7 +37,7 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/world": {
         "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
-        "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
+        "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles, world_sim_pushables), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
         "layer": "Gameplay",
     },
     "engine/ai": {
@@ -62,7 +62,7 @@ MODULE_DESCRIPTIONS = {
     },
     "engine/ui": {
         "title": "HUD Renderer & VGUI2 Menus/Dialogs",
-        "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_menus, multiplayer_dialogs, vgui_options_menus) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
+        "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_hl1_weapons, hud_menus, multiplayer_dialogs, vgui_options_menus, rt_options_model) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
         "layer": "UI",
     },
     "engine/audio": {
@@ -151,6 +151,20 @@ DEFAULT_CMAKE_LAYERS = [
 ]
 
 FEATURE_TRACES = [
+    {
+        "id": "v01101-bots-hud-hazard",
+        "title": "1:1 Bot PlayerMove Physics, VGUI2 Graphics API Switcher, Original HL1 Crosshairs & 640hud Weapon UI, Vanilla Shift & Hazard Course Fixes",
+        "category": "Gameplay, HUD & Physics Parity (v0.11.0.1)",
+        "summary": "Complete bot physics migration onto physics::PlayerMove (#77), in-game VGUI2 RHI backend switcher + config persistence (#79), authentic crosshairs.spr reticles (#80), 640hud1..7.spr 5-bucket weapon UI (#81), pre-suit HEV gate (#62), vanilla HL1 Always-Run + cl_hl1_shift_mode & sv_allow_sprint (#82), func_pushable +use pulling/sweep (#63), and t0a0d elevator button fixes (#64).",
+        "steps": [
+            {"file": "engine/world/src/cs_match_bot_physics.cpp", "symbol": "CsMatchSystem::step_bot_player_move", "role": "Steps CS 1.6 and HL1 DM bots directly through physics::PlayerMove for 1:1 gravity, Hull-1/Hull-3 crouch transitions, 18u step-up, ladders, and water."},
+            {"file": "engine/ui/src/vgui_options_menus.cpp", "symbol": "draw_options_dialog", "role": "Exposes GRAPHICS API (RHI) (Auto/DX12/Vulkan/Metal) in OPTIONS -> VIDEO and SHIFT KEY MODE (cl_hl1_shift_mode 0/1/2) in OPTIONS -> MOUSE."},
+            {"file": "engine/ui/src/hud_hl1_weapons.cpp", "symbol": "draw_hl1_original_weapon_buckets", "role": "Renders authentic Half-Life 640hud1..7.spr 5-bucket headers, collapsed bucket0 pips, weapon/weapon_s silhouettes, additive selection frames, and reserve ammo bars."},
+            {"file": "engine/ui/src/hud_goldsrc.cpp", "symbol": "GoldSrcHudAssets::load_weapon_txt_hud_sprites", "role": "Parses sprites/weapon_*.txt and sprites/hud.txt crosshair entries (crosshairs.spr) and suppresses reticles on melee/throwables/empty hands."},
+            {"file": "engine/world/src/world_sim_pushables.cpp", "symbol": "WorldSimulation::resolve_player_pushable_separation", "role": "Implements CPushable::Use (+use crate pulling within 64u) and swept solid AABB hull separation against static BSP, dynamic brushes, and the player."},
+            {"file": "engine/world/src/world_sim_triggers.cpp", "symbol": "WorldSimulation::interact_use", "role": "Prioritizes aimed buttons over passive/hologram monster_generic guides, adds inflated look-ray AABB intersection for recessed buttons, and carries parented elevator buttons."},
+        ],
+    },
     {
         "id": "v0105-bot-pip-ballistics-physics-net",
         "title": "Live PiP Bot Camera, Posed OBB Hitboxes, Puppeteer, Shot-Time Ballistics, Bot Physics & Net Bot Replication",
