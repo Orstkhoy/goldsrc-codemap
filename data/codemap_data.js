@@ -1,13 +1,13 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-21 23:42 UTC",
-  "head_sha": "a43a9e3",
-  "latest_tag": "v0.11.2",
+  "generated_at": "2026-12-22 04:43 UTC",
+  "head_sha": "7c30203",
+  "latest_tag": "v0.11.3",
   "totals": {
-    "files": 319,
-    "lines": 156467,
+    "files": 330,
+    "lines": 160903,
     "modules": 21,
-    "symbols": 2934
+    "symbols": 3050
   },
   "cmake_graph": {
     "layers": [
@@ -272,8 +272,8 @@ window.CODEMAP_DATA = {
       "title": "Render Hardware Interface (RHI)",
       "layer": "Graphics",
       "summary": "Strictly isolated multi-backend GPU abstraction split into cohesive device, pipeline, resource, upload, and frame-recording modules across Vulkan (volk), DirectX 12, Apple Metal (ARC), and headless Null.",
-      "file_count": 45,
-      "total_lines": 27353,
+      "file_count": 46,
+      "total_lines": 28856,
       "files": [
         "engine/rhi/include/gsr/rhi/rhi_command_list.hpp",
         "engine/rhi/include/gsr/rhi/rhi_device.hpp",
@@ -318,6 +318,7 @@ window.CODEMAP_DATA = {
         "engine/rhi/src/vulkan/vk_rt_buffers.cpp",
         "engine/rhi/src/vulkan/vk_rt_context.hpp",
         "engine/rhi/src/vulkan/vk_rt_gbuffer.cpp",
+        "engine/rhi/src/vulkan/vk_rt_gbuffer_pass.cpp",
         "engine/rhi/src/vulkan/vk_rt_pipelines.cpp",
         "engine/rhi/src/vulkan/vk_scene_uploads.cpp"
       ],
@@ -435,7 +436,7 @@ window.CODEMAP_DATA = {
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
       "file_count": 20,
-      "total_lines": 13803,
+      "total_lines": 13960,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
@@ -560,14 +561,20 @@ window.CODEMAP_DATA = {
       "title": "GPU Shaders (GLSL 450 -> SPIR-V)",
       "layer": "Graphics",
       "summary": "GLSL 450 vertex and fragment shaders compiled to embedded SPIR-V headers (with matching HLSL/MSL pipelines in engine/rhi) for opaque/alpha-test/translucent BSP, skybox, sprites, and 2D HUD.",
-      "file_count": 22,
-      "total_lines": 7174,
+      "file_count": 28,
+      "total_lines": 7762,
       "files": [
         "shaders/README.md",
         "shaders/rt/rt_canary.comp",
         "shaders/rt/rt_canary.hlsl",
         "shaders/rt/rt_composite_debug.comp",
         "shaders/rt/rt_composite_debug.hlsl",
+        "shaders/rt/rt_gbuffer_alphatest.frag",
+        "shaders/rt/rt_gbuffer_finalize.frag",
+        "shaders/rt/rt_gbuffer_finalize.vert",
+        "shaders/rt/rt_gbuffer_skybox.frag",
+        "shaders/rt/rt_gbuffer_trans.frag",
+        "shaders/rt/rt_gbuffer_world.frag",
         "shaders/rt/rt_lighting.comp",
         "shaders/rt/rt_lighting.hlsl",
         "shaders/rt/rt_svgf_atrous.comp",
@@ -587,6 +594,43 @@ window.CODEMAP_DATA = {
         "shaders/world/sprite.vert"
       ],
       "depends_on": [],
+      "used_by": []
+    },
+    {
+      "id": "platform/android",
+      "title": "Android Jetpack Compose Launcher & Touch Controls",
+      "layer": "Platform",
+      "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan pre-rotated surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
+      "file_count": 21,
+      "total_lines": 7572,
+      "files": [
+        "platform/android/build.gradle.kts",
+        "platform/android/gradle.properties",
+        "platform/android/settings.gradle.kts",
+        "platform/android/app/build.gradle.kts",
+        "platform/android/app/src/main/AndroidManifest.xml",
+        "platform/android/app/src/main/cpp/android_bridge_helpers.hpp",
+        "platform/android/app/src/main/cpp/android_main.cpp",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/MainActivity.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/audio/VoiceCaptureManager.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/Models.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/PreferencesRepository.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/SafRepository.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/input/GamepadHandler.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/input/GyroAimManager.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/ingame/GameHostScreen.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherHub.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherSettingsTabs.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/theme/GoldSrcTheme.kt",
+        "platform/android/app/src/main/java/com/goldsrcreborn/app/viewmodel/LauncherViewModel.kt",
+        "platform/android/app/src/main/res/values/themes.xml",
+        "platform/android/app/src/main/res/values-v28/themes.xml"
+      ],
+      "depends_on": [
+        "engine/core",
+        "engine/formats",
+        "engine/runtime"
+      ],
       "used_by": []
     },
     {
@@ -690,39 +734,6 @@ window.CODEMAP_DATA = {
       "used_by": []
     },
     {
-      "id": "platform/android",
-      "title": "Android Jetpack Compose Launcher & Touch Controls",
-      "layer": "Platform",
-      "summary": "Kotlin + Jetpack Compose Material 3 launcher, Coroutine SAF scanning, ViewModel state, Vulkan pre-rotated surface lifecycle, Touch Layout Editor, and Gamepad/Voice PTT targeting arm64-v8a.",
-      "file_count": 17,
-      "total_lines": 5681,
-      "files": [
-        "platform/android/build.gradle.kts",
-        "platform/android/gradle.properties",
-        "platform/android/settings.gradle.kts",
-        "platform/android/app/build.gradle.kts",
-        "platform/android/app/src/main/AndroidManifest.xml",
-        "platform/android/app/src/main/cpp/android_main.cpp",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/MainActivity.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/audio/VoiceCaptureManager.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/Models.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/PreferencesRepository.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/data/SafRepository.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/input/GamepadHandler.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/ingame/GameHostScreen.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherHub.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/theme/GoldSrcTheme.kt",
-        "platform/android/app/src/main/java/com/goldsrcreborn/app/viewmodel/LauncherViewModel.kt",
-        "platform/android/app/src/main/res/values/themes.xml"
-      ],
-      "depends_on": [
-        "engine/core",
-        "engine/formats",
-        "engine/runtime"
-      ],
-      "used_by": []
-    },
-    {
       "id": "platform/windows",
       "title": "Windows Rust Launcher (eframe + Direct FFI)",
       "layer": "Platform",
@@ -794,7 +805,7 @@ window.CODEMAP_DATA = {
       "layer": "Audio",
       "summary": "Entity-tracked CHAN_* mixer (AAudio / WinMM / CoreAudio AudioQueue / ALSA / Null), 29-preset Schroeder-Moorer room_type reverb + underwater LPF (audio_dsp), PCM/MS-ADPCM/IMA-ADPCM WAV decoder, and cross-platform/portable MP3 music bus (mp3_decode).",
       "file_count": 7,
-      "total_lines": 3349,
+      "total_lines": 3617,
       "files": [
         "engine/audio/include/gsr/audio/audio_dsp.hpp",
         "engine/audio/include/gsr/audio/audio_engine.hpp",
@@ -867,7 +878,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1722,
+      "total_lines": 1745,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -886,7 +897,7 @@ window.CODEMAP_DATA = {
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
       "file_count": 11,
-      "total_lines": 744,
+      "total_lines": 750,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -998,6 +1009,12 @@ window.CODEMAP_DATA = {
       "symbol_count": 2
     },
     {
+      "path": "engine/rhi/src/vulkan/vk_rt_gbuffer_pass.cpp",
+      "module": "engine/rhi",
+      "lines": 1307,
+      "symbol_count": 5
+    },
+    {
       "path": "platform/windows/launcher/src/ai_studio.rs",
       "module": "platform/windows",
       "lines": 1305,
@@ -1038,12 +1055,6 @@ window.CODEMAP_DATA = {
       "module": "platform/desktop",
       "lines": 1274,
       "symbol_count": 21
-    },
-    {
-      "path": "engine/runtime/src/engine_world_load.cpp",
-      "module": "engine/runtime",
-      "lines": 1257,
-      "symbol_count": 8
     }
   ],
   "files": [
@@ -1059,7 +1070,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 465,
+      "lines": 479,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1068,7 +1079,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 760,
+      "lines": 768,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -1095,7 +1106,7 @@ window.CODEMAP_DATA = {
     {
       "path": "README.md",
       "module": "(root)",
-      "lines": 250,
+      "lines": 251,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1221,7 +1232,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 70,
+      "lines": 76,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -2971,75 +2982,87 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/audio/src/mp3_decode.cpp",
       "module": "engine/audio",
-      "lines": 661,
+      "lines": 929,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 13,
       "symbols": [
         {
           "name": "parse_mpeg_header",
-          "line": 62,
+          "line": 70,
           "doc": "",
           "span": 51
         },
         {
           "name": "skip_leading_id3v2",
-          "line": 113,
+          "line": 121,
           "doc": "",
           "span": 22
         },
         {
           "name": "is_xing_or_info_vbr_header_frame",
-          "line": 135,
+          "line": 143,
           "doc": "",
           "span": 25
         },
         {
           "name": "mac_audio_read_proc",
-          "line": 160,
+          "line": 168,
           "doc": "",
           "span": 25
         },
         {
           "name": "mac_audio_size_proc",
-          "line": 185,
+          "line": 193,
           "doc": "",
           "span": 5
         },
         {
           "name": "try_decode_mp3_platform",
-          "line": 190,
+          "line": 198,
           "doc": "",
           "span": 68
         },
         {
           "name": "try_decode_mp3_platform",
-          "line": 258,
+          "line": 266,
           "doc": "",
           "span": 102
         },
         {
           "name": "try_decode_mp3_platform",
-          "line": 360,
+          "line": 368,
           "doc": "",
           "span": 96
         },
         {
           "name": "read_bits",
-          "line": 456,
+          "line": 464,
           "doc": "",
           "span": 19
         },
         {
           "name": "decode_mp3_portable_fallback",
-          "line": 475,
+          "line": 483,
           "doc": "subband samples or Layer II/III granule `global_gain` envelopes cleanly to exact-length PCM16.",
           "span": 129
         },
         {
-          "name": "decode_mp3",
-          "line": 604,
+          "name": "create_seekable_mp3_fd_android",
+          "line": 612,
           "doc": "",
-          "span": 58
+          "span": 31
+        },
+        {
+          "name": "try_decode_mp3_android_ndk",
+          "line": 643,
+          "doc": "",
+          "span": 225
+        },
+        {
+          "name": "decode_mp3",
+          "line": 868,
+          "doc": "",
+          "span": 62
         }
       ],
       "deps": [
@@ -8315,193 +8338,193 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/rhi_factory.cpp",
       "module": "engine/rhi",
-      "lines": 724,
+      "lines": 751,
       "ext": ".cpp",
       "symbol_count": 31,
       "symbols": [
         {
           "name": "normalize_enum_token",
-          "line": 24,
+          "line": 35,
           "doc": "",
           "span": 21
         },
         {
           "name": "is_vulkan_compiled_in",
-          "line": 45,
+          "line": 56,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_dx12_compiled_in",
-          "line": 53,
+          "line": 64,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_metal_compiled_in",
-          "line": 61,
+          "line": 72,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_vk_rt_shaders_compiled_in",
-          "line": 69,
+          "line": 80,
           "doc": "",
           "span": 8
         },
         {
           "name": "is_dxil_rt_shaders_compiled_in",
-          "line": 77,
+          "line": 88,
           "doc": "",
           "span": 8
         },
         {
           "name": "validate_embedded_rt_canary_shaders",
-          "line": 85,
+          "line": 96,
           "doc": "",
-          "span": 23
+          "span": 39
         },
         {
           "name": "parse_rt_denoiser_backend",
-          "line": 108,
+          "line": 135,
           "doc": "",
           "span": 13
         },
         {
           "name": "parse_upscaler_backend",
-          "line": 121,
+          "line": 148,
           "doc": "",
           "span": 9
         },
         {
           "name": "parse_upscaler_quality",
-          "line": 130,
+          "line": 157,
           "doc": "",
           "span": 11
         },
         {
           "name": "parse_frame_gen_mode",
-          "line": 141,
+          "line": 168,
           "doc": "",
           "span": 8
         },
         {
           "name": "parse_low_latency_mode",
-          "line": 149,
+          "line": 176,
           "doc": "",
           "span": 7
         },
         {
           "name": "resolve_effective_rt_denoiser",
-          "line": 156,
+          "line": 183,
           "doc": "",
           "span": 25
         },
         {
           "name": "resolve_effective_upscaler",
-          "line": 181,
+          "line": 208,
           "doc": "",
           "span": 21
         },
         {
           "name": "resolve_effective_frame_gen",
-          "line": 202,
+          "line": 229,
           "doc": "",
           "span": 19
         },
         {
           "name": "compute_upscaler_render_extent",
-          "line": 221,
+          "line": 248,
           "doc": "",
           "span": 23
         },
         {
           "name": "compute_upscaler_mip_bias",
-          "line": 244,
+          "line": 271,
           "doc": "",
           "span": 8
         },
         {
           "name": "compute_jitter_phase_count",
-          "line": 252,
+          "line": 279,
           "doc": "",
           "span": 9
         },
         {
           "name": "halton_sequence",
-          "line": 261,
+          "line": 288,
           "doc": "",
           "span": 16
         },
         {
           "name": "halton_jitter_pixels",
-          "line": 277,
+          "line": 304,
           "doc": "",
           "span": 9
         },
         {
           "name": "build_ray_tracing_status",
-          "line": 286,
+          "line": 313,
           "doc": "",
           "span": 40
         },
         {
           "name": "create_device",
-          "line": 326,
+          "line": 353,
           "doc": "",
           "span": 58
         },
         {
           "name": "sort_translucent_back_to_front",
-          "line": 384,
+          "line": 411,
           "doc": "",
           "span": 36
         },
         {
           "name": "build_scene_fx_uniforms",
-          "line": 420,
+          "line": 447,
           "doc": "",
           "span": 48
         },
         {
           "name": "pack_studio_ambient_rgb",
-          "line": 468,
+          "line": 495,
           "doc": "",
           "span": 7
         },
         {
           "name": "unpack_studio_ambient_rgb",
-          "line": 475,
+          "line": 502,
           "doc": "",
           "span": 12
         },
         {
           "name": "evaluate_goldsrc_renderfx_alpha",
-          "line": 487,
+          "line": 514,
           "doc": "",
           "span": 61
         },
         {
           "name": "compute_camera_up_with_roll",
-          "line": 548,
+          "line": 575,
           "doc": "",
           "span": 26
         },
         {
           "name": "build_procedural_decal_atlas_rgba8",
-          "line": 574,
+          "line": 601,
           "doc": "",
           "span": 110
         },
         {
           "name": "load_pipeline_cache_bytes",
-          "line": 684,
+          "line": 711,
           "doc": "",
           "span": 14
         },
         {
           "name": "save_pipeline_cache_bytes",
-          "line": 698,
+          "line": 725,
           "doc": "",
           "span": 27
         }
@@ -11207,151 +11230,157 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_device.cpp",
       "module": "engine/rhi",
-      "lines": 868,
+      "lines": 893,
       "ext": ".cpp",
-      "symbol_count": 24,
+      "symbol_count": 25,
       "symbols": [
         {
           "name": "VulkanDevice::~VulkanDevice",
           "line": 14,
           "doc": "",
-          "span": 31
+          "span": 32
         },
         {
           "name": "VulkanDevice::initialize_presentation",
-          "line": 45,
+          "line": 46,
           "doc": "",
           "span": 25
         },
         {
           "name": "VulkanDevice::set_vsync",
-          "line": 70,
+          "line": 71,
           "doc": "",
           "span": 8
         },
         {
           "name": "VulkanDevice::set_texture_filter",
-          "line": 78,
+          "line": 79,
           "doc": "",
           "span": 86
         },
         {
           "name": "VulkanDevice::initialize_ray_tracing_and_upscalers",
-          "line": 164,
+          "line": 165,
           "doc": "",
           "span": 51
         },
         {
           "name": "VulkanDevice::ensure_rt_compute_pipelines",
-          "line": 215,
+          "line": 216,
           "doc": "",
           "span": 33
         },
         {
           "name": "VulkanDevice::sync_pending_rt_vertices",
-          "line": 248,
+          "line": 249,
           "doc": "",
           "span": 14
         },
         {
           "name": "VulkanDevice::resize",
-          "line": 262,
+          "line": 263,
           "doc": "",
-          "span": 19
+          "span": 20
         },
         {
           "name": "VulkanDevice::set_neural_render_config",
-          "line": 281,
+          "line": 283,
           "doc": "",
           "span": 15
         },
         {
           "name": "VulkanDevice::neural_render_status",
-          "line": 296,
+          "line": 298,
           "doc": "",
           "span": 7
         },
         {
           "name": "VulkanDevice::set_ray_tracing_config",
-          "line": 303,
+          "line": 305,
           "doc": "",
-          "span": 31
+          "span": 32
+        },
+        {
+          "name": "VulkanDevice::resolve_rt_render_extent",
+          "line": 337,
+          "doc": "",
+          "span": 12
         },
         {
           "name": "VulkanDevice::ray_tracing_status",
-          "line": 334,
+          "line": 349,
           "doc": "",
-          "span": 16
+          "span": 21
         },
         {
           "name": "VulkanDevice::upload_rt_world_scene",
-          "line": 350,
+          "line": 370,
           "doc": "",
           "span": 9
         },
         {
           "name": "VulkanDevice::update_rt_frame_motion",
-          "line": 359,
+          "line": 379,
           "doc": "",
           "span": 8
         },
         {
           "name": "VulkanDevice::rt_scene_stats",
-          "line": 367,
+          "line": 387,
           "doc": "",
           "span": 4
         },
         {
           "name": "VulkanDevice::request_temporal_reset",
-          "line": 371,
+          "line": 391,
           "doc": "",
           "span": 6
         },
         {
           "name": "VulkanDevice::wait_idle",
-          "line": 377,
+          "line": 397,
           "doc": "",
           "span": 6
         },
         {
           "name": "VulkanDevice::create_command_pool_and_sync",
-          "line": 383,
+          "line": 403,
           "doc": "",
           "span": 33
         },
         {
           "name": "VulkanDevice::recover_failed_frame_sync",
-          "line": 416,
+          "line": 436,
           "doc": "",
           "span": 22
         },
         {
           "name": "VulkanDevice::recreate_swapchain",
-          "line": 438,
+          "line": 458,
           "doc": "",
           "span": 13
         },
         {
           "name": "VulkanDevice::init_pipeline_cache",
-          "line": 451,
+          "line": 471,
           "doc": "",
           "span": 44
         },
         {
           "name": "VulkanDevice::save_and_destroy_pipeline_cache",
-          "line": 495,
+          "line": 515,
           "doc": "",
           "span": 24
         },
         {
           "name": "create_vulkan_device",
-          "line": 519,
+          "line": 539,
           "doc": "",
-          "span": 343
+          "span": 348
         },
         {
           "name": "create_vulkan_device",
-          "line": 862,
+          "line": 887,
           "doc": "",
           "span": 7
         }
@@ -11372,7 +11401,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_device_internal.hpp",
       "module": "engine/rhi",
-      "lines": 777,
+      "lines": 834,
       "ext": ".hpp",
       "symbol_count": 28,
       "symbols": [
@@ -11512,37 +11541,37 @@ window.CODEMAP_DATA = {
           "name": "present_mode_name",
           "line": 409,
           "doc": "",
-          "span": 66
+          "span": 68
         },
         {
           "name": "display_extent",
-          "line": 475,
+          "line": 477,
           "doc": "",
           "span": 4
         },
         {
           "name": "vsync_enabled",
-          "line": 479,
+          "line": 481,
           "doc": "",
           "span": 4
         },
         {
           "name": "texture_filter_linear",
-          "line": 483,
+          "line": 485,
           "doc": "",
           "span": 3
         },
         {
           "name": "texture_anisotropy",
-          "line": 486,
+          "line": 488,
           "doc": "",
           "span": 3
         },
         {
           "name": "last_frame_stats",
-          "line": 489,
+          "line": 491,
           "doc": "",
-          "span": 289
+          "span": 344
         }
       ],
       "deps": [
@@ -11552,7 +11581,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_frame_record.cpp",
       "module": "engine/rhi",
-      "lines": 1217,
+      "lines": 1236,
       "ext": ".cpp",
       "symbol_count": 4,
       "symbols": [
@@ -11572,11 +11601,11 @@ window.CODEMAP_DATA = {
           "name": "VulkanDevice::record_frame_commands",
           "line": 282,
           "doc": "",
-          "span": 828
+          "span": 847
         },
         {
           "name": "VulkanDevice::record_rt_post_world_passes",
-          "line": 1110,
+          "line": 1129,
           "doc": "",
           "span": 108
         }
@@ -11632,7 +11661,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_resources.cpp",
       "module": "engine/rhi",
-      "lines": 1023,
+      "lines": 1024,
       "ext": ".cpp",
       "symbol_count": 22,
       "symbols": [
@@ -11760,11 +11789,11 @@ window.CODEMAP_DATA = {
           "name": "VulkanDevice::destroy_graphics_pipelines",
           "line": 983,
           "doc": "",
-          "span": 19
+          "span": 20
         },
         {
           "name": "VulkanDevice::destroy_render_resources",
-          "line": 1002,
+          "line": 1003,
           "doc": "",
           "span": 22
         }
@@ -11774,7 +11803,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_rt_accel.cpp",
       "module": "engine/rhi",
-      "lines": 847,
+      "lines": 860,
       "ext": ".cpp",
       "symbol_count": 15,
       "symbols": [
@@ -11830,41 +11859,41 @@ window.CODEMAP_DATA = {
           "name": "VkRtContext::build_static_world_blas",
           "line": 201,
           "doc": "",
-          "span": 171
+          "span": 184
         },
         {
           "name": "VkRtContext::try_compact_static_blas",
-          "line": 372,
+          "line": 385,
           "doc": "",
           "span": 65
         },
         {
           "name": "VkRtContext::build_or_refit_dynamic_submodel_blas",
-          "line": 437,
+          "line": 450,
           "doc": "",
           "span": 113
         },
         {
           "name": "VkRtContext::build_or_refit_dynamic_entity_blas",
-          "line": 550,
+          "line": 563,
           "doc": "",
           "span": 97
         },
         {
           "name": "VkRtContext::build_tlas",
-          "line": 647,
+          "line": 660,
           "doc": "",
           "span": 128
         },
         {
           "name": "VkRtContext::try_compact_static_blas",
-          "line": 775,
+          "line": 788,
           "doc": "",
           "span": 6
         },
         {
           "name": "VkRtContext::record_acceleration_structure_builds",
-          "line": 781,
+          "line": 794,
           "doc": "",
           "span": 67
         }
@@ -11874,9 +11903,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_rt_buffers.cpp",
       "module": "engine/rhi",
-      "lines": 823,
+      "lines": 845,
       "ext": ".cpp",
-      "symbol_count": 24,
+      "symbol_count": 25,
       "symbols": [
         {
           "name": "ranges_overlap",
@@ -12014,11 +12043,17 @@ window.CODEMAP_DATA = {
           "name": "VkRtContext::update_rt_frame_motion",
           "line": 722,
           "doc": "",
-          "span": 78
+          "span": 79
+        },
+        {
+          "name": "VkRtContext::packed_material_hint",
+          "line": 801,
+          "doc": "",
+          "span": 21
         },
         {
           "name": "VkRtContext::accel_stats",
-          "line": 800,
+          "line": 822,
           "doc": "",
           "span": 24
         }
@@ -12028,7 +12063,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_rt_context.hpp",
       "module": "engine/rhi",
-      "lines": 684,
+      "lines": 686,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -12040,7 +12075,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/rhi/src/vulkan/vk_rt_gbuffer.cpp",
       "module": "engine/rhi",
-      "lines": 421,
+      "lines": 420,
       "ext": ".cpp",
       "symbol_count": 9,
       "symbols": [
@@ -12072,29 +12107,29 @@ window.CODEMAP_DATA = {
           "name": "VkRtContext::ensure_targets",
           "line": 173,
           "doc": "",
-          "span": 125
+          "span": 124
         },
         {
           "name": "VkRtContext::destroy_targets",
-          "line": 298,
+          "line": 297,
           "doc": "",
           "span": 37
         },
         {
           "name": "VkRtContext::record_image_layout_transition",
-          "line": 335,
+          "line": 334,
           "doc": "",
           "span": 28
         },
         {
           "name": "VkRtContext::record_copy_image",
-          "line": 363,
+          "line": 362,
           "doc": "",
           "span": 38
         },
         {
           "name": "VkRtContext::record_compute_to_compute_barrier",
-          "line": 401,
+          "line": 400,
           "doc": "",
           "span": 21
         }
@@ -12102,9 +12137,49 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
+      "path": "engine/rhi/src/vulkan/vk_rt_gbuffer_pass.cpp",
+      "module": "engine/rhi",
+      "lines": 1307,
+      "ext": ".cpp",
+      "symbol_count": 5,
+      "symbols": [
+        {
+          "name": "VulkanDevice::destroy_rt_gbuffer_framebuffers",
+          "line": 34,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "VulkanDevice::destroy_rt_gbuffer_pass_resources",
+          "line": 50,
+          "doc": "",
+          "span": 58
+        },
+        {
+          "name": "VulkanDevice::ensure_rt_gbuffer_pass_resources",
+          "line": 108,
+          "doc": "",
+          "span": 573
+        },
+        {
+          "name": "VulkanDevice::record_rt_gbuffer_passes",
+          "line": 681,
+          "doc": "",
+          "span": 579
+        },
+        {
+          "name": "VulkanDevice::record_rt_hudless_swapchain_quad",
+          "line": 1260,
+          "doc": "",
+          "span": 48
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "engine/rhi/src/vulkan/vk_rt_pipelines.cpp",
       "module": "engine/rhi",
-      "lines": 1003,
+      "lines": 1034,
       "ext": ".cpp",
       "symbol_count": 20,
       "symbols": [
@@ -12196,35 +12271,35 @@ window.CODEMAP_DATA = {
           "name": "VkRtContext::refresh_svgf_and_composite_descriptor_sets",
           "line": 453,
           "doc": "",
-          "span": 135
+          "span": 136
         },
         {
           "name": "VkRtContext::update_frame_uniforms",
-          "line": 588,
+          "line": 589,
           "doc": "",
           "span": 103
         },
         {
           "name": "VkRtContext::record_rt_lighting_pass",
-          "line": 691,
+          "line": 692,
           "doc": "",
-          "span": 63
+          "span": 73
         },
         {
           "name": "VkRtContext::record_svgf_denoise_passes",
-          "line": 754,
+          "line": 765,
           "doc": "",
-          "span": 142
+          "span": 152
         },
         {
           "name": "VkRtContext::record_composite_debug_pass",
-          "line": 896,
+          "line": 917,
           "doc": "",
-          "span": 88
+          "span": 98
         },
         {
           "name": "VkRtContext::record_rt_passes",
-          "line": 984,
+          "line": 1015,
           "doc": "",
           "span": 20
         }
@@ -18189,285 +18264,407 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
-      "path": "platform/android/app/src/main/cpp/android_main.cpp",
+      "path": "platform/android/app/src/main/cpp/android_bridge_helpers.hpp",
       "module": "platform/android",
-      "lines": 1121,
-      "ext": ".cpp",
-      "symbol_count": 46,
+      "lines": 344,
+      "ext": ".hpp",
+      "symbol_count": 12,
       "symbols": [
         {
           "name": "jstring_to_std",
-          "line": 122,
+          "line": 33,
           "doc": "",
           "span": 10
         },
         {
           "name": "sanitize_modified_utf8",
-          "line": 132,
+          "line": 43,
           "doc": "so JNI env->NewStringUTF never aborts under ART CheckJNI.",
           "span": 55
         },
         {
           "name": "normalize_rel_key",
-          "line": 187,
+          "line": 98,
           "doc": "",
           "span": 9
         },
         {
           "name": "is_cstrike_map_label",
-          "line": 196,
+          "line": 107,
           "doc": "",
           "span": 18
         },
         {
+          "name": "ensure_android_extra_cvars",
+          "line": 125,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "exec_cfg_file_if_present",
+          "line": 140,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "load_android_engine_settings",
+          "line": 159,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "save_android_engine_settings",
+          "line": 172,
+          "doc": "",
+          "span": 71
+        },
+        {
+          "name": "dispatch_pointer_events",
+          "line": 243,
+          "doc": "",
+          "span": 32
+        },
+        {
+          "name": "dispatch_wheel_delta",
+          "line": 275,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "dispatch_key_events",
+          "line": 286,
+          "doc": "",
+          "span": 37
+        },
+        {
+          "name": "format_lan_servers_rows",
+          "line": 323,
+          "doc": "",
+          "span": 22
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats",
+        "engine/runtime"
+      ]
+    },
+    {
+      "path": "platform/android/app/src/main/cpp/android_main.cpp",
+      "module": "platform/android",
+      "lines": 1263,
+      "ext": ".cpp",
+      "symbol_count": 52,
+      "symbols": [
+        {
           "name": "sync_cached_input_cvars_on_render_thread",
-          "line": 214,
+          "line": 149,
           "doc": "",
           "span": 9
         },
         {
           "name": "sync_cached_mod_state_on_render_thread",
-          "line": 223,
+          "line": 158,
           "doc": "",
-          "span": 12
+          "span": 26
+        },
+        {
+          "name": "mount_archive_on_render_thread",
+          "line": 184,
+          "doc": "",
+          "span": 16
         },
         {
           "name": "apply_asset_ops_on_render_thread",
-          "line": 235,
+          "line": 200,
           "doc": "",
-          "span": 40
+          "span": 44
         },
         {
           "name": "stop_render_loop",
-          "line": 275,
+          "line": 244,
           "doc": "",
-          "span": 41
+          "span": 48
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeStart",
-          "line": 316,
+          "line": 292,
           "doc": "",
-          "span": 384
+          "span": 445
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeResize",
-          "line": 700,
+          "line": 737,
           "doc": "",
           "span": 8
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeOnTouchDrag",
-          "line": 708,
+          "line": 745,
           "doc": "",
-          "span": 9
+          "span": 12
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeOnPointerEvent",
+          "line": 757,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeOnMouseWheel",
+          "line": 775,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeHandleKeyEvent",
+          "line": 781,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeOpenOptionsDialog",
+          "line": 796,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSelectWeaponSlot",
+          "line": 802,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeIsEngineUiOpen",
+          "line": 810,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeIsRayTracingSupported",
+          "line": 815,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeGetGpuName",
+          "line": 820,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "Java_com_goldsrcreborn_app_MainActivity_nativeMountArchivePath",
+          "line": 831,
+          "doc": "",
+          "span": 28
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetMoveInput",
-          "line": 717,
+          "line": 859,
           "doc": "",
           "span": 7
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetJump",
-          "line": 724,
+          "line": 866,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetUse",
-          "line": 730,
+          "line": 872,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetFire",
-          "line": 736,
+          "line": 878,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeTriggerReload",
-          "line": 742,
+          "line": 884,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeCycleWeapon",
-          "line": 748,
+          "line": 890,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetAltFire",
-          "line": 754,
+          "line": 896,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetSprint",
-          "line": 760,
+          "line": 902,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetCrouch",
-          "line": 766,
+          "line": 908,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetNoclip",
-          "line": 772,
+          "line": 914,
           "doc": "",
           "span": 7
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetFullbright",
-          "line": 779,
+          "line": 921,
           "doc": "",
           "span": 7
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeExecuteCommand",
-          "line": 786,
+          "line": 928,
           "doc": "",
           "span": 8
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeRefreshMod",
-          "line": 794,
+          "line": 936,
           "doc": "",
           "span": 8
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeGetModTitle",
-          "line": 802,
+          "line": 944,
           "doc": "",
           "span": 11
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeIsCounterStrike",
-          "line": 813,
+          "line": 955,
           "doc": "",
           "span": 5
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeSetVoicePtt",
-          "line": 818,
+          "line": 960,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativePushVoicePcm",
-          "line": 824,
+          "line": 966,
           "doc": "",
           "span": 14
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeToggleBuyMenu",
-          "line": 838,
+          "line": 980,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeBuyMenuNumber",
-          "line": 844,
+          "line": 986,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeToggleTeamMenu",
-          "line": 850,
+          "line": 992,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeTeamMenuSelect",
-          "line": 856,
+          "line": 998,
           "doc": "",
           "span": 6
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeIsBuyMenuOpen",
-          "line": 862,
+          "line": 1004,
           "doc": "",
           "span": 5
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeIsTeamMenuOpen",
-          "line": 867,
+          "line": 1009,
           "doc": "",
           "span": 5
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeRegisterWadBytes",
-          "line": 872,
+          "line": 1014,
           "doc": "",
           "span": 43
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeRegisterExternalAsset",
-          "line": 915,
+          "line": 1057,
           "doc": "",
-          "span": 85
+          "span": 83
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeClearRegisteredAssets",
-          "line": 1000,
+          "line": 1140,
           "doc": "",
-          "span": 23
+          "span": 25
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeClearMapAssets",
-          "line": 1023,
+          "line": 1165,
           "doc": "",
           "span": 21
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeLoadBspBytes",
-          "line": 1044,
+          "line": 1186,
           "doc": "",
           "span": 23
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeConsumeChangelevelRequest",
-          "line": 1067,
+          "line": 1209,
           "doc": "",
           "span": 12
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeGetFps",
-          "line": 1079,
+          "line": 1221,
           "doc": "",
           "span": 5
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeGetSpeedUps",
-          "line": 1084,
+          "line": 1226,
           "doc": "",
           "span": 5
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeHasNearbyUsable",
-          "line": 1089,
+          "line": 1231,
           "doc": "",
           "span": 5
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeGetMpStatus",
-          "line": 1094,
+          "line": 1236,
           "doc": "",
           "span": 11
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeGetLanServers",
-          "line": 1105,
+          "line": 1247,
           "doc": "",
           "span": 11
         },
         {
           "name": "Java_com_goldsrcreborn_app_MainActivity_nativeStop",
-          "line": 1116,
+          "line": 1258,
           "doc": "",
           "span": 6
         }
@@ -18481,15 +18678,345 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/MainActivity.kt",
       "module": "platform/android",
-      "lines": 442,
+      "lines": 535,
       "ext": ".kt",
-      "symbol_count": 1,
+      "symbol_count": 56,
       "symbols": [
         {
           "name": "onCreate",
-          "line": 86,
+          "line": 97,
           "doc": "",
-          "span": 357
+          "span": 156
+        },
+        {
+          "name": "handleVoicePtt",
+          "line": 253,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "dispatchKeyEvent",
+          "line": 268,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "dispatchGenericMotionEvent",
+          "line": 275,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "onWindowFocusChanged",
+          "line": 287,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "onResume",
+          "line": 292,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "onPause",
+          "line": 298,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "onDestroy",
+          "line": 308,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "enableImmersiveMode",
+          "line": 316,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "startEngine",
+          "line": 333,
+          "doc": "--- NativeEngineBridge delegation ---",
+          "span": 12
+        },
+        {
+          "name": "resizeEngine",
+          "line": 345,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "stopEngine",
+          "line": 349,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "onTouchDrag",
+          "line": 354,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "onPointerEvent",
+          "line": 358,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "onMouseWheel",
+          "line": 362,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "handleKeyEvent",
+          "line": 366,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "openOptionsDialog",
+          "line": 370,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "selectWeaponSlot",
+          "line": 374,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "isEngineUiOpen",
+          "line": 378,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "isRayTracingSupported",
+          "line": 381,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "getGpuName",
+          "line": 384,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "mountArchivePath",
+          "line": 387,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "setMoveInput",
+          "line": 390,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setJump",
+          "line": 394,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setUse",
+          "line": 398,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setFire",
+          "line": 402,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "triggerReload",
+          "line": 406,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "cycleWeapon",
+          "line": 410,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setAltFire",
+          "line": 414,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setSprint",
+          "line": 418,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setCrouch",
+          "line": 422,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setNoclip",
+          "line": 426,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "setFullbright",
+          "line": 430,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "executeCommand",
+          "line": 434,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "refreshMod",
+          "line": 438,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getModTitle",
+          "line": 439,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isCounterStrike",
+          "line": 440,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setVoicePtt",
+          "line": 441,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "pushVoicePcm",
+          "line": 445,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "toggleBuyMenu",
+          "line": 449,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "buyMenuNumber",
+          "line": 453,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "toggleTeamMenu",
+          "line": 457,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "teamMenuSelect",
+          "line": 461,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "isBuyMenuOpen",
+          "line": 465,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isTeamMenuOpen",
+          "line": 466,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "registerWadBytes",
+          "line": 467,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "registerExternalAsset",
+          "line": 468,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "clearRegisteredAssets",
+          "line": 471,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "clearMapAssets",
+          "line": 472,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "loadBspBytes",
+          "line": 473,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "consumeChangelevelRequest",
+          "line": 474,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getFps",
+          "line": 475,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getSpeedUps",
+          "line": 476,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "hasNearbyUsable",
+          "line": 477,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getMpStatus",
+          "line": 478,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getLanServers",
+          "line": 479,
+          "doc": "",
+          "span": 57
         }
       ],
       "deps": []
@@ -18525,235 +19052,289 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/data/Models.kt",
       "module": "platform/android",
-      "lines": 152,
+      "lines": 190,
       "ext": ".kt",
-      "symbol_count": 38,
+      "symbol_count": 47,
       "symbols": [
         {
           "name": "startEngine",
-          "line": 114,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "resizeEngine",
-          "line": 115,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "stopEngine",
-          "line": 116,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "onTouchDrag",
-          "line": 117,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setMoveInput",
-          "line": 118,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setJump",
-          "line": 119,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setUse",
-          "line": 120,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setFire",
-          "line": 121,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "triggerReload",
-          "line": 122,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "cycleWeapon",
-          "line": 123,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setAltFire",
-          "line": 124,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setSprint",
-          "line": 125,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setCrouch",
-          "line": 126,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setNoclip",
-          "line": 127,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setFullbright",
-          "line": 128,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "executeCommand",
-          "line": 129,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "refreshMod",
-          "line": 130,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "getModTitle",
-          "line": 131,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "isCounterStrike",
-          "line": 132,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "setVoicePtt",
-          "line": 133,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "pushVoicePcm",
-          "line": 134,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "toggleBuyMenu",
-          "line": 135,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "buyMenuNumber",
-          "line": 136,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "toggleTeamMenu",
-          "line": 137,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "teamMenuSelect",
-          "line": 138,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "isBuyMenuOpen",
-          "line": 139,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "isTeamMenuOpen",
-          "line": 140,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "registerWadBytes",
-          "line": 141,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "registerExternalAsset",
-          "line": 142,
-          "doc": "",
-          "span": 1
-        },
-        {
-          "name": "clearRegisteredAssets",
           "line": 143,
           "doc": "",
           "span": 1
         },
         {
-          "name": "clearMapAssets",
+          "name": "resizeEngine",
           "line": 144,
           "doc": "",
           "span": 1
         },
         {
-          "name": "loadBspBytes",
+          "name": "stopEngine",
           "line": 145,
           "doc": "",
           "span": 1
         },
         {
-          "name": "consumeChangelevelRequest",
+          "name": "onTouchDrag",
           "line": 146,
           "doc": "",
           "span": 1
         },
         {
-          "name": "getFps",
+          "name": "onPointerEvent",
           "line": 147,
           "doc": "",
           "span": 1
         },
         {
-          "name": "getSpeedUps",
+          "name": "onMouseWheel",
           "line": 148,
           "doc": "",
           "span": 1
         },
         {
-          "name": "hasNearbyUsable",
+          "name": "handleKeyEvent",
           "line": 149,
           "doc": "",
           "span": 1
         },
         {
-          "name": "getMpStatus",
+          "name": "openOptionsDialog",
           "line": 150,
           "doc": "",
           "span": 1
         },
         {
-          "name": "getLanServers",
+          "name": "selectWeaponSlot",
           "line": 151,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isEngineUiOpen",
+          "line": 152,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isRayTracingSupported",
+          "line": 153,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getGpuName",
+          "line": 154,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "mountArchivePath",
+          "line": 155,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setMoveInput",
+          "line": 156,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setJump",
+          "line": 157,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setUse",
+          "line": 158,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setFire",
+          "line": 159,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "triggerReload",
+          "line": 160,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "cycleWeapon",
+          "line": 161,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setAltFire",
+          "line": 162,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setSprint",
+          "line": 163,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setCrouch",
+          "line": 164,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setNoclip",
+          "line": 165,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setFullbright",
+          "line": 166,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "executeCommand",
+          "line": 167,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "refreshMod",
+          "line": 168,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getModTitle",
+          "line": 169,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isCounterStrike",
+          "line": 170,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "setVoicePtt",
+          "line": 171,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "pushVoicePcm",
+          "line": 172,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "toggleBuyMenu",
+          "line": 173,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "buyMenuNumber",
+          "line": 174,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "toggleTeamMenu",
+          "line": 175,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "teamMenuSelect",
+          "line": 176,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isBuyMenuOpen",
+          "line": 177,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "isTeamMenuOpen",
+          "line": 178,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "registerWadBytes",
+          "line": 179,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "registerExternalAsset",
+          "line": 180,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "clearRegisteredAssets",
+          "line": 181,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "clearMapAssets",
+          "line": 182,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "loadBspBytes",
+          "line": 183,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "consumeChangelevelRequest",
+          "line": 184,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getFps",
+          "line": 185,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getSpeedUps",
+          "line": 186,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "hasNearbyUsable",
+          "line": 187,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getMpStatus",
+          "line": 188,
+          "doc": "",
+          "span": 1
+        },
+        {
+          "name": "getLanServers",
+          "line": 189,
           "doc": "",
           "span": 2
         }
@@ -18763,7 +19344,7 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/data/PreferencesRepository.kt",
       "module": "platform/android",
-      "lines": 127,
+      "lines": 181,
       "ext": ".kt",
       "symbol_count": 12,
       "symbols": [
@@ -18771,71 +19352,71 @@ window.CODEMAP_DATA = {
           "name": "loadGameOptions",
           "line": 8,
           "doc": "",
-          "span": 25
+          "span": 52
         },
         {
           "name": "saveGameOptions",
-          "line": 33,
+          "line": 60,
           "doc": "",
-          "span": 27
+          "span": 52
         },
         {
           "name": "loadBotConfig",
-          "line": 60,
-          "doc": "",
-          "span": 9
-        },
-        {
-          "name": "saveBotConfig",
-          "line": 69,
-          "doc": "",
-          "span": 11
-        },
-        {
-          "name": "loadTouchLayoutConfig",
-          "line": 80,
-          "doc": "",
-          "span": 10
-        },
-        {
-          "name": "saveTouchLayoutConfig",
-          "line": 90,
-          "doc": "",
-          "span": 12
-        },
-        {
-          "name": "getSavedValveTreeUri",
-          "line": 102,
-          "doc": "",
-          "span": 2
-        },
-        {
-          "name": "setSavedValveTreeUri",
-          "line": 104,
-          "doc": "",
-          "span": 6
-        },
-        {
-          "name": "getSelectedModSubdir",
-          "line": 110,
-          "doc": "",
-          "span": 2
-        },
-        {
-          "name": "setSelectedModSubdir",
           "line": 112,
           "doc": "",
           "span": 6
         },
         {
-          "name": "isVoicePttEnabled",
+          "name": "saveBotConfig",
           "line": 118,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "loadTouchLayoutConfig",
+          "line": 126,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "saveTouchLayoutConfig",
+          "line": 140,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "getSavedValveTreeUri",
+          "line": 156,
+          "doc": "",
+          "span": 2
+        },
+        {
+          "name": "setSavedValveTreeUri",
+          "line": 158,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "getSelectedModSubdir",
+          "line": 164,
+          "doc": "",
+          "span": 2
+        },
+        {
+          "name": "setSelectedModSubdir",
+          "line": 166,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "isVoicePttEnabled",
+          "line": 172,
           "doc": "",
           "span": 2
         },
         {
           "name": "setVoicePttEnabled",
-          "line": 120,
+          "line": 174,
           "doc": "",
           "span": 8
         }
@@ -18845,79 +19426,121 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/data/SafRepository.kt",
       "module": "platform/android",
-      "lines": 676,
+      "lines": 915,
       "ext": ".kt",
-      "symbol_count": 12,
+      "symbol_count": 19,
       "symbols": [
         {
           "name": "scanGameFolderTree",
-          "line": 42,
+          "line": 46,
           "doc": "",
-          "span": 24
+          "span": 26
         },
         {
-          "name": "dirHasLiblistOrMaps",
-          "line": 66,
+          "name": "addUniqueMap",
+          "line": 72,
           "doc": "",
-          "span": 12
+          "span": 8
         },
         {
           "name": "scanDir",
-          "line": 78,
+          "line": 80,
           "doc": "",
-          "span": 218
+          "span": 261
+        },
+        {
+          "name": "importHdPackFromUri",
+          "line": 341,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "dirHasLiblistOrMapsOrPak",
+          "line": 360,
+          "doc": "",
+          "span": 22
         },
         {
           "name": "preloadCoreWeaponAssets",
-          "line": 296,
+          "line": 382,
           "doc": "",
-          "span": 114
+          "span": 118
         },
         {
           "name": "loadBspFromUri",
-          "line": 410,
+          "line": 500,
           "doc": "",
-          "span": 38
+          "span": 48
         },
         {
           "name": "preloadMapAssetsFromIndex",
-          "line": 448,
+          "line": 548,
           "doc": "",
           "span": 1
         },
         {
           "name": "le32",
-          "line": 449,
+          "line": 549,
           "doc": "",
-          "span": 104
+          "span": 116
+        },
+        {
+          "name": "stageUriToDisk",
+          "line": 665,
+          "doc": "",
+          "span": 48
+        },
+        {
+          "name": "extractPakBspEntries",
+          "line": 713,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "le32",
+          "line": 725,
+          "doc": "",
+          "span": 40
+        },
+        {
+          "name": "readPakEntryBytes",
+          "line": 765,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "sanitizeFileName",
+          "line": 785,
+          "doc": "",
+          "span": 5
         },
         {
           "name": "readUriBytesBounded",
-          "line": 553,
+          "line": 790,
           "doc": "",
           "span": 24
         },
         {
           "name": "queryDisplayName",
-          "line": 577,
+          "line": 814,
           "doc": "",
           "span": 16
         },
         {
           "name": "queryFileSize",
-          "line": 593,
+          "line": 830,
           "doc": "",
-          "span": 19
+          "span": 21
         },
         {
           "name": "friendlyModDisplayName",
-          "line": 612,
+          "line": 851,
           "doc": "",
           "span": 14
         },
         {
           "name": "friendlyChapterLabel",
-          "line": 626,
+          "line": 865,
           "doc": "",
           "span": 51
         }
@@ -18959,71 +19582,123 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
+      "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/input/GyroAimManager.kt",
+      "module": "platform/android",
+      "lines": 125,
+      "ext": ".kt",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "onResume",
+          "line": 42,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "onPause",
+          "line": 47,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "updateRegistration",
+          "line": 52,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "onSensorChanged",
+          "line": 66,
+          "doc": "",
+          "span": 44
+        },
+        {
+          "name": "onAccuracyChanged",
+          "line": 110,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "currentDisplayRotation",
+          "line": 114,
+          "doc": "",
+          "span": 12
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/ingame/GameHostScreen.kt",
       "module": "platform/android",
-      "lines": 809,
+      "lines": 1060,
       "ext": ".kt",
-      "symbol_count": 10,
+      "symbol_count": 11,
       "symbols": [
         {
           "name": "GameHostScreen",
-          "line": 81,
+          "line": 89,
           "doc": "",
-          "span": 144
+          "span": 199
         },
         {
           "name": "surfaceCreated",
-          "line": 225,
+          "line": 288,
           "doc": "",
           "span": 5
         },
         {
           "name": "surfaceChanged",
-          "line": 230,
+          "line": 293,
           "doc": "",
           "span": 9
         },
         {
           "name": "surfaceDestroyed",
-          "line": 239,
+          "line": 302,
+          "doc": "",
+          "span": 39
+        },
+        {
+          "name": "EngineVguiTouchBridgeLayer",
+          "line": 341,
+          "doc": "the in-engine v0.11.1/v0.11.2 #11151B VGUI2 dialogs (6-tab Options, CS Buy/Team/Class/Radio menus).",
+          "span": 110
+        },
+        {
+          "name": "InGameHudOverlay",
+          "line": 451,
+          "doc": "",
+          "span": 385
+        },
+        {
+          "name": "FireDragButton",
+          "line": 836,
+          "doc": "Multi-touch safe Fire + Aim-Drag button (pins its exact PointerId so left-thumb movement never drops fire!)",
+          "span": 60
+        },
+        {
+          "name": "HudHoldButton",
+          "line": 896,
+          "doc": "Multi-touch safe Hold button (pins its exact PointerId!)",
+          "span": 56
+        },
+        {
+          "name": "HudTapRoundButton",
+          "line": 952,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "HudTapChip",
+          "line": 980,
           "doc": "",
           "span": 33
         },
         {
-          "name": "InGameHudOverlay",
-          "line": 272,
+          "name": "HudHoldChip",
+          "line": 1013,
           "doc": "",
-          "span": 319
-        },
-        {
-          "name": "FireDragButton",
-          "line": 591,
-          "doc": "",
-          "span": 53
-        },
-        {
-          "name": "HudHoldButton",
-          "line": 644,
-          "doc": "",
-          "span": 49
-        },
-        {
-          "name": "HudTapChip",
-          "line": 693,
-          "doc": "",
-          "span": 30
-        },
-        {
-          "name": "CsBuyOverlay",
-          "line": 723,
-          "doc": "",
-          "span": 50
-        },
-        {
-          "name": "CsTeamOverlay",
-          "line": 773,
-          "doc": "",
-          "span": 37
+          "span": 48
         }
       ],
       "deps": []
@@ -19031,61 +19706,101 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherHub.kt",
       "module": "platform/android",
-      "lines": 1151,
+      "lines": 770,
+      "ext": ".kt",
+      "symbol_count": 5,
+      "symbols": [
+        {
+          "name": "LauncherHub",
+          "line": 89,
+          "doc": "",
+          "span": 116
+        },
+        {
+          "name": "LauncherNavigationRail",
+          "line": 205,
+          "doc": "",
+          "span": 68
+        },
+        {
+          "name": "PlayTab",
+          "line": 273,
+          "doc": "",
+          "span": 192
+        },
+        {
+          "name": "MapsTab",
+          "line": 465,
+          "doc": "",
+          "span": 115
+        },
+        {
+          "name": "MultiplayerTab",
+          "line": 580,
+          "doc": "",
+          "span": 191
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/launcher/LauncherSettingsTabs.kt",
+      "module": "platform/android",
+      "lines": 917,
       "ext": ".kt",
       "symbol_count": 9,
       "symbols": [
         {
-          "name": "LauncherHub",
-          "line": 95,
+          "name": "ControlsTab",
+          "line": 71,
+          "doc": "",
+          "span": 155
+        },
+        {
+          "name": "SettingsAndLogsTab",
+          "line": 226,
+          "doc": "",
+          "span": 89
+        },
+        {
+          "name": "VideoAndRtSection",
+          "line": 315,
+          "doc": "",
+          "span": 205
+        },
+        {
+          "name": "HudAndCrosshairSection",
+          "line": 520,
           "doc": "",
           "span": 112
         },
         {
-          "name": "LauncherNavigationRail",
-          "line": 207,
+          "name": "AudioAndSavesSection",
+          "line": 632,
           "doc": "",
-          "span": 67
+          "span": 81
         },
         {
-          "name": "PlayTab",
-          "line": 274,
+          "name": "BotsAndConsoleSection",
+          "line": 713,
           "doc": "",
-          "span": 180
+          "span": 144
         },
         {
-          "name": "MapsTab",
-          "line": 454,
+          "name": "GlassSectionCard",
+          "line": 857,
           "doc": "",
-          "span": 111
-        },
-        {
-          "name": "MultiplayerTab",
-          "line": 565,
-          "doc": "",
-          "span": 196
-        },
-        {
-          "name": "ControlsTab",
-          "line": 761,
-          "doc": "",
-          "span": 92
-        },
-        {
-          "name": "SettingsAndLogsTab",
-          "line": 853,
-          "doc": "",
-          "span": 255
+          "span": 17
         },
         {
           "name": "LabeledSlider",
-          "line": 1108,
+          "line": 874,
           "doc": "",
           "span": 28
         },
         {
           "name": "LabeledSwitch",
-          "line": 1136,
+          "line": 902,
           "doc": "",
           "span": 16
         }
@@ -19095,13 +19810,13 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/ui/theme/GoldSrcTheme.kt",
       "module": "platform/android",
-      "lines": 108,
+      "lines": 110,
       "ext": ".kt",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "GoldSrcTheme",
-          "line": 102,
+          "line": 104,
           "doc": "",
           "span": 7
         }
@@ -19111,285 +19826,309 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/android/app/src/main/java/com/goldsrcreborn/app/viewmodel/LauncherViewModel.kt",
       "module": "platform/android",
-      "lines": 689,
+      "lines": 747,
       "ext": ".kt",
-      "symbol_count": 46,
+      "symbol_count": 50,
       "symbols": [
         {
           "name": "attachEngine",
-          "line": 91,
+          "line": 90,
           "doc": "",
-          "span": 34
+          "span": 32
         },
         {
           "name": "detachEngine",
-          "line": 125,
+          "line": 122,
           "doc": "",
           "span": 6
         },
         {
           "name": "updateMicPermission",
-          "line": 131,
+          "line": 128,
           "doc": "",
           "span": 4
         },
         {
           "name": "selectTab",
-          "line": 135,
+          "line": 132,
           "doc": "",
           "span": 4
         },
         {
           "name": "setMenuVisible",
-          "line": 139,
+          "line": 136,
           "doc": "",
           "span": 19
         },
         {
-          "name": "onSurfaceCreated",
-          "line": 158,
+          "name": "openInEngineOptions",
+          "line": 155,
           "doc": "",
-          "span": 25
+          "span": 10
+        },
+        {
+          "name": "onSurfaceCreated",
+          "line": 165,
+          "doc": "",
+          "span": 27
         },
         {
           "name": "onSurfaceChanged",
-          "line": 183,
+          "line": 192,
           "doc": "",
           "span": 4
         },
         {
           "name": "onSurfaceDestroyed",
-          "line": 187,
+          "line": 196,
           "doc": "",
           "span": 19
         },
         {
           "name": "startTelemetryLoop",
-          "line": 206,
+          "line": 215,
           "doc": "",
-          "span": 40
+          "span": 46
         },
         {
           "name": "onTreeUriPicked",
-          "line": 246,
+          "line": 261,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "importHdPackUri",
+          "line": 276,
           "doc": "",
           "span": 15
         },
         {
           "name": "rescanGameFolder",
-          "line": 261,
+          "line": 291,
           "doc": "",
           "span": 9
         },
         {
           "name": "scanFolder",
-          "line": 270,
+          "line": 300,
           "doc": "",
           "span": 30
         },
         {
           "name": "selectMod",
-          "line": 300,
+          "line": 330,
           "doc": "",
           "span": 13
         },
         {
           "name": "setMapSearchQuery",
-          "line": 313,
+          "line": 343,
           "doc": "",
           "span": 4
         },
         {
           "name": "loadMap",
-          "line": 317,
+          "line": 347,
           "doc": "",
           "span": 4
         },
         {
           "name": "loadBspUri",
-          "line": 321,
+          "line": 351,
           "doc": "",
           "span": 32
         },
         {
           "name": "loadMapByName",
-          "line": 353,
+          "line": 383,
           "doc": "",
           "span": 14
         },
         {
           "name": "startNewGame",
-          "line": 367,
+          "line": 397,
           "doc": "",
           "span": 18
         },
         {
           "name": "startHazardCourse",
-          "line": 385,
+          "line": 415,
           "doc": "",
           "span": 10
         },
         {
           "name": "resumeGame",
-          "line": 395,
+          "line": 425,
           "doc": "",
           "span": 6
         },
         {
           "name": "updateGameOptions",
-          "line": 401,
+          "line": 431,
           "doc": "",
           "span": 7
         },
         {
           "name": "applyOptionsToEngine",
-          "line": 408,
+          "line": 438,
           "doc": "",
-          "span": 33
+          "span": 73
         },
         {
           "name": "updateBotConfig",
-          "line": 441,
+          "line": 511,
           "doc": "",
-          "span": 14
+          "span": 12
         },
         {
           "name": "applyBotConfigToEngine",
-          "line": 455,
+          "line": 523,
           "doc": "",
-          "span": 21
+          "span": 11
         },
         {
           "name": "pushBotConfigToEngine",
-          "line": 476,
+          "line": 534,
           "doc": "",
           "span": 13
         },
         {
           "name": "updateTouchConfig",
-          "line": 489,
+          "line": 547,
           "doc": "",
           "span": 6
         },
         {
           "name": "setVoicePttEnabled",
-          "line": 495,
+          "line": 553,
           "doc": "",
           "span": 5
         },
         {
           "name": "setVoicePttActive",
-          "line": 500,
+          "line": 558,
           "doc": "",
           "span": 5
         },
         {
           "name": "toggleNoclip",
-          "line": 505,
+          "line": 563,
           "doc": "",
           "span": 6
         },
         {
           "name": "toggleSprint",
-          "line": 511,
+          "line": 569,
           "doc": "",
           "span": 6
+        },
+        {
+          "name": "setSprintDirect",
+          "line": 575,
+          "doc": "",
+          "span": 7
         },
         {
           "name": "toggleCrouch",
-          "line": 517,
+          "line": 582,
           "doc": "",
           "span": 6
+        },
+        {
+          "name": "setCrouchDirect",
+          "line": 588,
+          "doc": "",
+          "span": 7
         },
         {
           "name": "toggleFullbright",
-          "line": 523,
+          "line": 595,
           "doc": "",
           "span": 6
         },
         {
-          "name": "quickSave",
-          "line": 529,
+          "name": "saveSlot",
+          "line": 601,
           "doc": "",
-          "span": 5
+          "span": 6
+        },
+        {
+          "name": "loadSlot",
+          "line": 607,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "quickSave",
+          "line": 614,
+          "doc": "",
+          "span": 2
         },
         {
           "name": "quickLoad",
-          "line": 534,
+          "line": 616,
           "doc": "",
-          "span": 5
+          "span": 2
         },
         {
           "name": "runConsoleCommand",
-          "line": 539,
+          "line": 618,
           "doc": "",
           "span": 7
         },
         {
           "name": "updateDirectConnectAddress",
-          "line": 546,
+          "line": 625,
           "doc": "",
           "span": 4
         },
         {
           "name": "hostLanMatch",
-          "line": 550,
+          "line": 629,
           "doc": "",
           "span": 19
         },
         {
           "name": "scanLanServers",
-          "line": 569,
+          "line": 648,
           "doc": "",
           "span": 48
         },
         {
           "name": "connectToServer",
-          "line": 617,
-          "doc": "",
-          "span": 13
-        },
-        {
-          "name": "disconnectMultiplayer",
-          "line": 630,
-          "doc": "",
-          "span": 5
-        },
-        {
-          "name": "sendChatMessage",
-          "line": 635,
+          "line": 696,
           "doc": "",
           "span": 11
         },
         {
-          "name": "showStatus",
-          "line": 646,
+          "name": "disconnectMultiplayer",
+          "line": 707,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "clearStatusMessage",
+          "line": 712,
           "doc": "",
           "span": 4
         },
         {
-          "name": "clearStatusMessage",
-          "line": 650,
+          "name": "showStatus",
+          "line": 716,
           "doc": "",
           "span": 4
         },
         {
           "name": "appendLog",
-          "line": 654,
+          "line": 720,
           "doc": "",
-          "span": 12
-        },
-        {
-          "name": "isScanBusy",
-          "line": 666,
-          "doc": "",
-          "span": 6
+          "span": 13
         },
         {
           "name": "isValidServerAddress",
-          "line": 672,
+          "line": 733,
           "doc": "",
-          "span": 18
+          "span": 15
         }
       ],
       "deps": []
@@ -19398,6 +20137,15 @@ window.CODEMAP_DATA = {
       "path": "platform/android/app/src/main/res/values/themes.xml",
       "module": "platform/android",
       "lines": 8,
+      "ext": ".xml",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "platform/android/app/src/main/res/values-v28/themes.xml",
+      "module": "platform/android",
+      "lines": 9,
       "ext": ".xml",
       "symbol_count": 0,
       "symbols": [],
@@ -20882,7 +21630,7 @@ window.CODEMAP_DATA = {
     {
       "path": "shaders/rt/rt_composite_debug.comp",
       "module": "shaders",
-      "lines": 577,
+      "lines": 641,
       "ext": ".comp",
       "symbol_count": 0,
       "symbols": [],
@@ -20893,6 +21641,60 @@ window.CODEMAP_DATA = {
       "module": "shaders",
       "lines": 640,
       "ext": ".hlsl",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_gbuffer_alphatest.frag",
+      "module": "shaders",
+      "lines": 119,
+      "ext": ".frag",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_gbuffer_finalize.frag",
+      "module": "shaders",
+      "lines": 60,
+      "ext": ".frag",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_gbuffer_finalize.vert",
+      "module": "shaders",
+      "lines": 10,
+      "ext": ".vert",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_gbuffer_skybox.frag",
+      "module": "shaders",
+      "lines": 38,
+      "ext": ".frag",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_gbuffer_trans.frag",
+      "module": "shaders",
+      "lines": 77,
+      "ext": ".frag",
+      "symbol_count": 0,
+      "symbols": [],
+      "deps": []
+    },
+    {
+      "path": "shaders/rt/rt_gbuffer_world.frag",
+      "module": "shaders",
+      "lines": 219,
+      "ext": ".frag",
       "symbol_count": 0,
       "symbols": [],
       "deps": []
@@ -20936,7 +21738,7 @@ window.CODEMAP_DATA = {
     {
       "path": "shaders/rt/rt_svgf_temporal.comp",
       "module": "shaders",
-      "lines": 426,
+      "lines": 427,
       "ext": ".comp",
       "symbol_count": 0,
       "symbols": [],
@@ -21742,9 +22544,9 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_rt_foundation.cpp",
       "module": "tests",
-      "lines": 974,
+      "lines": 1020,
       "ext": ".cpp",
-      "symbol_count": 9,
+      "symbol_count": 10,
       "symbols": [
         {
           "name": "test_rt_denoiser_mutual_exclusion_and_upscaler_contracts",
@@ -21792,13 +22594,19 @@ window.CODEMAP_DATA = {
           "name": "test_rt_blas_partition_and_emissive_stability",
           "line": 833,
           "doc": "",
-          "span": 134
+          "span": 133
+        },
+        {
+          "name": "test_android_tbdr_rt_scaling_and_embedded_shaders",
+          "line": 966,
+          "doc": "",
+          "span": 46
         },
         {
           "name": "run_rt_foundation_tests",
-          "line": 967,
+          "line": 1012,
           "doc": "",
-          "span": 8
+          "span": 9
         }
       ],
       "deps": [
@@ -22023,61 +22831,68 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_v0112_gameplay_ai_ui.cpp",
       "module": "tests",
-      "lines": 487,
+      "lines": 598,
       "ext": ".cpp",
-      "symbol_count": 8,
+      "symbol_count": 9,
       "symbols": [
         {
           "name": "make_floor_and_optional_wall_bsp30",
-          "line": 26,
+          "line": 29,
           "doc": "and an optional solid vertical wall slab x in [wall_min_x, wall_max_x] when has_wall == true.",
           "span": 78
         },
         {
           "name": "test_issue96_blood_atlas_tagging_and_hit_audio",
-          "line": 104,
+          "line": 107,
           "doc": "#96: Procedural 128x64 blood decal tiles + CS 1.6 bullet tagging velocity slowdown + headshot/kevlar/flesh sounds",
           "span": 47
         },
         {
           "name": "test_issue92_and_89_round_respawn_and_team_spawns",
-          "line": 151,
+          "line": 154,
           "doc": "#92 & #89: CS 1.6 round-end bot respawn (no PlayerMove snapback to corpse/CT spawn) + strict team spawn separation",
           "span": 72
         },
         {
           "name": "test_issue94_and_78_bot_difficulty_and_mp5_m203",
-          "line": 223,
+          "line": 226,
           "doc": "#94 & #78: Bot difficulty aliases + Condition-Zero Easy vs Expert curves + crouched chest aim + Bot MP5 M203 projectile",
           "span": 56
         },
         {
           "name": "test_issue95_smart_hostage_fear_and_playermove_rescue",
-          "line": 279,
+          "line": 282,
           "doc": "#95: Hostage monster_scientist + body/skin parsing, gunfire fear/cower, CT +use reassurance, PlayerMove rescue, single +$1000 reward",
           "span": 60
         },
         {
           "name": "test_issues_37_38_65_hl1_tram_door_and_hev_suit",
-          "line": 339,
+          "line": 342,
           "doc": "#37, #38, #65: Tram 1:1 rider carry (no 2x drift), parented tram cabin door + landmark carry, c1a0d glass-blocked HEV suit + boot sequence",
           "span": 85
         },
         {
           "name": "test_issue93_cs16_vgui_buy_menu_and_mouse_hit_testing",
-          "line": 424,
+          "line": 427,
           "doc": "#93: Authentic CS 1.6 VGUI2 Buy Menu layout, mouse hit-testing (rows + quick-buy 100..103), and default keybinds",
-          "span": 56
+          "span": 55
+        },
+        {
+          "name": "test_android_vgui_touch_bridge_pak_zip_vfs_and_mp3",
+          "line": 482,
+          "doc": "",
+          "span": 108
         },
         {
           "name": "run_v0112_gameplay_ai_ui_tests",
-          "line": 480,
+          "line": 590,
           "doc": "",
-          "span": 8
+          "span": 9
         }
       ],
       "deps": [
         "engine/ai",
+        "engine/audio",
         "engine/formats",
         "engine/net",
         "engine/physics",
@@ -22827,6 +23642,119 @@ window.CODEMAP_DATA = {
     }
   ],
   "releases": [
+    {
+      "tag": "v0.11.3",
+      "date": "2026-12-22",
+      "title": "GoldSrc Reborn v0.11.3 \u2014 Android Mobile TBDR Vulkan Ray Tracing, Desktop Engine/VFS/MP3 Parity & Comfortable #11151B Touch UI",
+      "prev_tag": "v0.11.2",
+      "summary": "55 files changed, 5824 insertions(+), 1388 deletions(-)",
+      "commits": [
+        "7c30203 chore(release): GoldSrc Reborn v0.11.3 (Android versionCode 60) (#102)",
+        "2b42024 feat(android,rhi): mobile TBDR Vulkan Ray Tracing, desktop VFS/MP3 parity, and comfortable VGUI2 touch UI (#101)"
+      ],
+      "touched_files": [
+        {
+          "file": ".github/workflows/release.yml",
+          "changes": "4 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "14 +"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "16 +-"
+        },
+        {
+          "file": "README.md",
+          "changes": "35 +-"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "36 +-"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "16 +-"
+        },
+        {
+          "file": "engine/audio/src/mp3_decode.cpp",
+          "changes": "268 ++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/rhi_factory.cpp",
+          "changes": "35 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_device.cpp",
+          "changes": "31 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_device_internal.hpp",
+          "changes": "57 +++"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_frame_record.cpp",
+          "changes": "133 +++---"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_resources.cpp",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_rt_accel.cpp",
+          "changes": "31 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_rt_buffers.cpp",
+          "changes": "34 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_rt_context.hpp",
+          "changes": "6 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_rt_gbuffer.cpp",
+          "changes": "11 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_rt_gbuffer_pass.cpp",
+          "changes": "1307 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_rt_pipelines.cpp",
+          "changes": "83 ++--"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "6 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_ffi.cpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
+          "changes": "2 +-"
+        },
+        {
+          "file": "platform/android/app/build.gradle.kts",
+          "changes": "4 +-"
+        },
+        {
+          "file": "platform/android/app/src/main/cpp/android_bridge_helpers.hpp",
+          "changes": "344 ++++++++++++++++"
+        },
+        {
+          "file": "platform/android/app/src/main/cpp/android_main.cpp",
+          "changes": "436 +++++++++++++-------"
+        },
+        {
+          "file": "platform/android/app/src/main/java/com/goldsrcreborn/app/MainActivity.kt",
+          "changes": "119 +++++-"
+        }
+      ]
+    },
     {
       "tag": "v0.11.2",
       "date": "2026-12-21",
@@ -24830,11 +25758,24 @@ window.CODEMAP_DATA = {
       "tag": "v0.9.6.2",
       "date": "2026-12-13",
       "title": "v0.9.6.2 \u2014 Multiplayer Hotfix",
-      "prev_tag": "v0.9.6.1",
-      "summary": "20 files changed, 375 insertions(+), 193 deletions(-)",
+      "prev_tag": "",
+      "summary": "15 files changed, 310 insertions(+), 123 deletions(-)",
       "commits": [
         "7d0f307 Release v0.9.6.2 \u2014 Multiplayer Hotfix",
-        "289f8b9 Docs: sync all markdown docs and issue templates to v0.9.6.1"
+        "289f8b9 Docs: sync all markdown docs and issue templates to v0.9.6.1",
+        "cd3277a Release v0.9.6.1 \u2014 Gameplay Hotfix & AGENTS.md release system",
+        "1a17f82 docs: Add honest Early Alpha playability status table to README and COMPATIBILITY",
+        "3ee4dd0 v0.9.6: Modern Launcher redesign, Friends tab, F10 Bug Reporter, GitHub Issue Forms & title bar fix",
+        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes",
+        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
+        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
+        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
+        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
+        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
+        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
+        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
+        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
+        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)"
       ],
       "touched_files": [
         {
@@ -24850,28 +25791,12 @@ window.CODEMAP_DATA = {
           "changes": "2 +-"
         },
         {
-          "file": "CONTRIBUTING.md",
-          "changes": "16 +++++--"
-        },
-        {
-          "file": "PRE_V090_PLAN.md",
-          "changes": "2 +"
-        },
-        {
           "file": "README.md",
-          "changes": "16 +++----"
-        },
-        {
-          "file": "docs/ARCHITECTURE.md",
-          "changes": "46 +++++++++---------"
+          "changes": "14 +++---"
         },
         {
           "file": "docs/COMPATIBILITY.md",
-          "changes": "19 ++++----"
-        },
-        {
-          "file": "docs/FRIENDS_AND_INVITES.md",
-          "changes": "36 +++++---------"
+          "changes": "6 +--"
         },
         {
           "file": "docs/ROADMAP.md",
@@ -24910,114 +25835,8 @@ window.CODEMAP_DATA = {
           "changes": "2 +-"
         },
         {
-          "file": "shaders/README.md",
-          "changes": "20 ++++----"
-        },
-        {
           "file": "tests/core_tests.cpp",
           "changes": "108 ++++++++++++++++++++++++++++++++++++++++--"
-        }
-      ]
-    },
-    {
-      "tag": "v0.9.6.1",
-      "date": "2026-12-13",
-      "title": "GoldSrc Reborn v0.9.6.1 \u2014 Gameplay Hotfix",
-      "prev_tag": "",
-      "summary": "19 files changed, 426 insertions(+), 77 deletions(-)",
-      "commits": [
-        "cd3277a Release v0.9.6.1 \u2014 Gameplay Hotfix & AGENTS.md release system",
-        "1a17f82 docs: Add honest Early Alpha playability status table to README and COMPATIBILITY",
-        "3ee4dd0 v0.9.6: Modern Launcher redesign, Friends tab, F10 Bug Reporter, GitHub Issue Forms & title bar fix",
-        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes",
-        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
-        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
-        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
-        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
-        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch",
-        "ce43db5 fix(dx12): complete DLSS 5 (kFeatureDLSS_NR) options, depth preservation, manual hooking & diagnostics",
-        "2405d88 v0.9.2: Fix MSVC Mat4 identity, kBufferTypeMotionVectors, and mvec root signature",
-        "29dea0f v0.9.2: NVIDIA DLSS 5 (3D-Guided Neural Rendering) via Streamline on DirectX 12",
-        "bd81cb8 v0.9.1: In-settings renderer backend selector (DirectX 12 / Vulkan / Metal)",
-        "781319f v0.9.0: DirectX 12 & Metal RHI backends, macOS Cocoa host, unified-memory Vulkan fast path, cl_showfps, net_graph 0..3 & resolution switching",
-        "676c5d7 v0.8.21: Vulkan batched uploads & mipmaps, DEVICE_LOCAL world buffers, frustum culling, batch merging & zero-alloc skinning/AI"
-      ],
-      "touched_files": [
-        {
-          "file": ".github/workflows/release.yml",
-          "changes": "1 +"
-        },
-        {
-          "file": "AGENTS.md",
-          "changes": "65 ++++++++++++++++++++++++++++++++++---------------"
-        },
-        {
-          "file": "CMakeLists.txt",
-          "changes": "2 +-"
-        },
-        {
-          "file": "README.md",
-          "changes": "20 +++++++++++----"
-        },
-        {
-          "file": "docs/COMPATIBILITY.md",
-          "changes": "2 +-"
-        },
-        {
-          "file": "docs/ROADMAP.md",
-          "changes": "8 ++++++"
-        },
-        {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "8 +++---"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "133 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------------------"
-        },
-        {
-          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "6 +++++"
-        },
-        {
-          "file": "engine/world/include/gsr/world/weapons.hpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "engine/world/include/gsr/world/world_simulation.hpp",
-          "changes": "3 ++-"
-        },
-        {
-          "file": "engine/world/src/cs_match.cpp",
-          "changes": "109 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----------"
-        },
-        {
-          "file": "engine/world/src/weapons.cpp",
-          "changes": "6 +++++"
-        },
-        {
-          "file": "engine/world/src/world_simulation.cpp",
-          "changes": "14 ++++++++---"
-        },
-        {
-          "file": "platform/android/app/build.gradle.kts",
-          "changes": "4 +--"
-        },
-        {
-          "file": "platform/desktop/main.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "platform/desktop/main_macos.mm",
-          "changes": "2 +-"
-        },
-        {
-          "file": "tests/core_tests.cpp",
-          "changes": "115 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-"
         }
       ]
     }
