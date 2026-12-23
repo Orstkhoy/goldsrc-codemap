@@ -1,13 +1,13 @@
 {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-22 19:30 UTC",
-  "head_sha": "ca910ed",
+  "generated_at": "2026-12-23 00:01 UTC",
+  "head_sha": "ff477c5",
   "latest_tag": "v0.11.3",
   "totals": {
-    "files": 330,
-    "lines": 160467,
+    "files": 334,
+    "lines": 163303,
     "modules": 21,
-    "symbols": 3012
+    "symbols": 3066
   },
   "cmake_graph": {
     "layers": [
@@ -386,7 +386,7 @@
       "layer": "Core Runtime",
       "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
       "file_count": 25,
-      "total_lines": 20058,
+      "total_lines": 20232,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -437,7 +437,7 @@
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
       "file_count": 20,
-      "total_lines": 14210,
+      "total_lines": 14400,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
@@ -555,6 +555,47 @@
       "used_by": [
         "engine/runtime",
         "tests"
+      ]
+    },
+    {
+      "id": "engine/net",
+      "title": "Multiplayer Netcode, Server Browser & Friends",
+      "layer": "Networking",
+      "summary": "Authoritative UDP NetServer (server, server_gameplay) and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
+      "file_count": 20,
+      "total_lines": 8223,
+      "files": [
+        "engine/net/include/gsr/net/bitbuf.hpp",
+        "engine/net/include/gsr/net/client.hpp",
+        "engine/net/include/gsr/net/invite_code.hpp",
+        "engine/net/include/gsr/net/net_weapons.hpp",
+        "engine/net/include/gsr/net/netchan.hpp",
+        "engine/net/include/gsr/net/protocol.hpp",
+        "engine/net/include/gsr/net/server.hpp",
+        "engine/net/include/gsr/net/server_list_store.hpp",
+        "engine/net/include/gsr/net/udp_socket.hpp",
+        "engine/net/include/gsr/net/voice.hpp",
+        "engine/net/src/client.cpp",
+        "engine/net/src/client_transfer_relay.cpp",
+        "engine/net/src/netchan.cpp",
+        "engine/net/src/server.cpp",
+        "engine/net/src/server_cs_rules.cpp",
+        "engine/net/src/server_gameplay.cpp",
+        "engine/net/src/server_internal.hpp",
+        "engine/net/src/server_list_store.cpp",
+        "engine/net/src/server_projectiles.cpp",
+        "engine/net/src/udp_socket.cpp"
+      ],
+      "depends_on": [
+        "engine/core",
+        "engine/physics",
+        "engine/world"
+      ],
+      "used_by": [
+        "engine/runtime",
+        "engine/ui",
+        "tests",
+        "tools"
       ]
     },
     {
@@ -678,7 +719,7 @@
       "layer": "Platform",
       "summary": "Modularized native desktop hosts (main, desktop_menu, desktop_menu_actions, platform_win32, platform_x11, main_macos, macos_menu) with raw mouse input, live keybind routing, and built-in launcher.",
       "file_count": 9,
-      "total_lines": 6224,
+      "total_lines": 6253,
       "files": [
         "platform/desktop/desktop_common.hpp",
         "platform/desktop/desktop_menu.cpp",
@@ -695,43 +736,6 @@
         "engine/runtime"
       ],
       "used_by": []
-    },
-    {
-      "id": "engine/net",
-      "title": "Multiplayer Netcode, Server Browser & Friends",
-      "layer": "Networking",
-      "summary": "Authoritative UDP NetServer (server, server_gameplay) and predictive NetClient with 100 Hz UserCmds, snapshot interpolation, lag compensation, ADPCM voice chat, server list persistence, and Friends/Invite codes.",
-      "file_count": 16,
-      "total_lines": 5828,
-      "files": [
-        "engine/net/include/gsr/net/bitbuf.hpp",
-        "engine/net/include/gsr/net/client.hpp",
-        "engine/net/include/gsr/net/invite_code.hpp",
-        "engine/net/include/gsr/net/netchan.hpp",
-        "engine/net/include/gsr/net/protocol.hpp",
-        "engine/net/include/gsr/net/server.hpp",
-        "engine/net/include/gsr/net/server_list_store.hpp",
-        "engine/net/include/gsr/net/udp_socket.hpp",
-        "engine/net/include/gsr/net/voice.hpp",
-        "engine/net/src/client.cpp",
-        "engine/net/src/netchan.cpp",
-        "engine/net/src/server.cpp",
-        "engine/net/src/server_gameplay.cpp",
-        "engine/net/src/server_internal.hpp",
-        "engine/net/src/server_list_store.cpp",
-        "engine/net/src/udp_socket.cpp"
-      ],
-      "depends_on": [
-        "engine/core",
-        "engine/physics",
-        "engine/world"
-      ],
-      "used_by": [
-        "engine/runtime",
-        "engine/ui",
-        "tests",
-        "tools"
-      ]
     },
     {
       "id": "platform/windows",
@@ -878,7 +882,7 @@
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1749,
+      "total_lines": 1752,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -939,7 +943,7 @@
       "layer": "Tools",
       "summary": "CI preflight gate (preflight.py), C++/Rust FFI ABI checker (check_ffi_abi.py), lockstep version bumper (bump_version.py), self-hostable UDP relay (gsr_relay), and synthetic BSP exporter.",
       "file_count": 2,
-      "total_lines": 290,
+      "total_lines": 335,
       "files": [
         "tools/export_testmap.cpp",
         "tools/gsr_relay.cpp"
@@ -991,10 +995,22 @@
       "symbol_count": 20
     },
     {
+      "path": "engine/net/src/client.cpp",
+      "module": "engine/net",
+      "lines": 1318,
+      "symbol_count": 44
+    },
+    {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
       "lines": 1313,
       "symbol_count": 42
+    },
+    {
+      "path": "tests/test_multiplayer_ui_v09.cpp",
+      "module": "tests",
+      "lines": 1311,
+      "symbol_count": 12
     },
     {
       "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
@@ -1043,18 +1059,6 @@
       "module": "engine/world",
       "lines": 1283,
       "symbol_count": 1
-    },
-    {
-      "path": "platform/desktop/main_macos.mm",
-      "module": "platform/desktop",
-      "lines": 1279,
-      "symbol_count": 21
-    },
-    {
-      "path": "engine/world/src/cs_match_objectives.cpp",
-      "module": "engine/world",
-      "lines": 1271,
-      "symbol_count": 24
     }
   ],
   "files": [
@@ -1079,7 +1083,7 @@
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 768,
+      "lines": 771,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -6423,10 +6427,17 @@
     {
       "path": "engine/net/include/gsr/net/client.hpp",
       "module": "engine/net",
-      "lines": 230,
+      "lines": 288,
       "ext": ".hpp",
-      "symbol_count": 0,
-      "symbols": [],
+      "symbol_count": 1,
+      "symbols": [
+        {
+          "name": "stun_reflexive_address",
+          "line": 72,
+          "doc": "",
+          "span": 217
+        }
+      ],
       "deps": [
         "engine/core",
         "engine/net",
@@ -6507,12 +6518,86 @@
       ]
     },
     {
+      "path": "engine/net/include/gsr/net/net_weapons.hpp",
+      "module": "engine/net",
+      "lines": 203,
+      "ext": ".hpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "ascii_ieq",
+          "line": 81,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "net_weapon_meta",
+          "line": 94,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "is_cs16_net_weapon",
+          "line": 99,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "net_weapon_id_from_classname",
+          "line": 103,
+          "doc": "",
+          "span": 25
+        },
+        {
+          "name": "net_weapon_classname",
+          "line": 128,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "net_weapon_display_name",
+          "line": 132,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "net_weapon_fire_sound",
+          "line": 136,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "crc32_ieee",
+          "line": 145,
+          "doc": "Standard IEEE 802.3 CRC32 (poly 0xEDB88320) for .bsp integrity verification across FastDL and UDP map transfer.",
+          "span": 22
+        },
+        {
+          "name": "sanitize_download_map_basename",
+          "line": 167,
+          "doc": "Rejects '..', '/', '\\', ':', control chars, or non-[a-zA-Z0-9_-] basenames; returns \"<lower_base>.bsp\" or empty.",
+          "span": 37
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
       "path": "engine/net/include/gsr/net/netchan.hpp",
       "module": "engine/net",
-      "lines": 83,
+      "lines": 101,
       "ext": ".hpp",
-      "symbol_count": 0,
-      "symbols": [],
+      "symbol_count": 1,
+      "symbols": [
+        {
+          "name": "set_relay_tunnel",
+          "line": 38,
+          "doc": "",
+          "span": 64
+        }
+      ],
       "deps": [
         "engine/core",
         "engine/net"
@@ -6521,7 +6606,7 @@
     {
       "path": "engine/net/include/gsr/net/protocol.hpp",
       "module": "engine/net",
-      "lines": 252,
+      "lines": 340,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -6534,33 +6619,33 @@
     {
       "path": "engine/net/include/gsr/net/server.hpp",
       "module": "engine/net",
-      "lines": 240,
+      "lines": 352,
       "ext": ".hpp",
       "symbol_count": 4,
       "symbols": [
         {
+          "name": "stun_reflexive_address",
+          "line": 103,
+          "doc": "",
+          "span": 12
+        },
+        {
           "name": "set_world_entity_states",
-          "line": 86,
+          "line": 115,
           "doc": "",
           "span": 3
         },
         {
           "name": "set_npc_states",
-          "line": 89,
-          "doc": "",
-          "span": 3
-        },
-        {
-          "name": "set_bot_states",
-          "line": 92,
+          "line": 118,
           "doc": "",
           "span": 5
         },
         {
           "name": "take_bot_hit_events",
-          "line": 97,
+          "line": 123,
           "doc": "",
-          "span": 144
+          "span": 230
         }
       ],
       "deps": [
@@ -6633,9 +6718,9 @@
     {
       "path": "engine/net/src/client.cpp",
       "module": "engine/net",
-      "lines": 1210,
+      "lines": 1318,
       "ext": ".cpp",
-      "symbol_count": 41,
+      "symbol_count": 44,
       "symbols": [
         {
           "name": "lerp_angle",
@@ -6647,31 +6732,31 @@
           "name": "is_safe_map_name",
           "line": 23,
           "doc": "",
-          "span": 21
+          "span": 4
         },
         {
           "name": "hermite_vec3",
-          "line": 44,
+          "line": 27,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetClient::NetClient",
-          "line": 60,
+          "line": 43,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::connect",
-          "line": 66,
+          "line": 49,
           "doc": "",
-          "span": 71
+          "span": 86
         },
         {
           "name": "NetClient::disconnect",
-          "line": 137,
+          "line": 135,
           "doc": "",
-          "span": 21
+          "span": 23
         },
         {
           "name": "NetClient::set_interp_delay",
@@ -6710,176 +6795,194 @@
           "span": 8
         },
         {
-          "name": "NetClient::send_rcon",
+          "name": "NetClient::send_buy_request",
           "line": 209,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "NetClient::send_rcon",
+          "line": 218,
           "doc": "",
           "span": 10
         },
         {
           "name": "NetClient::send_voice_pcm",
-          "line": 219,
+          "line": 228,
           "doc": "",
           "span": 21
         },
         {
           "name": "NetClient::tick",
-          "line": 240,
+          "line": 249,
           "doc": "",
           "span": 9
         },
         {
           "name": "NetClient::send_user_cmd",
-          "line": 249,
+          "line": 258,
           "doc": "",
-          "span": 54
+          "span": 61
         },
         {
           "name": "NetClient::handle_oob",
-          "line": 303,
+          "line": 319,
           "doc": "",
-          "span": 68
+          "span": 83
         },
         {
           "name": "NetClient::handle_payload",
-          "line": 371,
+          "line": 402,
           "doc": "",
-          "span": 320
+          "span": 377
         },
         {
           "name": "NetClient::update_bandwidth_stats",
-          "line": 691,
+          "line": 779,
           "doc": "",
           "span": 23
         },
         {
           "name": "NetClient::net_graph_stats",
-          "line": 714,
+          "line": 802,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetClient::poll",
-          "line": 730,
+          "line": 818,
           "doc": "",
-          "span": 49
+          "span": 62
         },
         {
           "name": "NetClient::reconcile_local_player",
-          "line": 779,
+          "line": 880,
           "doc": "",
-          "span": 87
+          "span": 85
         },
         {
           "name": "NetClient::sample_reconcile_offset_goldsrc",
-          "line": 866,
+          "line": 965,
           "doc": "",
-          "span": 17
+          "span": 16
         },
         {
           "name": "NetClient::sample_remote_players",
-          "line": 883,
+          "line": 981,
           "doc": "",
-          "span": 118
+          "span": 116
         },
         {
           "name": "NetClient::active_players",
-          "line": 1001,
+          "line": 1097,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetClient::local_player_state",
-          "line": 1017,
+          "line": 1113,
           "doc": "",
           "span": 5
         },
         {
           "name": "NetClient::take_chat_events",
-          "line": 1022,
+          "line": 1118,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_kill_events",
-          "line": 1028,
+          "line": 1124,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_weapon_fire_events",
-          "line": 1034,
+          "line": 1130,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_world_entity_states",
-          "line": 1040,
+          "line": 1136,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetClient::take_map_change_event",
-          "line": 1048,
+          "line": 1144,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_hit_confirm_events",
-          "line": 1054,
+          "line": 1150,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_projectile_events",
-          "line": 1060,
+          "line": 1156,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::take_npc_states",
-          "line": 1066,
+          "line": 1162,
           "doc": "",
           "span": 8
         },
         {
+          "name": "NetClient::take_loadout_sync",
+          "line": 1170,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "NetClient::take_pickup_events",
+          "line": 1176,
+          "doc": "",
+          "span": 6
+        },
+        {
           "name": "NetClient::take_rcon_replies",
-          "line": 1074,
+          "line": 1182,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::consume_voice_packets",
-          "line": 1080,
+          "line": 1188,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetClient::active_voice_speakers",
-          "line": 1086,
+          "line": 1194,
           "doc": "",
           "span": 18
         },
         {
           "name": "LanScanner::start_scan",
-          "line": 1104,
+          "line": 1212,
           "doc": "=============================================================================",
           "span": 16
         },
         {
           "name": "LanScanner::query_a2s_info",
-          "line": 1120,
+          "line": 1228,
           "doc": "",
           "span": 13
         },
         {
           "name": "LanScanner::poll",
-          "line": 1133,
+          "line": 1241,
           "doc": "",
           "span": 73
         },
         {
           "name": "LanScanner::stop",
-          "line": 1206,
+          "line": 1314,
           "doc": "",
           "span": 5
         }
@@ -6890,11 +6993,84 @@
       ]
     },
     {
+      "path": "engine/net/src/client_transfer_relay.cpp",
+      "module": "engine/net",
+      "lines": 407,
+      "ext": ".cpp",
+      "symbol_count": 10,
+      "symbols": [
+        {
+          "name": "NetClient::configure_relay",
+          "line": 31,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "NetClient::send_raw_to_server",
+          "line": 36,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "NetClient::send_stun_and_hole_punch",
+          "line": 40,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "NetClient::unwrap_relay_datagram",
+          "line": 58,
+          "doc": "",
+          "span": 52
+        },
+        {
+          "name": "NetClient::begin_inband_map_download",
+          "line": 110,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "NetClient::cancel_map_download",
+          "line": 138,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "NetClient::pump_map_download_requests",
+          "line": 149,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "NetClient::handle_map_chunk_data",
+          "line": 177,
+          "doc": "",
+          "span": 55
+        },
+        {
+          "name": "NetClient::take_completed_map_download",
+          "line": 232,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "fetch_fastdl_map_http",
+          "line": 242,
+          "doc": "",
+          "span": 166
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/net"
+      ]
+    },
+    {
       "path": "engine/net/src/netchan.cpp",
       "module": "engine/net",
-      "lines": 315,
+      "lines": 329,
       "ext": ".cpp",
-      "symbol_count": 8,
+      "symbol_count": 9,
       "symbols": [
         {
           "name": "seq_gt",
@@ -6915,34 +7091,40 @@
           "span": 6
         },
         {
-          "name": "NetChannel::reset",
+          "name": "send_via_optional_relay",
           "line": 32,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "NetChannel::reset",
+          "line": 58,
           "doc": "",
           "span": 29
         },
         {
           "name": "NetChannel::queue_reliable",
-          "line": 61,
+          "line": 87,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetChannel::queue_unreliable",
-          "line": 67,
+          "line": 93,
           "doc": "",
-          "span": 8
+          "span": 7
         },
         {
           "name": "NetChannel::transmit",
-          "line": 75,
+          "line": 100,
           "doc": "",
-          "span": 74
+          "span": 72
         },
         {
           "name": "NetChannel::process_packet",
-          "line": 149,
+          "line": 172,
           "doc": "",
-          "span": 167
+          "span": 158
         }
       ],
       "deps": [
@@ -6952,177 +7134,259 @@
     {
       "path": "engine/net/src/server.cpp",
       "module": "engine/net",
-      "lines": 840,
+      "lines": 957,
       "ext": ".cpp",
-      "symbol_count": 28,
+      "symbol_count": 31,
       "symbols": [
         {
           "name": "NetServer::NetServer",
-          "line": 4,
+          "line": 5,
           "doc": "",
           "span": 7
         },
         {
-          "name": "NetServer::start",
-          "line": 11,
+          "name": "NetServer::send_raw_to",
+          "line": 12,
           "doc": "",
-          "span": 58
+          "span": 5
+        },
+        {
+          "name": "NetServer::start",
+          "line": 17,
+          "doc": "",
+          "span": 68
         },
         {
           "name": "NetServer::stop",
-          "line": 69,
+          "line": 85,
           "doc": "",
-          "span": 18
+          "span": 19
+        },
+        {
+          "name": "NetServer::set_game_dir",
+          "line": 104,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "NetServer::set_bot_states",
+          "line": 111,
+          "doc": "",
+          "span": 20
         },
         {
           "name": "NetServer::set_map_info",
-          "line": 87,
+          "line": 131,
           "doc": "",
-          "span": 15
+          "span": 19
         },
         {
           "name": "NetServer::set_move_params",
-          "line": 102,
+          "line": 150,
           "doc": "",
           "span": 9
         },
         {
           "name": "NetServer::apply_external_damage",
-          "line": 111,
+          "line": 159,
           "doc": "",
-          "span": 12
+          "span": 23
         },
         {
           "name": "NetServer::set_spawn_points",
-          "line": 123,
+          "line": 182,
           "doc": "",
           "span": 4
         },
         {
           "name": "NetServer::connected_player_count",
-          "line": 127,
+          "line": 186,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetServer::pick_balanced_team",
-          "line": 135,
+          "line": 194,
           "doc": "",
           "span": 14
         },
         {
           "name": "NetServer::is_ip_banned",
-          "line": 149,
+          "line": 208,
           "doc": "",
           "span": 4
         },
         {
           "name": "NetServer::issue_challenge",
-          "line": 153,
+          "line": 212,
           "doc": "",
           "span": 26
         },
         {
           "name": "NetServer::verify_challenge",
-          "line": 179,
+          "line": 238,
           "doc": "",
           "span": 12
         },
         {
           "name": "NetServer::spawn_player",
-          "line": 191,
+          "line": 250,
           "doc": "",
-          "span": 75
+          "span": 102
         },
         {
           "name": "NetServer::send_reliable_to_all",
-          "line": 266,
+          "line": 352,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetServer::broadcast_chat",
-          "line": 274,
+          "line": 360,
           "doc": "",
           "span": 21
         },
         {
           "name": "NetServer::send_match_state_to",
-          "line": 295,
+          "line": 381,
           "doc": "",
           "span": 14
         },
         {
           "name": "NetServer::broadcast_match_state",
-          "line": 309,
+          "line": 395,
           "doc": "",
           "span": 14
         },
         {
           "name": "NetServer::set_allow_sprint",
-          "line": 323,
+          "line": 409,
           "doc": "",
           "span": 16
         },
         {
           "name": "NetServer::kick_player",
-          "line": 339,
+          "line": 425,
           "doc": "",
-          "span": 26
+          "span": 25
         },
         {
           "name": "NetServer::ban_ip",
-          "line": 365,
+          "line": 450,
           "doc": "",
           "span": 12
         },
         {
           "name": "NetServer::unban_all",
-          "line": 377,
+          "line": 462,
           "doc": "",
           "span": 4
         },
         {
           "name": "NetServer::status_report",
-          "line": 381,
+          "line": 466,
           "doc": "",
-          "span": 22
+          "span": 23
         },
         {
           "name": "NetServer::restart_match",
-          "line": 403,
+          "line": 489,
           "doc": "",
-          "span": 22
+          "span": 27
         },
         {
           "name": "NetServer::trigger_map_change",
-          "line": 425,
+          "line": 516,
           "doc": "",
-          "span": 21
+          "span": 27
         },
         {
           "name": "NetServer::take_pending_map_change",
-          "line": 446,
+          "line": 543,
           "doc": "",
           "span": 6
         },
         {
           "name": "NetServer::execute_rcon_command",
-          "line": 452,
+          "line": 549,
           "doc": "",
           "span": 57
         },
         {
           "name": "NetServer::handle_rcon_packet",
-          "line": 509,
+          "line": 606,
+          "doc": "",
+          "span": 67
+        },
+        {
+          "name": "NetServer::handle_oob_packet",
+          "line": 673,
+          "doc": "",
+          "span": 285
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "engine/net/src/server_cs_rules.cpp",
+      "module": "engine/net",
+      "lines": 477,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "NetServer::init_cs_round_director",
+          "line": 7,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "NetServer::is_client_in_buy_zone",
+          "line": 26,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "NetServer::send_loadout_sync",
+          "line": 50,
+          "doc": "",
+          "span": 59
+        },
+        {
+          "name": "NetServer::send_cs_round_state_to",
+          "line": 109,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "NetServer::broadcast_cs_round_state",
+          "line": 124,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "NetServer::start_new_cs_round",
+          "line": 133,
           "doc": "",
           "span": 66
         },
         {
-          "name": "NetServer::handle_oob_packet",
-          "line": 575,
+          "name": "NetServer::end_cs_round",
+          "line": 199,
           "doc": "",
-          "span": 266
+          "span": 43
+        },
+        {
+          "name": "NetServer::handle_buy_request",
+          "line": 242,
+          "doc": "",
+          "span": 82
+        },
+        {
+          "name": "NetServer::step_cs_round_director",
+          "line": 324,
+          "doc": "",
+          "span": 154
         }
       ],
       "deps": []
@@ -7130,81 +7394,99 @@
     {
       "path": "engine/net/src/server_gameplay.cpp",
       "module": "engine/net",
-      "lines": 906,
+      "lines": 1138,
       "ext": ".cpp",
-      "symbol_count": 12,
+      "symbol_count": 15,
       "symbols": [
         {
-          "name": "NetServer::sample_lag_comp_origin",
-          "line": 4,
+          "name": "NetServer::lerp_history_ring",
+          "line": 5,
           "doc": "",
-          "span": 14
+          "span": 56
+        },
+        {
+          "name": "NetServer::sample_lag_comp_origin",
+          "line": 61,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "NetServer::sample_bot_lag_comp_origin",
+          "line": 66,
+          "doc": "",
+          "span": 17
         },
         {
           "name": "NetServer::send_hit_confirm",
-          "line": 18,
+          "line": 83,
           "doc": "",
           "span": 12
         },
         {
           "name": "NetServer::apply_damage",
-          "line": 30,
+          "line": 95,
           "doc": "",
-          "span": 73
+          "span": 117
         },
         {
           "name": "NetServer::resolve_hitscan",
-          "line": 103,
+          "line": 212,
           "doc": "",
-          "span": 219
+          "span": 188
+        },
+        {
+          "name": "NetServer::resolve_cs_fire",
+          "line": 400,
+          "doc": "",
+          "span": 31
         },
         {
           "name": "NetServer::handle_client_payload",
-          "line": 322,
+          "line": 431,
           "doc": "",
-          "span": 223
+          "span": 272
         },
         {
           "name": "NetServer::process_incoming",
-          "line": 545,
+          "line": 703,
           "doc": "",
-          "span": 32
+          "span": 87
         },
         {
           "name": "NetServer::build_player_state",
-          "line": 577,
+          "line": 790,
           "doc": "",
-          "span": 27
+          "span": 35
         },
         {
           "name": "NetServer::broadcast_snapshots",
-          "line": 604,
+          "line": 825,
           "doc": "",
-          "span": 156
+          "span": 153
         },
         {
           "name": "NetServer::check_match_rules",
-          "line": 760,
+          "line": 978,
           "doc": "",
-          "span": 81
+          "span": 83
         },
         {
           "name": "NetServer::register_invite_token",
-          "line": 841,
+          "line": 1061,
           "doc": "",
           "span": 8
         },
         {
           "name": "NetServer::validate_invite_token",
-          "line": 849,
+          "line": 1069,
           "doc": "",
           "span": 7
         },
         {
           "name": "NetServer::tick",
-          "line": 856,
+          "line": 1076,
           "doc": "",
-          "span": 51
+          "span": 63
         }
       ],
       "deps": []
@@ -7212,61 +7494,79 @@
     {
       "path": "engine/net/src/server_internal.hpp",
       "module": "engine/net",
-      "lines": 166,
+      "lines": 308,
       "ext": ".hpp",
-      "symbol_count": 9,
+      "symbol_count": 12,
       "symbols": [
         {
-          "name": "ray_intersects_aabb",
-          "line": 37,
+          "name": "lerp_angle_rad",
+          "line": 47,
           "doc": "",
-          "span": 27
+          "span": 6
+        },
+        {
+          "name": "ray_intersects_aabb",
+          "line": 53,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "trace_player_hitgroups_goldsrc",
+          "line": 83,
+          "doc": "Left/Right Legs, and Tactical Shield (strictly gated behind `allow_shield`).",
+          "span": 109
+        },
+        {
+          "name": "hitgroup_damage_multiplier",
+          "line": 192,
+          "doc": "",
+          "span": 14
         },
         {
           "name": "player_state_differs",
-          "line": 64,
+          "line": 206,
           "doc": "",
           "span": 19
         },
         {
           "name": "trim_sv",
-          "line": 83,
+          "line": 225,
           "doc": "",
           "span": 6
         },
         {
           "name": "iequals",
-          "line": 89,
+          "line": 231,
           "doc": "",
           "span": 11
         },
         {
           "name": "team_name_str",
-          "line": 100,
+          "line": 242,
           "doc": "",
           "span": 10
         },
         {
           "name": "csprng_u32",
-          "line": 110,
+          "line": 252,
           "doc": "",
           "span": 19
         },
         {
           "name": "constant_time_equals",
-          "line": 129,
+          "line": 271,
           "doc": "",
           "span": 11
         },
         {
           "name": "is_valid_map_name",
-          "line": 140,
+          "line": 282,
           "doc": "",
           "span": 15
         },
         {
           "name": "game_mode_str",
-          "line": 155,
+          "line": 297,
           "doc": "",
           "span": 12
         }
@@ -7431,6 +7731,70 @@
       "deps": [
         "engine/net"
       ]
+    },
+    {
+      "path": "engine/net/src/server_projectiles.cpp",
+      "module": "engine/net",
+      "lines": 419,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "NetServer::set_map_binary",
+          "line": 7,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "NetServer::set_map_pickups",
+          "line": 17,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "NetServer::set_bombsite_centers",
+          "line": 29,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "NetServer::handle_map_chunk_request",
+          "line": 33,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "NetServer::spawn_server_projectile",
+          "line": 61,
+          "doc": "",
+          "span": 96
+        },
+        {
+          "name": "NetServer::detonate_client_satchels",
+          "line": 157,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "NetServer::step_server_projectiles",
+          "line": 165,
+          "doc": "",
+          "span": 160
+        },
+        {
+          "name": "NetServer::send_all_pickup_states_to",
+          "line": 325,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "NetServer::step_server_pickups",
+          "line": 338,
+          "doc": "",
+          "span": 82
+        }
+      ],
+      "deps": []
     },
     {
       "path": "engine/net/src/udp_socket.cpp",
@@ -12205,7 +12569,7 @@
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 1027,
+      "lines": 1030,
       "ext": ".hpp",
       "symbol_count": 9,
       "symbols": [
@@ -12213,55 +12577,55 @@
           "name": "hit_test_launcher",
           "line": 124,
           "doc": "",
-          "span": 153
+          "span": 155
         },
         {
           "name": "view_punch_angle_deg",
-          "line": 277,
+          "line": 279,
           "doc": "",
           "span": 7
         },
         {
           "name": "has_active_weapon_loop_sound",
-          "line": 284,
+          "line": 286,
           "doc": "",
           "span": 94
         },
         {
           "name": "is_gameplay_overlay_open",
-          "line": 378,
+          "line": 380,
           "doc": "",
           "span": 38
         },
         {
           "name": "active_graphics_backend",
-          "line": 416,
+          "line": 418,
           "doc": "",
           "span": 3
         },
         {
           "name": "neural_render_status",
-          "line": 419,
+          "line": 421,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_caps",
-          "line": 422,
+          "line": 424,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_status",
-          "line": 425,
+          "line": 427,
           "doc": "",
           "span": 3
         },
         {
           "name": "rt_scene_stats",
-          "line": 428,
+          "line": 430,
           "doc": "",
-          "span": 600
+          "span": 601
         }
       ],
       "deps": [
@@ -13149,9 +13513,9 @@
     {
       "path": "engine/runtime/src/engine_combat_damage.cpp",
       "module": "engine/runtime",
-      "lines": 1167,
+      "lines": 1176,
       "ext": ".cpp",
-      "symbol_count": 9,
+      "symbol_count": 10,
       "symbols": [
         {
           "name": "ray_intersects_aabb_g",
@@ -13190,20 +13554,26 @@
           "span": 40
         },
         {
-          "name": "Engine::active_net_weapon_id",
+          "name": "Engine::active_net_weapon_code",
           "line": 979,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "Engine::active_net_weapon_id",
+          "line": 988,
           "doc": "",
           "span": 31
         },
         {
           "name": "Engine::apply_cs_damage",
-          "line": 1010,
+          "line": 1019,
           "doc": "",
           "span": 66
         },
         {
           "name": "Engine::respawn_player",
-          "line": 1076,
+          "line": 1085,
           "doc": "",
           "span": 92
         }
@@ -13217,7 +13587,7 @@
     {
       "path": "engine/runtime/src/engine_commands.cpp",
       "module": "engine/runtime",
-      "lines": 1081,
+      "lines": 1086,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13225,7 +13595,7 @@
           "name": "Engine::register_default_cvars_and_commands",
           "line": 31,
           "doc": "",
-          "span": 1051
+          "span": 1056
         }
       ],
       "deps": [
@@ -13237,7 +13607,7 @@
     {
       "path": "engine/runtime/src/engine_cs_commands.cpp",
       "module": "engine/runtime",
-      "lines": 314,
+      "lines": 346,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13245,7 +13615,7 @@
           "name": "Engine::register_cs_gameplay_commands",
           "line": 32,
           "doc": "",
-          "span": 283
+          "span": 315
         }
       ],
       "deps": [
@@ -13350,7 +13720,7 @@
     {
       "path": "engine/runtime/src/engine_frame.cpp",
       "module": "engine/runtime",
-      "lines": 1088,
+      "lines": 1123,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13358,7 +13728,7 @@
           "name": "Engine::step_player",
           "line": 30,
           "doc": "",
-          "span": 1059
+          "span": 1094
         }
       ],
       "deps": [
@@ -13682,7 +14052,7 @@
     {
       "path": "engine/runtime/src/engine_net_diag.cpp",
       "module": "engine/runtime",
-      "lines": 812,
+      "lines": 888,
       "ext": ".cpp",
       "symbol_count": 30,
       "symbols": [
@@ -13696,175 +14066,175 @@
           "name": "Engine::host_lan_server",
           "line": 41,
           "doc": "",
-          "span": 87
+          "span": 103
         },
         {
           "name": "is_numeric_ipv4_host",
-          "line": 128,
+          "line": 144,
           "doc": "",
           "span": 12
         },
         {
           "name": "Engine::poll_async_dns_connect",
-          "line": 140,
+          "line": 156,
           "doc": "",
-          "span": 46
+          "span": 57
         },
         {
           "name": "Engine::connect_to_server",
-          "line": 186,
+          "line": 213,
           "doc": "",
-          "span": 58
+          "span": 69
         },
         {
           "name": "Engine::disconnect_multiplayer",
-          "line": 244,
+          "line": 282,
           "doc": "",
           "span": 22
         },
         {
           "name": "Engine::discover_installed_mods",
-          "line": 266,
+          "line": 304,
           "doc": "",
           "span": 122
         },
         {
           "name": "Engine::cycle_spectator_cam_mode",
-          "line": 388,
+          "line": 426,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::cycle_spectator_target",
-          "line": 397,
+          "line": 435,
           "doc": "",
           "span": 25
         },
         {
           "name": "Engine::discover_steam_halflife_root",
-          "line": 422,
+          "line": 460,
           "doc": "",
           "span": 60
         },
         {
           "name": "Engine::active_backend_display_name",
-          "line": 482,
+          "line": 520,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::format_system_diagnostics",
-          "line": 491,
+          "line": 529,
           "doc": "",
           "span": 33
         },
         {
           "name": "Engine::capture_bug_report",
-          "line": 524,
+          "line": 562,
           "doc": "",
           "span": 29
         },
         {
           "name": "Engine::build_github_bug_url",
-          "line": 553,
+          "line": 591,
           "doc": "",
           "span": 60
         },
         {
           "name": "Engine::is_hl1_campaign_map",
-          "line": 613,
+          "line": 651,
           "doc": "",
           "span": 19
         },
         {
           "name": "Engine::send_chat_message",
-          "line": 632,
+          "line": 670,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::open_chat_input",
-          "line": 642,
+          "line": 680,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::chat_input_append_char",
-          "line": 648,
+          "line": 686,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::chat_input_backspace",
-          "line": 655,
+          "line": 693,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::chat_input_submit",
-          "line": 661,
+          "line": 699,
           "doc": "",
           "span": 11
         },
         {
           "name": "Engine::chat_input_cancel",
-          "line": 672,
+          "line": 710,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::start_lan_scan",
-          "line": 677,
+          "line": 715,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::scan_internet_servers",
-          "line": 681,
+          "line": 719,
           "doc": "",
           "span": 15
         },
         {
           "name": "Engine::probe_server_addresses",
-          "line": 696,
+          "line": 734,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::load_multiplayer_stores",
-          "line": 700,
+          "line": 738,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::save_multiplayer_stores",
-          "line": 704,
+          "line": 742,
           "doc": "",
           "span": 4
         },
         {
           "name": "Engine::generate_active_invite_code",
-          "line": 708,
+          "line": 746,
           "doc": "",
-          "span": 19
+          "span": 21
         },
         {
           "name": "Engine::join_by_invite_code",
-          "line": 727,
+          "line": 767,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::multiplayer_status_summary",
-          "line": 736,
+          "line": 776,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::drain_net_client_events",
-          "line": 756,
+          "line": 796,
           "doc": "",
-          "span": 57
+          "span": 93
         }
       ],
       "deps": [
@@ -13932,7 +14302,7 @@
     {
       "path": "engine/runtime/src/engine_remote_models.cpp",
       "module": "engine/runtime",
-      "lines": 1035,
+      "lines": 1038,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13940,7 +14310,7 @@
           "name": "Engine::update_remote_player_meshes",
           "line": 32,
           "doc": "",
-          "span": 1004
+          "span": 1007
         }
       ],
       "deps": [
@@ -14278,7 +14648,7 @@
     {
       "path": "engine/runtime/src/engine_world_load.cpp",
       "module": "engine/runtime",
-      "lines": 1257,
+      "lines": 1268,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -14328,7 +14698,7 @@
           "name": "Engine::load_bsp_memory",
           "line": 245,
           "doc": "",
-          "span": 1013
+          "span": 1024
         }
       ],
       "deps": [
@@ -20261,7 +20631,7 @@
     {
       "path": "platform/desktop/main.cpp",
       "module": "platform/desktop",
-      "lines": 281,
+      "lines": 310,
       "ext": ".cpp",
       "symbol_count": 3,
       "symbols": [
@@ -20275,11 +20645,11 @@
           "name": "print_usage",
           "line": 28,
           "doc": "",
-          "span": 250
+          "span": 279
         },
         {
           "name": "main",
-          "line": 278,
+          "line": 307,
           "doc": "",
           "span": 4
         }
@@ -22236,9 +22606,9 @@
     {
       "path": "tests/test_multiplayer_ui_v09.cpp",
       "module": "tests",
-      "lines": 1121,
+      "lines": 1311,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 12,
       "symbols": [
         {
           "name": "test_v0820_bots_and_graphics",
@@ -22301,10 +22671,16 @@
           "span": 155
         },
         {
-          "name": "run_multiplayer_ui_v09_tests",
+          "name": "test_v0114_authoritative_mp_relay_and_fastdl",
           "line": 1110,
           "doc": "",
-          "span": 12
+          "span": 189
+        },
+        {
+          "name": "run_multiplayer_ui_v09_tests",
+          "line": 1299,
+          "doc": "",
+          "span": 13
         }
       ],
       "deps": []
@@ -22843,7 +23219,7 @@
     {
       "path": "tools/gsr_relay.cpp",
       "module": "tools",
-      "lines": 268,
+      "lines": 313,
       "ext": ".cpp",
       "symbol_count": 5,
       "symbols": [
@@ -22857,25 +23233,25 @@
           "name": "now_sec",
           "line": 29,
           "doc": "",
-          "span": 23
+          "span": 27
         },
         {
           "name": "addr_key",
-          "line": 52,
+          "line": 56,
           "doc": "",
           "span": 4
         },
         {
           "name": "is_valid_legacy_master_query",
-          "line": 56,
+          "line": 60,
           "doc": "",
           "span": 20
         },
         {
           "name": "main",
-          "line": 76,
+          "line": 80,
           "doc": "",
-          "span": 193
+          "span": 234
         }
       ],
       "deps": [
@@ -23417,12 +23793,13 @@
   ],
   "releases": [
     {
-      "tag": "main @ ca910ed",
-      "date": "2026-12-22",
-      "title": "Unreleased main Work (3 commits ahead of v0.11.3)",
+      "tag": "main @ ff477c5",
+      "date": "2026-12-23",
+      "title": "Unreleased main Work (4 commits ahead of v0.11.3)",
       "prev_tag": "v0.11.3",
-      "summary": "54 files changed, 2655 insertions(+), 3091 deletions(-)",
+      "summary": "68 files changed, 5838 insertions(+), 3438 deletions(-)",
       "commits": [
+        "ff477c5 feat(net,runtime): authoritative CS 1.6 MP, lerped lag comp, RelayForward & FastDL (#105)",
         "ca910ed refactor(net,ui,docs): archive Friends social layer and ship stateless Room Codes (#104)",
         "f99d275 fix(combat,hostages,weapons): fix CS bot TTK (#99), hostage rescue (#100) & ship all 14 HL1 weapons (#103)",
         "2469906 Update AGENTS.md"
@@ -23434,7 +23811,7 @@
         },
         {
           "file": "CMakeLists.txt",
-          "changes": "2 +-"
+          "changes": "5 +-"
         },
         {
           "file": "docs/README.md",
@@ -23457,28 +23834,72 @@
           "changes": "58 +++-"
         },
         {
+          "file": "engine/net/include/gsr/net/client.hpp",
+          "changes": "62 +++-"
+        },
+        {
           "file": "engine/net/include/gsr/net/friends.hpp",
-          "changes": "379 ---------------------"
+          "changes": "379 --------------------"
         },
         {
           "file": "engine/net/include/gsr/net/invite_code.hpp",
           "changes": "188 ++++++++++"
         },
         {
+          "file": "engine/net/include/gsr/net/net_weapons.hpp",
+          "changes": "203 +++++++++++"
+        },
+        {
+          "file": "engine/net/include/gsr/net/netchan.hpp",
+          "changes": "20 +-"
+        },
+        {
           "file": "engine/net/include/gsr/net/protocol.hpp",
-          "changes": "5 -"
+          "changes": "97 +++++-"
+        },
+        {
+          "file": "engine/net/include/gsr/net/server.hpp",
+          "changes": "144 +++++++-"
         },
         {
           "file": "engine/net/src/client.cpp",
-          "changes": "2 +-"
+          "changes": "262 +++++++++-----"
+        },
+        {
+          "file": "engine/net/src/client_transfer_relay.cpp",
+          "changes": "407 ++++++++++++++++++++++"
         },
         {
           "file": "engine/net/src/friends.cpp",
           "changes": "627 ----------------------------------"
         },
         {
+          "file": "engine/net/src/netchan.cpp",
+          "changes": "46 ++-"
+        },
+        {
+          "file": "engine/net/src/server.cpp",
+          "changes": "207 ++++++++---"
+        },
+        {
+          "file": "engine/net/src/server_cs_rules.cpp",
+          "changes": "477 ++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/net/src/server_gameplay.cpp",
+          "changes": "566 +++++++++++++++++++++---------"
+        },
+        {
+          "file": "engine/net/src/server_internal.hpp",
+          "changes": "142 ++++++++"
+        },
+        {
+          "file": "engine/net/src/server_projectiles.cpp",
+          "changes": "419 +++++++++++++++++++++++"
+        },
+        {
           "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "26 +-"
+          "changes": "29 +-"
         },
         {
           "file": "engine/runtime/src/dialog_controller.cpp",
@@ -23494,19 +23915,23 @@
         },
         {
           "file": "engine/runtime/src/engine_combat_damage.cpp",
-          "changes": "1167 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+          "changes": "1176 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
         },
         {
           "file": "engine/runtime/src/engine_commands.cpp",
-          "changes": "26 +-"
+          "changes": "31 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_cs_commands.cpp",
+          "changes": "32 ++"
         },
         {
           "file": "engine/runtime/src/engine_frame.cpp",
-          "changes": "30 +-"
+          "changes": "75 ++--"
         },
         {
           "file": "engine/runtime/src/engine_net_diag.cpp",
-          "changes": "55 ++-"
+          "changes": "141 ++++++--"
         },
         {
           "file": "engine/runtime/src/engine_remote_mdl_cache.cpp",
@@ -23514,7 +23939,7 @@
         },
         {
           "file": "engine/runtime/src/engine_remote_models.cpp",
-          "changes": "54 ++-"
+          "changes": "57 +++-"
         },
         {
           "file": "engine/runtime/src/engine_render.cpp",
@@ -23523,6 +23948,10 @@
         {
           "file": "engine/runtime/src/engine_vgui_menus.cpp",
           "changes": "2 -"
+        },
+        {
+          "file": "engine/runtime/src/engine_world_load.cpp",
+          "changes": "11 +"
         },
         {
           "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
@@ -23535,58 +23964,6 @@
         {
           "file": "engine/ui/src/hud_menus.cpp",
           "changes": "251 +++++---------"
-        },
-        {
-          "file": "engine/ui/src/multiplayer_dialogs.cpp",
-          "changes": "337 +++---------------"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "19 +-"
-        },
-        {
-          "file": "engine/world/include/gsr/world/mod_weapons.hpp",
-          "changes": "3 +"
-        },
-        {
-          "file": "engine/world/include/gsr/world/weapons.hpp",
-          "changes": "11 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_ballistics.cpp",
-          "changes": "4 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_combat.cpp",
-          "changes": "35 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match_dm.cpp",
-          "changes": "11 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match_objectives.cpp",
-          "changes": "64 +++-"
-        },
-        {
-          "file": "engine/world/src/cs_match_tactical.cpp",
-          "changes": "4 +-"
-        },
-        {
-          "file": "engine/world/src/mod_weapons.cpp",
-          "changes": "9 +"
-        },
-        {
-          "file": "engine/world/src/mod_weapons_cstrike.cpp",
-          "changes": "18 +"
-        },
-        {
-          "file": "engine/world/src/weapons.cpp",
-          "changes": "136 +++++++-"
-        },
-        {
-          "file": "engine/world/src/world_sim_internal.hpp",
-          "changes": "6 +-"
         }
       ]
     },
