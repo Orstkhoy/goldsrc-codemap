@@ -1,13 +1,13 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-25 00:26 UTC",
-  "head_sha": "4fcb4b9",
-  "latest_tag": "v0.11.4.1",
+  "generated_at": "2026-12-25 06:40 UTC",
+  "head_sha": "d20b5d3",
+  "latest_tag": "v0.11.4.2",
   "totals": {
     "files": 356,
-    "lines": 166907,
+    "lines": 167074,
     "modules": 21,
-    "symbols": 3214
+    "symbols": 3219
   },
   "cmake_graph": {
     "layers": [
@@ -336,7 +336,7 @@ window.CODEMAP_DATA = {
       "layer": "Gameplay",
       "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles, world_sim_pushables), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
       "file_count": 31,
-      "total_lines": 22841,
+      "total_lines": 22904,
       "files": [
         "engine/world/include/gsr/world/cs_match.hpp",
         "engine/world/include/gsr/world/mod_weapons.hpp",
@@ -388,7 +388,7 @@ window.CODEMAP_DATA = {
       "layer": "Core Runtime",
       "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
       "file_count": 28,
-      "total_lines": 20880,
+      "total_lines": 20916,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -443,7 +443,7 @@ window.CODEMAP_DATA = {
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
       "file_count": 25,
-      "total_lines": 15641,
+      "total_lines": 15692,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
@@ -900,7 +900,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1840,
+      "total_lines": 1852,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -942,7 +942,7 @@ window.CODEMAP_DATA = {
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
       "file_count": 12,
-      "total_lines": 759,
+      "total_lines": 764,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -1081,10 +1081,10 @@ window.CODEMAP_DATA = {
       "symbol_count": 10
     },
     {
-      "path": "engine/world/src/cs_match_objectives.cpp",
-      "module": "engine/world",
-      "lines": 1272,
-      "symbol_count": 24
+      "path": "engine/runtime/src/engine_world_load.cpp",
+      "module": "engine/runtime",
+      "lines": 1273,
+      "symbol_count": 8
     }
   ],
   "files": [
@@ -1100,7 +1100,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 506,
+      "lines": 516,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1127,7 +1127,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CONTRIBUTING.md",
       "module": "(root)",
-      "lines": 60,
+      "lines": 61,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1136,7 +1136,7 @@ window.CODEMAP_DATA = {
     {
       "path": "README.md",
       "module": "(root)",
-      "lines": 259,
+      "lines": 260,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1244,7 +1244,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/ARCHITECTURE.md",
       "module": "docs",
-      "lines": 71,
+      "lines": 72,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1271,7 +1271,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 80,
+      "lines": 81,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1298,7 +1298,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/operations/PLAYTEST_CHECKLIST.md",
       "module": "docs",
-      "lines": 36,
+      "lines": 37,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1316,7 +1316,7 @@ window.CODEMAP_DATA = {
     {
       "path": "docs/specs/BOT_AI_DESIGN.md",
       "module": "docs",
-      "lines": 57,
+      "lines": 59,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -12949,57 +12949,57 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 1064,
+      "lines": 1069,
       "ext": ".hpp",
       "symbol_count": 8,
       "symbols": [
         {
           "name": "view_punch_angle_deg",
-          "line": 281,
+          "line": 282,
           "doc": "",
           "span": 7
         },
         {
           "name": "has_active_weapon_loop_sound",
-          "line": 288,
+          "line": 289,
           "doc": "",
           "span": 98
         },
         {
           "name": "is_gameplay_overlay_open",
-          "line": 386,
+          "line": 387,
           "doc": "",
           "span": 38
         },
         {
           "name": "active_graphics_backend",
-          "line": 424,
+          "line": 425,
           "doc": "",
           "span": 3
         },
         {
           "name": "neural_render_status",
-          "line": 427,
+          "line": 428,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_caps",
-          "line": 430,
+          "line": 431,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_status",
-          "line": 433,
+          "line": 434,
           "doc": "",
           "span": 3
         },
         {
           "name": "rt_scene_stats",
-          "line": 436,
+          "line": 437,
           "doc": "",
-          "span": 629
+          "span": 633
         }
       ],
       "deps": [
@@ -14755,9 +14755,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_remote_mdl_cache.cpp",
       "module": "engine/runtime",
-      "lines": 488,
+      "lines": 516,
       "ext": ".cpp",
-      "symbol_count": 7,
+      "symbol_count": 8,
       "symbols": [
         {
           "name": "Engine::resolve_remote_player_model_candidates",
@@ -14778,26 +14778,32 @@ window.CODEMAP_DATA = {
           "span": 38
         },
         {
-          "name": "Engine::resolve_held_weapon_model_candidates",
+          "name": "Engine::weapon_pose",
           "line": 180,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "Engine::resolve_held_weapon_model_candidates",
+          "line": 190,
           "doc": "",
           "span": 120
         },
         {
           "name": "Engine::resolve_held_weapon_mdl",
-          "line": 300,
+          "line": 310,
           "doc": "",
           "span": 14
         },
         {
           "name": "Engine::get_or_load_world_mdl",
-          "line": 314,
+          "line": 324,
           "doc": "",
-          "span": 152
+          "span": 170
         },
         {
           "name": "Engine::rebuild_dynamic_entity_texture_atlas",
-          "line": 466,
+          "line": 494,
           "doc": "",
           "span": 23
         }
@@ -14811,7 +14817,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_remote_models.cpp",
       "module": "engine/runtime",
-      "lines": 1041,
+      "lines": 1040,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -14819,7 +14825,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::update_remote_player_meshes",
           "line": 35,
           "doc": "",
-          "span": 1007
+          "span": 1006
         }
       ],
       "deps": [
@@ -15211,7 +15217,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_world_load.cpp",
       "module": "engine/runtime",
-      "lines": 1269,
+      "lines": 1273,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -15261,7 +15267,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::load_bsp_memory",
           "line": 246,
           "doc": "",
-          "span": 1024
+          "span": 1028
         }
       ],
       "deps": [
@@ -16626,7 +16632,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/include/gsr/world/weapon_anim.hpp",
       "module": "engine/world",
-      "lines": 74,
+      "lines": 87,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -18164,9 +18170,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/weapon_anim.cpp",
       "module": "engine/world",
-      "lines": 293,
+      "lines": 343,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 13,
       "symbols": [
         {
           "name": "iequals",
@@ -18229,8 +18235,20 @@ window.CODEMAP_DATA = {
           "span": 73
         },
         {
-          "name": "pick_weapon_sound_variant",
+          "name": "player_pose_index",
           "line": 261,
+          "doc": "",
+          "span": 36
+        },
+        {
+          "name": "make_tripmine_world_model",
+          "line": 297,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "pick_weapon_sound_variant",
+          "line": 311,
           "doc": "",
           "span": 33
         }
@@ -24001,9 +24019,9 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_weapon_anim.cpp",
       "module": "tests",
-      "lines": 307,
+      "lines": 358,
       "ext": ".cpp",
-      "symbol_count": 9,
+      "symbol_count": 11,
       "symbols": [
         {
           "name": "make_rig",
@@ -24048,16 +24066,28 @@ window.CODEMAP_DATA = {
           "span": 66
         },
         {
-          "name": "test_sound_variants",
+          "name": "test_player_poses",
           "line": 288,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "test_tripmine_world_model",
+          "line": 307,
+          "doc": "",
+          "span": 30
+        },
+        {
+          "name": "test_sound_variants",
+          "line": 337,
           "doc": "",
           "span": 13
         },
         {
           "name": "run_weapon_anim_tests",
-          "line": 301,
+          "line": 350,
           "doc": "",
-          "span": 7
+          "span": 9
         }
       ],
       "deps": [
@@ -24961,12 +24991,66 @@ window.CODEMAP_DATA = {
   ],
   "releases": [
     {
-      "tag": "main @ 4fcb4b9",
+      "tag": "main @ d20b5d3",
       "date": "2026-12-25",
-      "title": "Unreleased main Work (4 commits ahead of v0.11.4.1)",
-      "prev_tag": "v0.11.4.1",
-      "summary": "41 files changed, 2728 insertions(+), 464 deletions(-)",
+      "title": "Unreleased main Work (1 commits ahead of v0.11.4.2)",
+      "prev_tag": "v0.11.4.2",
+      "summary": "10 files changed, 47 insertions(+), 43 deletions(-)",
       "commits": [
+        "d20b5d3 docs: correct facts that no longer match the code (#127)"
+      ],
+      "touched_files": [
+        {
+          "file": "AGENTS.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "4 ++--"
+        },
+        {
+          "file": "CONTRIBUTING.md",
+          "changes": "3 ++-"
+        },
+        {
+          "file": "README.md",
+          "changes": "18 +++++++++---------"
+        },
+        {
+          "file": "docs/ARCHITECTURE.md",
+          "changes": "9 +++++----"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "32 ++++++++++++++++----------------"
+        },
+        {
+          "file": "docs/operations/RELEASE_PLAYBOOK.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "docs/specs/BOT_AI_DESIGN.md",
+          "changes": "14 ++++++++------"
+        },
+        {
+          "file": "docs/specs/MULTIPLAYER_AND_RELAY.md",
+          "changes": "4 ++--"
+        },
+        {
+          "file": "docs/specs/RAY_TRACING.md",
+          "changes": "2 +-"
+        }
+      ]
+    },
+    {
+      "tag": "v0.11.4.2",
+      "date": "2026-12-25",
+      "title": "v0.11.4.2 \u2014 Gun Animation, Sound & Model Hotfix",
+      "prev_tag": "v0.11.4.1",
+      "summary": "56 files changed, 2925 insertions(+), 498 deletions(-)",
+      "commits": [
+        "6f1f31b v0.11.4.2: Gun Animation, Sound & Model Hotfix (#126)",
+        "16df7c5 fix(render): give every gun its own third-person pose and tripmines their model (#125)",
         "4fcb4b9 fix(weapons): play the original viewmodel animations and sounds for every gun (#124)",
         "fdd71b4 feat: play goldsrc-gym recordings in the game window (#123)",
         "07bb9ed feat(tools): add gsr_qa_worker, a headless engine that goldsrc-gym can play (#122)",
@@ -24975,15 +25059,43 @@ window.CODEMAP_DATA = {
       "touched_files": [
         {
           "file": ".github/workflows/ci-requeue.yml",
-          "changes": "33 +++++++++++"
+          "changes": "33 +++++++++"
         },
         {
           "file": ".github/workflows/ci.yml",
-          "changes": "108 +++++++++++++++++++++++++++++------"
+          "changes": "108 +++++++++++++++++++++++++-----"
+        },
+        {
+          "file": "CHANGELOG.md",
+          "changes": "10 +++"
         },
         {
           "file": "CMakeLists.txt",
-          "changes": "23 ++++++++"
+          "changes": "25 ++++++-"
+        },
+        {
+          "file": "README.md",
+          "changes": "23 ++++---"
+        },
+        {
+          "file": "SECURITY.md",
+          "changes": "4 +-"
+        },
+        {
+          "file": "docs/COMPATIBILITY.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "docs/README.md",
+          "changes": "2 +-"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "changes": "1 +"
+        },
+        {
+          "file": "docs/operations/PLAYTEST_CHECKLIST.md",
+          "changes": "1 +"
         },
         {
           "file": "engine/net/include/gsr/net/net_weapons.hpp",
@@ -24995,15 +25107,15 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "9 +++"
+          "changes": "20 +++++-"
         },
         {
           "file": "engine/runtime/include/gsr/runtime/scripted_input.hpp",
-          "changes": "91 +++++++++++++++++++++++++++++"
+          "changes": "91 +++++++++++++++++++++++++"
         },
         {
           "file": "engine/runtime/src/engine.cpp",
-          "changes": "280 +----------------------------------------------------------------------------------------"
+          "changes": "280 +---------------------------------------------------------------------------"
         },
         {
           "file": "engine/runtime/src/engine_audio_ui.cpp",
@@ -25011,15 +25123,27 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/runtime/src/engine_ballistics.cpp",
-          "changes": "23 +++++---"
+          "changes": "23 +++++--"
         },
         {
           "file": "engine/runtime/src/engine_combat.cpp",
           "changes": "2 +-"
         },
         {
+          "file": "engine/runtime/src/engine_ffi.cpp",
+          "changes": "2 +-"
+        },
+        {
           "file": "engine/runtime/src/engine_net_diag.cpp",
-          "changes": "14 ++---"
+          "changes": "14 ++--"
+        },
+        {
+          "file": "engine/runtime/src/engine_remote_mdl_cache.cpp",
+          "changes": "30 ++++++++-"
+        },
+        {
+          "file": "engine/runtime/src/engine_remote_models.cpp",
+          "changes": "7 +-"
         },
         {
           "file": "engine/runtime/src/engine_render.cpp",
@@ -25027,111 +25151,11 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "engine/runtime/src/engine_viewmodel.cpp",
-          "changes": "290 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+          "changes": "290 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
         },
         {
-          "file": "engine/world/include/gsr/world/mod_weapons.hpp",
-          "changes": "37 ++++++++----"
-        },
-        {
-          "file": "engine/world/include/gsr/world/weapon_anim.hpp",
-          "changes": "74 ++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/include/gsr/world/weapons.hpp",
-          "changes": "20 ++++++-"
-        },
-        {
-          "file": "engine/world/include/gsr/world/world_simulation.hpp",
-          "changes": "4 ++"
-        },
-        {
-          "file": "engine/world/src/cs_match_bots.cpp",
-          "changes": "4 +-"
-        },
-        {
-          "file": "engine/world/src/cs_match_objectives.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "engine/world/src/mod_weapons.cpp",
-          "changes": "206 ++++++++++++++++++++++++++++++++++++++++++++++--------------------"
-        },
-        {
-          "file": "engine/world/src/mod_weapons_cstrike.cpp",
-          "changes": "12 ++--"
-        },
-        {
-          "file": "engine/world/src/mod_weapons_discover.cpp",
-          "changes": "5 ++"
-        },
-        {
-          "file": "engine/world/src/weapon_anim.cpp",
-          "changes": "293 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/src/weapons.cpp",
-          "changes": "204 ++++++++++++++++++++++++++++++++++++++++++++++-------------------"
-        },
-        {
-          "file": "engine/world/src/world_sim_state.cpp",
-          "changes": "31 ++++++++++"
-        },
-        {
-          "file": "platform/desktop/desktop_common.hpp",
-          "changes": "8 ++-"
-        },
-        {
-          "file": "platform/desktop/main.cpp",
-          "changes": "20 ++++++-"
-        },
-        {
-          "file": "platform/desktop/platform_win32.cpp",
-          "changes": "15 ++++-"
-        },
-        {
-          "file": "platform/desktop/platform_x11.cpp",
-          "changes": "15 ++++-"
-        },
-        {
-          "file": "platform/desktop/replay_playback.cpp",
-          "changes": "113 ++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "platform/desktop/replay_playback.hpp",
-          "changes": "45 +++++++++++++++"
-        },
-        {
-          "file": "tests/test_harness.hpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "tests/test_main.cpp",
-          "changes": "1 +"
-        },
-        {
-          "file": "tests/test_multiplayer_ui.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "tests/test_qa_session.cpp",
-          "changes": "197 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "tests/test_weapon_anim.cpp",
-          "changes": "307 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "tools/qa_worker/main.cpp",
-          "changes": "216 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "tools/qa_worker/qa_session.cpp",
-          "changes": "251 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "tools/qa_worker/qa_session.hpp",
-          "changes": "61 ++++++++++++++++++++"
+          "file": "engine/runtime/src/engine_world_load.cpp",
+          "changes": "6 +-"
         }
       ]
     },
@@ -27193,10 +27217,24 @@ window.CODEMAP_DATA = {
       "tag": "v0.9.7.1",
       "date": "2026-12-13",
       "title": "v0.9.7.1 \u2014 Multiplayer, Deathmatch & Spectator Hotfix",
-      "prev_tag": "v0.9.7",
+      "prev_tag": "",
       "summary": "20 files changed, 388 insertions(+), 40 deletions(-)",
       "commits": [
-        "93e7cef v0.9.7.1 \u2014 Multiplayer, Deathmatch & Spectator Hotfix (fixes #21, #22, #23, #24, #25)"
+        "93e7cef v0.9.7.1 \u2014 Multiplayer, Deathmatch & Spectator Hotfix (fixes #21, #22, #23, #24, #25)",
+        "0598876 v0.9.7: Multiplayer, Friends & CS 1.6 Overhaul",
+        "d055980 docs: add v0.11.0 Next-Gen Smart Bots Overhaul to ROADMAP and align milestones",
+        "70822af v0.9.6.3: Physics & Map Hotfix",
+        "1261921 Docs & Org: slim README updates with collapsible history, add CHANGELOG & PLAYTEST_CHECKLIST",
+        "7d0f307 Release v0.9.6.2 \u2014 Multiplayer Hotfix",
+        "289f8b9 Docs: sync all markdown docs and issue templates to v0.9.6.1",
+        "cd3277a Release v0.9.6.1 \u2014 Gameplay Hotfix & AGENTS.md release system",
+        "1a17f82 docs: Add honest Early Alpha playability status table to README and COMPATIBILITY",
+        "3ee4dd0 v0.9.6: Modern Launcher redesign, Friends tab, F10 Bug Reporter, GitHub Issue Forms & title bar fix",
+        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes",
+        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
+        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
+        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
+        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)"
       ],
       "touched_files": [
         {
@@ -27278,116 +27316,6 @@ window.CODEMAP_DATA = {
         {
           "file": "tests/core_tests.cpp",
           "changes": "158 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-"
-        }
-      ]
-    },
-    {
-      "tag": "v0.9.7",
-      "date": "2026-12-13",
-      "title": "v0.9.7 \u2014 Multiplayer, Friends & CS 1.6 Overhaul",
-      "prev_tag": "",
-      "summary": "21 files changed, 412 insertions(+), 113 deletions(-)",
-      "commits": [
-        "0598876 v0.9.7: Multiplayer, Friends & CS 1.6 Overhaul",
-        "d055980 docs: add v0.11.0 Next-Gen Smart Bots Overhaul to ROADMAP and align milestones",
-        "70822af v0.9.6.3: Physics & Map Hotfix",
-        "1261921 Docs & Org: slim README updates with collapsible history, add CHANGELOG & PLAYTEST_CHECKLIST",
-        "7d0f307 Release v0.9.6.2 \u2014 Multiplayer Hotfix",
-        "289f8b9 Docs: sync all markdown docs and issue templates to v0.9.6.1",
-        "cd3277a Release v0.9.6.1 \u2014 Gameplay Hotfix & AGENTS.md release system",
-        "1a17f82 docs: Add honest Early Alpha playability status table to README and COMPATIBILITY",
-        "3ee4dd0 v0.9.6: Modern Launcher redesign, Friends tab, F10 Bug Reporter, GitHub Issue Forms & title bar fix",
-        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes",
-        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs",
-        "776b7a6 v0.9.3: Classic CS 1.6 Create Server, 5-tab Server Browser, Friends & gsr_relay (temporarily remove DLSS 5)",
-        "6af2c14 Add DLSS 5 Strength (structure/tone overdrive), Style, and Model controls in Graphics Settings",
-        "af17476 docs: Update README and ROADMAP for v0.9.2 multi-RHI (Vulkan/DX12/Metal/DLSS 5)",
-        "2cc34eb Guard against Streamline 2.12/2.13 vs 2.14+ sl::chi::ICompute ABI mismatch"
-      ],
-      "touched_files": [
-        {
-          "file": ".github/ISSUE_TEMPLATE/bug_report.yml",
-          "changes": "2 +-"
-        },
-        {
-          "file": ".github/ISSUE_TEMPLATE/map_compatibility.yml",
-          "changes": "2 +-"
-        },
-        {
-          "file": "CHANGELOG.md",
-          "changes": "8 ++++++"
-        },
-        {
-          "file": "CMakeLists.txt",
-          "changes": "2 +-"
-        },
-        {
-          "file": "README.md",
-          "changes": "21 ++++++++--------"
-        },
-        {
-          "file": "docs/COMPATIBILITY.md",
-          "changes": "2 +-"
-        },
-        {
-          "file": "docs/ROADMAP.md",
-          "changes": "15 ++++--------"
-        },
-        {
-          "file": "engine/net/include/gsr/net/server.hpp",
-          "changes": "2 ++"
-        },
-        {
-          "file": "engine/net/src/server.cpp",
-          "changes": "10 ++++++++"
-        },
-        {
-          "file": "engine/physics/src/player_move.cpp",
-          "changes": "22 ++++++++++++++++-"
-        },
-        {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
-          "changes": "4 +--"
-        },
-        {
-          "file": "engine/runtime/src/engine.cpp",
-          "changes": "64 +++++++++++++++++++++++++++++++++++++++---------"
-        },
-        {
-          "file": "engine/ui/include/gsr/ui/hud_renderer.hpp",
-          "changes": "4 ++-"
-        },
-        {
-          "file": "engine/ui/src/hud_renderer.cpp",
-          "changes": "23 ++++++++++++------"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "3 +++"
-        },
-        {
-          "file": "engine/world/src/cs_match.cpp",
-          "changes": "141 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----------------------------------------"
-        },
-        {
-          "file": "engine/world/src/mod_weapons.cpp",
-          "changes": "30 +++++++++++++++++++++++"
-        },
-        {
-          "file": "platform/android/app/build.gradle.kts",
-          "changes": "4 +--"
-        },
-        {
-          "file": "platform/desktop/main.cpp",
-          "changes": "56 ++++++++++++++++++++++++++++++++++++------"
-        },
-        {
-          "file": "platform/desktop/main_macos.mm",
-          "changes": "2 +-"
-        },
-        {
-          "file": "tests/core_tests.cpp",
-          "changes": "108 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-"
         }
       ]
     }
