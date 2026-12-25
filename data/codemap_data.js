@@ -1,13 +1,13 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-25 06:40 UTC",
-  "head_sha": "d20b5d3",
+  "generated_at": "2026-12-25 14:23 UTC",
+  "head_sha": "326b179",
   "latest_tag": "v0.11.4.2",
   "totals": {
-    "files": 356,
-    "lines": 167074,
+    "files": 363,
+    "lines": 169774,
     "modules": 21,
-    "symbols": 3219
+    "symbols": 3303
   },
   "cmake_graph": {
     "layers": [
@@ -335,8 +335,8 @@ window.CODEMAP_DATA = {
       "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
       "layer": "Gameplay",
       "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles, world_sim_pushables), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
-      "file_count": 31,
-      "total_lines": 22904,
+      "file_count": 32,
+      "total_lines": 23215,
       "files": [
         "engine/world/include/gsr/world/cs_match.hpp",
         "engine/world/include/gsr/world/mod_weapons.hpp",
@@ -361,6 +361,7 @@ window.CODEMAP_DATA = {
         "engine/world/src/mod_weapons_discover.cpp",
         "engine/world/src/weapon_anim.cpp",
         "engine/world/src/weapons.cpp",
+        "engine/world/src/world_sim_doors.cpp",
         "engine/world/src/world_sim_internal.hpp",
         "engine/world/src/world_sim_load.cpp",
         "engine/world/src/world_sim_load_brushes.cpp",
@@ -379,7 +380,8 @@ window.CODEMAP_DATA = {
       "used_by": [
         "engine/net",
         "engine/runtime",
-        "tests"
+        "tests",
+        "tools"
       ]
     },
     {
@@ -388,7 +390,7 @@ window.CODEMAP_DATA = {
       "layer": "Core Runtime",
       "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
       "file_count": 28,
-      "total_lines": 20916,
+      "total_lines": 20952,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -442,14 +444,17 @@ window.CODEMAP_DATA = {
       "title": "Automated Regression & Unit Test Suite",
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
-      "file_count": 25,
-      "total_lines": 15692,
+      "file_count": 28,
+      "total_lines": 16886,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
         "tests/test_ai_bots_tactical.cpp",
+        "tests/test_blocked_doors.cpp",
+        "tests/test_campaign_triggers.cpp",
         "tests/test_core_formats.cpp",
         "tests/test_core_formats_v010.cpp",
+        "tests/test_crates.cpp",
         "tests/test_cs_tactical_v0105.cpp",
         "tests/test_desktop_menu.cpp",
         "tests/test_fastdl.cpp",
@@ -727,12 +732,41 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "id": "platform/windows",
+      "title": "Windows Rust Launcher (eframe + Direct FFI)",
+      "layer": "Platform",
+      "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, live AI Debug Studio, UDP A2S_INFO server browser, and Safe Mode recovery.",
+      "file_count": 17,
+      "total_lines": 6182,
+      "files": [
+        "platform/windows/launcher/Cargo.toml",
+        "platform/windows/launcher/build.rs",
+        "platform/windows/launcher/.cargo/config.toml",
+        "platform/windows/launcher/src/ai_studio.rs",
+        "platform/windows/launcher/src/ffi.rs",
+        "platform/windows/launcher/src/hd_packs.rs",
+        "platform/windows/launcher/src/main.rs",
+        "platform/windows/launcher/src/profile.rs",
+        "platform/windows/launcher/src/sdks.rs",
+        "platform/windows/launcher/src/server_browser.rs",
+        "platform/windows/launcher/src/steam_discovery.rs",
+        "platform/windows/launcher/src/theme.rs",
+        "platform/windows/launcher/src/ui.rs",
+        "platform/windows/launcher/src/ui_tabs.rs",
+        "platform/windows/launcher/src/sdks/get-amd-fsr.ps1",
+        "platform/windows/launcher/src/sdks/get-d3d12.ps1",
+        "platform/windows/launcher/src/sdks/get-nvidia-sdks.ps1"
+      ],
+      "depends_on": [],
+      "used_by": []
+    },
+    {
       "id": "platform/desktop",
       "title": "Desktop Hosts & Menus (Win32 / X11 / macOS Cocoa)",
       "layer": "Platform",
       "summary": "Modularized native desktop hosts (main, desktop_menu, desktop_menu_actions, platform_win32, platform_x11, main_macos, macos_menu) with raw mouse input, live keybind routing, and built-in launcher.",
       "file_count": 11,
-      "total_lines": 6058,
+      "total_lines": 6114,
       "files": [
         "platform/desktop/desktop_common.hpp",
         "platform/desktop/desktop_menu.cpp",
@@ -750,34 +784,6 @@ window.CODEMAP_DATA = {
         "engine/core",
         "engine/runtime"
       ],
-      "used_by": []
-    },
-    {
-      "id": "platform/windows",
-      "title": "Windows Rust Launcher (eframe + Direct FFI)",
-      "layer": "Platform",
-      "summary": "Standalone Rust eframe/egui Windows launcher linking directly to gsr_engine_ffi for Steam/mod discovery, RHI selection, live AI Debug Studio, UDP A2S_INFO server browser, and Safe Mode recovery.",
-      "file_count": 16,
-      "total_lines": 5562,
-      "files": [
-        "platform/windows/launcher/Cargo.toml",
-        "platform/windows/launcher/build.rs",
-        "platform/windows/launcher/.cargo/config.toml",
-        "platform/windows/launcher/src/ai_studio.rs",
-        "platform/windows/launcher/src/ffi.rs",
-        "platform/windows/launcher/src/main.rs",
-        "platform/windows/launcher/src/profile.rs",
-        "platform/windows/launcher/src/sdks.rs",
-        "platform/windows/launcher/src/server_browser.rs",
-        "platform/windows/launcher/src/steam_discovery.rs",
-        "platform/windows/launcher/src/theme.rs",
-        "platform/windows/launcher/src/ui.rs",
-        "platform/windows/launcher/src/ui_tabs.rs",
-        "platform/windows/launcher/src/sdks/get-amd-fsr.ps1",
-        "platform/windows/launcher/src/sdks/get-d3d12.ps1",
-        "platform/windows/launcher/src/sdks/get-nvidia-sdks.ps1"
-      ],
-      "depends_on": [],
       "used_by": []
     },
     {
@@ -851,7 +857,7 @@ window.CODEMAP_DATA = {
       "layer": "Physics",
       "summary": "100 Hz fixed-step GoldSrc PlayerMove (duck spline, jump stamina, fall/drown/hazard ticks, trace_texture footsteps), sv_physics entity movetypes & 3-axis brush mover push/carry, and swept BSP hull collision.",
       "file_count": 6,
-      "total_lines": 2967,
+      "total_lines": 2998,
       "files": [
         "engine/physics/include/gsr/physics/bsp_collision.hpp",
         "engine/physics/include/gsr/physics/player_move.hpp",
@@ -900,7 +906,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1852,
+      "total_lines": 1856,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -918,21 +924,24 @@ window.CODEMAP_DATA = {
       "title": "Build, Hygiene & Standalone Tools",
       "layer": "Tools",
       "summary": "CI preflight gate (preflight.py), C++/Rust FFI ABI checker (check_ffi_abi.py), lockstep version bumper (bump_version.py), self-hostable UDP relay (gsr_relay), and synthetic BSP exporter.",
-      "file_count": 6,
-      "total_lines": 801,
+      "file_count": 8,
+      "total_lines": 1249,
       "files": [
         "tools/export_testmap.cpp",
         "tools/gsr_relay.cpp",
+        "tools/qa_worker/brush_watch.hpp",
         "tools/qa_worker/main.cpp",
         "tools/qa_worker/qa_session.cpp",
         "tools/qa_worker/qa_session.hpp",
-        "tools/qa_worker/qa_shm_abi.h"
+        "tools/qa_worker/qa_shm_abi.h",
+        "tools/qa_worker/ride_watch.hpp"
       ],
       "depends_on": [
         "engine/core",
         "engine/formats",
         "engine/net",
-        "engine/runtime"
+        "engine/runtime",
+        "engine/world"
       ],
       "used_by": []
     },
@@ -999,7 +1008,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
-      "lines": 1346,
+      "lines": 1348,
       "symbol_count": 4
     },
     {
@@ -1017,14 +1026,20 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_triggers.cpp",
       "module": "engine/world",
-      "lines": 1332,
-      "symbol_count": 20
+      "lines": 1339,
+      "symbol_count": 21
     },
     {
       "path": "engine/net/src/client.cpp",
       "module": "engine/net",
       "lines": 1329,
       "symbol_count": 44
+    },
+    {
+      "path": "platform/windows/launcher/src/ui.rs",
+      "module": "platform/windows",
+      "lines": 1320,
+      "symbol_count": 22
     },
     {
       "path": "engine/rhi/src/dx12/dx12_frame_record.cpp",
@@ -1069,22 +1084,16 @@ window.CODEMAP_DATA = {
       "symbol_count": 40
     },
     {
+      "path": "engine/runtime/src/engine_world_load.cpp",
+      "module": "engine/runtime",
+      "lines": 1283,
+      "symbol_count": 8
+    },
+    {
       "path": "engine/world/src/cs_match_bots.cpp",
       "module": "engine/world",
       "lines": 1283,
       "symbol_count": 1
-    },
-    {
-      "path": "platform/desktop/platform_win32.cpp",
-      "module": "platform/desktop",
-      "lines": 1279,
-      "symbol_count": 10
-    },
-    {
-      "path": "engine/runtime/src/engine_world_load.cpp",
-      "module": "engine/runtime",
-      "lines": 1273,
-      "symbol_count": 8
     }
   ],
   "files": [
@@ -1109,7 +1118,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 815,
+      "lines": 819,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -8311,7 +8320,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/physics/include/gsr/physics/bsp_collision.hpp",
       "module": "engine/physics",
-      "lines": 155,
+      "lines": 167,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -8407,9 +8416,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/physics/src/bsp_collision.cpp",
       "module": "engine/physics",
-      "lines": 1111,
+      "lines": 1130,
       "ext": ".cpp",
-      "symbol_count": 25,
+      "symbol_count": 27,
       "symbols": [
         {
           "name": "read_le",
@@ -8532,32 +8541,44 @@ window.CODEMAP_DATA = {
           "span": 129
         },
         {
-          "name": "BspCollisionWorld::trace_dynamic_solids",
+          "name": "BspCollisionWorld::hull_inside_solid",
           "line": 659,
           "doc": "",
-          "span": 212
+          "span": 10
+        },
+        {
+          "name": "BspCollisionWorld::trace_dynamic_solids",
+          "line": 669,
+          "doc": "",
+          "span": 215
         },
         {
           "name": "BspCollisionWorld::trace_hull",
-          "line": 871,
+          "line": 884,
           "doc": "",
-          "span": 47
+          "span": 4
+        },
+        {
+          "name": "BspCollisionWorld::trace_hull_ignoring",
+          "line": 888,
+          "doc": "",
+          "span": 49
         },
         {
           "name": "BspCollisionWorld::raycast_model_faces",
-          "line": 918,
+          "line": 937,
           "doc": "",
           "span": 75
         },
         {
           "name": "BspCollisionWorld::trace_texture",
-          "line": 993,
+          "line": 1012,
           "doc": "",
           "span": 50
         },
         {
           "name": "BspCollisionWorld::trace_wall_exit_goldsrc",
-          "line": 1043,
+          "line": 1062,
           "doc": "",
           "span": 69
         }
@@ -12949,55 +12970,55 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 1069,
+      "lines": 1070,
       "ext": ".hpp",
       "symbol_count": 8,
       "symbols": [
         {
           "name": "view_punch_angle_deg",
-          "line": 282,
+          "line": 283,
           "doc": "",
           "span": 7
         },
         {
           "name": "has_active_weapon_loop_sound",
-          "line": 289,
+          "line": 290,
           "doc": "",
           "span": 98
         },
         {
           "name": "is_gameplay_overlay_open",
-          "line": 387,
+          "line": 388,
           "doc": "",
           "span": 38
         },
         {
           "name": "active_graphics_backend",
-          "line": 425,
+          "line": 426,
           "doc": "",
           "span": 3
         },
         {
           "name": "neural_render_status",
-          "line": 428,
+          "line": 429,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_caps",
-          "line": 431,
+          "line": 432,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_status",
-          "line": 434,
+          "line": 435,
           "doc": "",
           "span": 3
         },
         {
           "name": "rt_scene_stats",
-          "line": 437,
+          "line": 438,
           "doc": "",
           "span": 633
         }
@@ -13149,7 +13170,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1039,
+      "lines": 1043,
       "ext": ".cpp",
       "symbol_count": 39,
       "symbols": [
@@ -13277,113 +13298,113 @@ window.CODEMAP_DATA = {
           "name": "Engine::initialize",
           "line": 193,
           "doc": "",
-          "span": 116
+          "span": 120
         },
         {
           "name": "Engine::load_server_library",
-          "line": 309,
+          "line": 313,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::load_client_library",
-          "line": 316,
+          "line": 320,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::register_wad_bytes",
-          "line": 324,
+          "line": 328,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::register_external_asset",
-          "line": 344,
+          "line": 348,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::unregister_external_asset",
-          "line": 360,
+          "line": 364,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::clear_registered_assets",
-          "line": 373,
+          "line": 377,
           "doc": "",
           "span": 14
         },
         {
           "name": "Engine::consume_external_changelevel",
-          "line": 387,
+          "line": 391,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::step_world_sound_fx_and_sentences",
-          "line": 393,
+          "line": 397,
           "doc": "",
           "span": 176
         },
         {
           "name": "Engine::step_compat_bridges_and_changelevel",
-          "line": 569,
+          "line": 573,
           "doc": "",
           "span": 89
         },
         {
           "name": "Engine::resize",
-          "line": 658,
+          "line": 662,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::tick_once",
-          "line": 666,
+          "line": 670,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::shutdown",
-          "line": 675,
+          "line": 679,
           "doc": "",
           "span": 97
         },
         {
           "name": "Engine::serialize_save_state",
-          "line": 772,
+          "line": 776,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::deserialize_save_state",
-          "line": 799,
+          "line": 803,
           "doc": "",
           "span": 133
         },
         {
           "name": "Engine::take_restored_view_angles",
-          "line": 932,
+          "line": 936,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::save_game",
-          "line": 940,
+          "line": 944,
           "doc": "",
           "span": 30
         },
         {
           "name": "Engine::has_save_slot",
-          "line": 970,
+          "line": 974,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::load_game",
-          "line": 983,
+          "line": 987,
           "doc": "",
           "span": 57
         }
@@ -13974,7 +13995,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_commands.cpp",
       "module": "engine/runtime",
-      "lines": 1117,
+      "lines": 1120,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -13982,7 +14003,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::register_default_cvars_and_commands",
           "line": 31,
           "doc": "",
-          "span": 1087
+          "span": 1090
         }
       ],
       "deps": [
@@ -14107,7 +14128,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_frame.cpp",
       "module": "engine/runtime",
-      "lines": 1014,
+      "lines": 1032,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -14115,7 +14136,7 @@ window.CODEMAP_DATA = {
           "name": "Engine::step_player",
           "line": 30,
           "doc": "",
-          "span": 985
+          "span": 1003
         }
       ],
       "deps": [
@@ -15217,7 +15238,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/runtime/src/engine_world_load.cpp",
       "module": "engine/runtime",
-      "lines": 1273,
+      "lines": 1283,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -15255,19 +15276,19 @@ window.CODEMAP_DATA = {
           "name": "Engine::load_bsp_file",
           "line": 173,
           "doc": "",
-          "span": 28
+          "span": 32
         },
         {
           "name": "Engine::load_and_upload_skybox",
-          "line": 201,
+          "line": 205,
           "doc": "",
           "span": 45
         },
         {
           "name": "Engine::load_bsp_memory",
-          "line": 246,
+          "line": 250,
           "doc": "",
-          "span": 1028
+          "span": 1034
         }
       ],
       "deps": [
@@ -16676,7 +16697,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/include/gsr/world/world_simulation.hpp",
       "module": "engine/world",
-      "lines": 873,
+      "lines": 926,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -18391,6 +18412,49 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "path": "engine/world/src/world_sim_doors.cpp",
+      "module": "engine/world",
+      "lines": 134,
+      "ext": ".cpp",
+      "symbol_count": 5,
+      "symbols": [
+        {
+          "name": "step_out_of_rounding_error",
+          "line": 15,
+          "doc": "That is no blockade: a step of 1/256 unit gets the player out of it.",
+          "span": 16
+        },
+        {
+          "name": "WorldSimulation::door_holds_hull",
+          "line": 31,
+          "doc": "",
+          "span": 31
+        },
+        {
+          "name": "WorldSimulation::undo_door_step",
+          "line": 62,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "WorldSimulation::turn_door_around",
+          "line": 81,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "WorldSimulation::block_doors",
+          "line": 91,
+          "doc": "",
+          "span": 44
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
       "path": "engine/world/src/world_sim_internal.hpp",
       "module": "engine/world",
       "lines": 129,
@@ -18472,37 +18536,43 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_load.cpp",
       "module": "engine/world",
-      "lines": 1170,
+      "lines": 1204,
       "ext": ".cpp",
-      "symbol_count": 5,
+      "symbol_count": 6,
       "symbols": [
         {
           "name": "WorldSimulation::clear",
           "line": 18,
           "doc": "",
-          "span": 59
+          "span": 60
         },
         {
           "name": "WorldSimulation::load_from_world",
-          "line": 77,
+          "line": 78,
           "doc": "",
-          "span": 898
+          "span": 902
         },
         {
           "name": "WorldSimulation::ground_entities",
-          "line": 975,
+          "line": 980,
           "doc": "",
           "span": 31
         },
         {
           "name": "WorldSimulation::bind_pickup_mesh",
-          "line": 1006,
+          "line": 1011,
           "doc": "",
           "span": 20
         },
         {
+          "name": "WorldSimulation::fire_auto_triggers",
+          "line": 1031,
+          "doc": "",
+          "span": 29
+        },
+        {
           "name": "WorldSimulation::apply_landmark_transition",
-          "line": 1026,
+          "line": 1060,
           "doc": "",
           "span": 145
         }
@@ -18515,7 +18585,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_load_brushes.cpp",
       "module": "engine/world",
-      "lines": 610,
+      "lines": 621,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -18523,7 +18593,7 @@ window.CODEMAP_DATA = {
           "name": "WorldSimulation::load_brush_entity_from_world",
           "line": 14,
           "doc": "",
-          "span": 597
+          "span": 608
         }
       ],
       "deps": [
@@ -18534,7 +18604,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_pushables.cpp",
       "module": "engine/world",
-      "lines": 361,
+      "lines": 375,
       "ext": ".cpp",
       "symbol_count": 6,
       "symbols": [
@@ -18554,23 +18624,23 @@ window.CODEMAP_DATA = {
           "name": "sweep_aabb_vs_aabb_axis",
           "line": 37,
           "doc": "against an obstacle box [obs_min, obs_max] with `skin` separation. Returns clamped delta.",
-          "span": 46
+          "span": 47
         },
         {
           "name": "sweep_aabb_vs_bsp_axis",
-          "line": 83,
-          "doc": "Sweeps a box's leading face (center + 4 corners inset slightly) against static BSP geometry.",
-          "span": 71
+          "line": 84,
+          "doc": "The samples start inside the box, and the box is one of those brushes, so it has to leave out itself.",
+          "span": 72
         },
         {
           "name": "WorldSimulation::step_pushables",
-          "line": 154,
+          "line": 156,
           "doc": "",
-          "span": 166
+          "span": 178
         },
         {
           "name": "WorldSimulation::resolve_player_pushable_separation",
-          "line": 320,
+          "line": 334,
           "doc": "",
           "span": 42
         }
@@ -18583,9 +18653,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_state.cpp",
       "module": "engine/world",
-      "lines": 989,
+      "lines": 1045,
       "ext": ".cpp",
-      "symbol_count": 37,
+      "symbol_count": 38,
       "symbols": [
         {
           "name": "WorldSimulation::collect_solid_boxes",
@@ -18777,35 +18847,41 @@ window.CODEMAP_DATA = {
           "name": "WorldSimulation::serialize_state",
           "line": 568,
           "doc": "",
-          "span": 85
+          "span": 93
         },
         {
           "name": "WorldSimulation::deserialize_state",
-          "line": 653,
+          "line": 661,
           "doc": "",
-          "span": 201
+          "span": 229
         },
         {
           "name": "WorldSimulation::try_collect_pickup_for_actor",
-          "line": 854,
+          "line": 890,
           "doc": "",
           "span": 55
         },
         {
           "name": "WorldSimulation::append_interaction_keys",
-          "line": 909,
+          "line": 945,
           "doc": "",
           "span": 31
         },
         {
+          "name": "WorldSimulation::probe_brushes",
+          "line": 976,
+          "doc": "",
+          "span": 20
+        },
+        {
           "name": "WorldSimulation::export_replicated_states",
-          "line": 940,
+          "line": 996,
           "doc": "",
           "span": 24
         },
         {
           "name": "WorldSimulation::apply_replicated_states",
-          "line": 964,
+          "line": 1020,
           "doc": "",
           "span": 26
         }
@@ -18818,9 +18894,9 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_sim_triggers.cpp",
       "module": "engine/world",
-      "lines": 1332,
+      "lines": 1339,
       "ext": ".cpp",
-      "symbol_count": 20,
+      "symbol_count": 21,
       "symbols": [
         {
           "name": "WorldSimulation::lookup_path_node",
@@ -18829,116 +18905,122 @@ window.CODEMAP_DATA = {
           "span": 6
         },
         {
-          "name": "WorldSimulation::is_master_triggered",
+          "name": "WorldSimulation::is_multisource_ready",
           "line": 23,
           "doc": "",
-          "span": 22
+          "span": 12
+        },
+        {
+          "name": "WorldSimulation::is_master_triggered",
+          "line": 35,
+          "doc": "",
+          "span": 11
         },
         {
           "name": "WorldSimulation::current_offset_goldsrc",
-          "line": 45,
+          "line": 46,
           "doc": "",
           "span": 34
         },
         {
           "name": "WorldSimulation::entity_world_aabb",
-          "line": 79,
+          "line": 80,
           "doc": "",
           "span": 64
         },
         {
           "name": "WorldSimulation::entity_center_yup",
-          "line": 143,
+          "line": 144,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::queue_changelevel",
-          "line": 153,
+          "line": 154,
           "doc": "",
           "span": 53
         },
         {
           "name": "WorldSimulation::kill_target",
-          "line": 206,
+          "line": 207,
           "doc": "",
-          "span": 119
+          "span": 124
         },
         {
           "name": "WorldSimulation::break_entity",
-          "line": 325,
+          "line": 331,
           "doc": "",
           "span": 94
         },
         {
           "name": "WorldSimulation::trigger_scripted_sequence",
-          "line": 419,
+          "line": 425,
           "doc": "",
           "span": 52
         },
         {
           "name": "WorldSimulation::emit_env_fx",
-          "line": 471,
+          "line": 477,
           "doc": "",
           "span": 29
         },
         {
           "name": "WorldSimulation::activate_entity",
-          "line": 500,
+          "line": 506,
           "doc": "",
           "span": 278
         },
         {
           "name": "WorldSimulation::fire_target",
-          "line": 778,
+          "line": 784,
           "doc": "",
           "span": 4
         },
         {
           "name": "WorldSimulation::fire_target_impl",
-          "line": 782,
+          "line": 788,
           "doc": "",
-          "span": 301
+          "span": 302
         },
         {
           "name": "WorldSimulation::emit_dirty_slice",
-          "line": 1083,
+          "line": 1090,
           "doc": "",
           "span": 100
         },
         {
           "name": "WorldSimulation::emit_collapsed_slice",
-          "line": 1183,
+          "line": 1190,
           "doc": "",
           "span": 13
         },
         {
           "name": "WorldSimulation::damage_entity",
-          "line": 1196,
+          "line": 1203,
           "doc": "",
           "span": 54
         },
         {
           "name": "WorldSimulation::trigger_nearby_use",
-          "line": 1250,
+          "line": 1257,
           "doc": "",
           "span": 36
         },
         {
           "name": "WorldSimulation::export_charger_stations",
-          "line": 1286,
+          "line": 1293,
           "doc": "",
           "span": 26
         },
         {
           "name": "WorldSimulation::drain_charger",
-          "line": 1312,
+          "line": 1319,
           "doc": "",
           "span": 14
         },
         {
           "name": "WorldSimulation::take_crossfire_siren_event",
-          "line": 1326,
+          "line": 1333,
           "doc": "",
           "span": 7
         }
@@ -19031,7 +19113,7 @@ window.CODEMAP_DATA = {
     {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
-      "lines": 1346,
+      "lines": 1348,
       "ext": ".cpp",
       "symbol_count": 4,
       "symbols": [
@@ -19057,7 +19139,7 @@ window.CODEMAP_DATA = {
           "name": "WorldSimulation::step",
           "line": 94,
           "doc": "",
-          "span": 1253
+          "span": 1255
         }
       ],
       "deps": [
@@ -21328,25 +21410,31 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/desktop/main.cpp",
       "module": "platform/desktop",
-      "lines": 328,
+      "lines": 384,
       "ext": ".cpp",
-      "symbol_count": 3,
+      "symbol_count": 4,
       "symbols": [
         {
           "name": "handle_dedicated_signal",
           "line": 25,
           "doc": "",
-          "span": 4
+          "span": 6
+        },
+        {
+          "name": "split_pre_world_startup_cmd",
+          "line": 31,
+          "doc": "while preserving all other startup commands for post-config execution.",
+          "span": 49
         },
         {
           "name": "print_usage",
-          "line": 29,
+          "line": 80,
           "doc": "",
-          "span": 296
+          "span": 301
         },
         {
           "name": "main",
-          "line": 325,
+          "line": 381,
           "doc": "",
           "span": 4
         }
@@ -21962,51 +22050,139 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
+      "path": "platform/windows/launcher/src/hd_packs.rs",
+      "module": "platform/windows",
+      "lines": 321,
+      "ext": ".rs",
+      "symbol_count": 13,
+      "symbols": [
+        {
+          "name": "dropdown_label",
+          "line": 20,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "format_size",
+          "line": 38,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "friendly_pack_name",
+          "line": 55,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "stem_matches_mod_prefix",
+          "line": 68,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "pack_matches_selected_mod",
+          "line": 77,
+          "doc": "",
+          "span": 27
+        },
+        {
+          "name": "canonical_key",
+          "line": 104,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "paths_equal_ci",
+          "line": 112,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "scan_hd_packs",
+          "line": 122,
+          "doc": "",
+          "span": 96
+        },
+        {
+          "name": "find_companion_valve_pack",
+          "line": 218,
+          "doc": "in the same folder as a secondary VFS mount so shared `halflife.wad` textures match.",
+          "span": 35
+        },
+        {
+          "name": "sanitize_console_path",
+          "line": 253,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "build_hd_pack_startup_cmds",
+          "line": 261,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "selection_short_label",
+          "line": 284,
+          "doc": "",
+          "span": 27
+        },
+        {
+          "name": "pick_hd_pack_file",
+          "line": 311,
+          "doc": "",
+          "span": 11
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "platform/windows/launcher/src/main.rs",
       "module": "platform/windows",
-      "lines": 314,
+      "lines": 355,
       "ext": ".rs",
       "symbol_count": 7,
       "symbols": [
         {
           "name": "log_path",
-          "line": 20,
+          "line": 21,
           "doc": "",
           "span": 7
         },
         {
           "name": "append_log",
-          "line": 27,
+          "line": 28,
           "doc": "",
           "span": 9
         },
         {
           "name": "show_error_dialog",
-          "line": 36,
+          "line": 37,
           "doc": "",
           "span": 9
         },
         {
           "name": "MessageBoxW",
-          "line": 45,
+          "line": 46,
           "doc": "",
           "span": 24
         },
         {
           "name": "show_error_dialog",
-          "line": 69,
+          "line": 70,
           "doc": "",
           "span": 4
         },
         {
           "name": "run_self_test",
-          "line": 73,
+          "line": 74,
           "doc": "",
-          "span": 124
+          "span": 164
         },
         {
           "name": "main",
-          "line": 197,
+          "line": 238,
           "doc": "",
           "span": 118
         }
@@ -22016,43 +22192,55 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/windows/launcher/src/profile.rs",
       "module": "platform/windows",
-      "lines": 138,
+      "lines": 170,
       "ext": ".rs",
-      "symbol_count": 6,
+      "symbol_count": 8,
       "symbols": [
         {
           "name": "default",
-          "line": 23,
+          "line": 24,
           "doc": "",
-          "span": 27
+          "span": 30
         },
         {
           "name": "default",
-          "line": 50,
+          "line": 54,
           "doc": "",
-          "span": 34
+          "span": 17
+        },
+        {
+          "name": "active_hd_pack_for",
+          "line": 71,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "set_hd_pack_for",
+          "line": 87,
+          "doc": "",
+          "span": 29
         },
         {
           "name": "default",
-          "line": 84,
+          "line": 116,
           "doc": "",
           "span": 20
         },
         {
           "name": "profile_path",
-          "line": 104,
+          "line": 136,
           "doc": "",
           "span": 15
         },
         {
           "name": "load",
-          "line": 119,
+          "line": 151,
           "doc": "",
           "span": 8
         },
         {
           "name": "save",
-          "line": 127,
+          "line": 159,
           "doc": "",
           "span": 12
         }
@@ -22312,121 +22500,139 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/windows/launcher/src/ui.rs",
       "module": "platform/windows",
-      "lines": 1093,
+      "lines": 1320,
       "ext": ".rs",
-      "symbol_count": 19,
+      "symbol_count": 22,
       "symbols": [
         {
           "name": "new",
-          "line": 76,
+          "line": 78,
           "doc": "",
-          "span": 42
+          "span": 43
+        },
+        {
+          "name": "active_mod_key",
+          "line": 121,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "rescan_hd_packs",
+          "line": 130,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "render_hd_pack_selector",
+          "line": 150,
+          "doc": "",
+          "span": 182
         },
         {
           "name": "rescan_mods",
-          "line": 118,
+          "line": 332,
           "doc": "",
-          "span": 29
+          "span": 36
         },
         {
           "name": "selected_mod",
-          "line": 147,
+          "line": 368,
           "doc": "",
           "span": 7
         },
         {
           "name": "set_status",
-          "line": 154,
+          "line": 375,
           "doc": "",
           "span": 5
         },
         {
           "name": "find_log_path",
-          "line": 159,
+          "line": 380,
           "doc": "",
           "span": 15
         },
         {
           "name": "read_log_text",
-          "line": 174,
+          "line": 395,
           "doc": "",
           "span": 8
         },
         {
           "name": "read_log_tail_static",
-          "line": 182,
+          "line": 403,
           "doc": "",
           "span": 31
         },
         {
           "name": "refresh_log_contents",
-          "line": 213,
+          "line": 434,
           "doc": "",
           "span": 4
         },
         {
           "name": "build_startup_cmd",
-          "line": 217,
+          "line": 438,
           "doc": "",
           "span": 73
         },
         {
           "name": "build_base_launch_options",
-          "line": 290,
+          "line": 511,
           "doc": "",
           "span": 38
         },
         {
           "name": "spawn_engine_task",
-          "line": 328,
+          "line": 549,
           "doc": "",
           "span": 45
         },
         {
           "name": "spawn_runtime_fetch",
-          "line": 373,
+          "line": 594,
           "doc": "",
           "span": 33
         },
         {
           "name": "spawn_server_refresh",
-          "line": 406,
+          "line": 627,
           "doc": "",
           "span": 20
         },
         {
           "name": "poll_background_tasks",
-          "line": 426,
+          "line": 647,
           "doc": "",
           "span": 57
         },
         {
           "name": "render_header",
-          "line": 483,
+          "line": 704,
           "doc": "",
           "span": 87
         },
         {
           "name": "render_play_and_mods",
-          "line": 570,
+          "line": 791,
           "doc": "",
-          "span": 196
+          "span": 202
         },
         {
           "name": "render_multiplayer",
-          "line": 766,
+          "line": 993,
           "doc": "",
           "span": 242
         },
         {
           "name": "update",
-          "line": 1008,
+          "line": 1235,
           "doc": "",
           "span": 82
         },
         {
           "name": "on_exit",
-          "line": 1090,
+          "line": 1317,
           "doc": "",
           "span": 4
         }
@@ -22436,7 +22642,7 @@ window.CODEMAP_DATA = {
     {
       "path": "platform/windows/launcher/src/ui_tabs.rs",
       "module": "platform/windows",
-      "lines": 524,
+      "lines": 523,
       "ext": ".rs",
       "symbol_count": 3,
       "symbols": [
@@ -22450,11 +22656,11 @@ window.CODEMAP_DATA = {
           "name": "render_graphics_and_config",
           "line": 128,
           "doc": "",
-          "span": 321
+          "span": 320
         },
         {
           "name": "render_diagnostics_and_logs",
-          "line": 449,
+          "line": 448,
           "doc": "",
           "span": 76
         }
@@ -22909,6 +23115,170 @@ window.CODEMAP_DATA = {
       "deps": []
     },
     {
+      "path": "tests/test_blocked_doors.cpp",
+      "module": "tests",
+      "lines": 308,
+      "ext": ".cpp",
+      "symbol_count": 16,
+      "symbols": [
+        {
+          "name": "text",
+          "line": 37,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "Chamber",
+          "line": 45,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "step",
+          "line": 69,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "run",
+          "line": 74,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "run_until_hurt",
+          "line": 77,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "moved",
+          "line": 87,
+          "doc": "How far a sliding door is away from its closed place.",
+          "span": 10
+        },
+        {
+          "name": "falling_block",
+          "line": 97,
+          "doc": "A block 128 units above the player's head that falls to the floor.",
+          "span": 4
+        },
+        {
+          "name": "test_falling_rock_kills",
+          "line": 101,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "test_negative_wait_keeps_pressing",
+          "line": 118,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "test_reverses",
+          "line": 144,
+          "doc": "",
+          "span": 29
+        },
+        {
+          "name": "test_rotating_door",
+          "line": 173,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "test_paired_doors",
+          "line": 188,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "test_lift_under_ceiling",
+          "line": 212,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "test_not_blocked",
+          "line": 230,
+          "doc": "Everything below must be as it was before blocked doors were handled.",
+          "span": 46
+        },
+        {
+          "name": "test_tilted_hatch",
+          "line": 276,
+          "doc": "south wall. Only the hatch itself can be blocked, and it never comes closer than 58 units.",
+          "span": 23
+        },
+        {
+          "name": "run_blocked_door_tests",
+          "line": 299,
+          "doc": "",
+          "span": 10
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "tests/test_campaign_triggers.cpp",
+      "module": "tests",
+      "lines": 410,
+      "ext": ".cpp",
+      "symbol_count": 8,
+      "symbols": [
+        {
+          "name": "make_box_submodel",
+          "line": 11,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "test_multisource_and_logic_with_globalstate",
+          "line": 21,
+          "doc": "",
+          "span": 56
+        },
+        {
+          "name": "test_multisource_zero_inputs_global_only_and_killtarget",
+          "line": 77,
+          "doc": "",
+          "span": 55
+        },
+        {
+          "name": "test_multisource_save_preserves_active_callers",
+          "line": 132,
+          "doc": "",
+          "span": 55
+        },
+        {
+          "name": "test_trigger_auto_after_landmark_transition_globals",
+          "line": 187,
+          "doc": "",
+          "span": 85
+        },
+        {
+          "name": "test_trigger_auto_state_killtarget_delay_and_fireonce",
+          "line": 272,
+          "doc": "",
+          "span": 79
+        },
+        {
+          "name": "test_engine_transition_defers_trigger_auto",
+          "line": 351,
+          "doc": "",
+          "span": 52
+        },
+        {
+          "name": "run_campaign_trigger_tests",
+          "line": 403,
+          "doc": "",
+          "span": 8
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "tests/test_core_formats.cpp",
       "module": "tests",
       "lines": 711,
@@ -23044,6 +23414,70 @@ window.CODEMAP_DATA = {
           "line": 963,
           "doc": "",
           "span": 5
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "tests/test_crates.cpp",
+      "module": "tests",
+      "lines": 157,
+      "ext": ".cpp",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "Chamber",
+          "line": 32,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "run",
+          "line": 56,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "moved",
+          "line": 65,
+          "doc": "How far a crate is away from the place where it started.",
+          "span": 11
+        },
+        {
+          "name": "test_push",
+          "line": 76,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "test_pull",
+          "line": 84,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "test_things_in_the_way",
+          "line": 96,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "test_fall",
+          "line": 113,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "test_float",
+          "line": 128,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "run_crate_tests",
+          "line": 151,
+          "doc": "",
+          "span": 7
         }
       ],
       "deps": []
@@ -23314,7 +23748,7 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_harness.hpp",
       "module": "tests",
-      "lines": 112,
+      "lines": 115,
       "ext": ".hpp",
       "symbol_count": 4,
       "symbols": [
@@ -23340,7 +23774,7 @@ window.CODEMAP_DATA = {
           "name": "make_synthetic_miptex",
           "line": 71,
           "doc": "",
-          "span": 42
+          "span": 45
         }
       ],
       "deps": [
@@ -23374,7 +23808,7 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_main.cpp",
       "module": "tests",
-      "lines": 59,
+      "lines": 62,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -23382,7 +23816,7 @@ window.CODEMAP_DATA = {
           "name": "main",
           "line": 8,
           "doc": "",
-          "span": 52
+          "span": 55
         }
       ],
       "deps": []
@@ -23596,9 +24030,9 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_qa_session.cpp",
       "module": "tests",
-      "lines": 197,
+      "lines": 403,
       "ext": ".cpp",
-      "symbol_count": 5,
+      "symbol_count": 11,
       "symbols": [
         {
           "name": "expect",
@@ -23622,13 +24056,49 @@ window.CODEMAP_DATA = {
           "name": "play",
           "line": 45,
           "doc": "Plays a fixed varied input and returns everything the trainer would have seen.",
-          "span": 16
+          "span": 29
+        },
+        {
+          "name": "ride",
+          "line": 74,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "jump",
+          "line": 84,
+          "doc": "`own` is the player's speed before the jump, `moved` how far they get in each tick of the flight.",
+          "span": 13
+        },
+        {
+          "name": "test_ride_watch",
+          "line": 97,
+          "doc": "",
+          "span": 54
+        },
+        {
+          "name": "CrateScene",
+          "line": 151,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "run",
+          "line": 163,
+          "doc": "Per tick, the crate moves by `crate_x` and the player by `player_x`.",
+          "span": 13
+        },
+        {
+          "name": "test_brush_watch",
+          "line": 176,
+          "doc": "",
+          "span": 85
         },
         {
           "name": "main",
-          "line": 61,
+          "line": 261,
           "doc": "",
-          "span": 137
+          "span": 143
         }
       ],
       "deps": [
@@ -24097,7 +24567,7 @@ window.CODEMAP_DATA = {
     {
       "path": "tests/test_world_physics.cpp",
       "module": "tests",
-      "lines": 1131,
+      "lines": 1238,
       "ext": ".cpp",
       "symbol_count": 13,
       "symbols": [
@@ -24177,7 +24647,7 @@ window.CODEMAP_DATA = {
           "name": "test_v084_fences_plats_tram_wheels_and_npc_use",
           "line": 802,
           "doc": "",
-          "span": 330
+          "span": 437
         }
       ],
       "deps": []
@@ -24295,6 +24765,60 @@ window.CODEMAP_DATA = {
       ]
     },
     {
+      "path": "tools/qa_worker/brush_watch.hpp",
+      "module": "tools",
+      "lines": 164,
+      "ext": ".hpp",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "reset",
+          "line": 41,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "tick",
+          "line": 49,
+          "doc": "",
+          "span": 42
+        },
+        {
+          "name": "once",
+          "line": 91,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "check_broken",
+          "line": 97,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "check_hits",
+          "line": 104,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "check_crate",
+          "line": 115,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "looks_at",
+          "line": 153,
+          "doc": "",
+          "span": 12
+        }
+      ],
+      "deps": [
+        "engine/world"
+      ]
+    },
+    {
       "path": "tools/qa_worker/main.cpp",
       "module": "tools",
       "lines": 216,
@@ -24357,79 +24881,109 @@ window.CODEMAP_DATA = {
     {
       "path": "tools/qa_worker/qa_session.cpp",
       "module": "tools",
-      "lines": 251,
+      "lines": 400,
       "ext": ".cpp",
-      "symbol_count": 12,
+      "symbol_count": 17,
       "symbols": [
         {
           "name": "finite",
-          "line": 37,
-          "doc": "",
-          "span": 4
-        },
-        {
-          "name": "finite_or_zero",
           "line": 41,
           "doc": "",
           "span": 4
         },
         {
-          "name": "crc32",
+          "name": "finite_or_zero",
           "line": 45,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "crc32",
+          "line": 49,
           "doc": "",
           "span": 15
         },
         {
           "name": "cell_hash",
-          "line": 60,
+          "line": 64,
           "doc": "",
           "span": 12
         },
         {
           "name": "QaSession::~QaSession",
-          "line": 72,
+          "line": 76,
           "doc": "",
           "span": 4
         },
         {
           "name": "QaSession::reset",
-          "line": 76,
+          "line": 80,
           "doc": "",
-          "span": 22
+          "span": 25
         },
         {
           "name": "QaSession::ignore_initial_state",
-          "line": 98,
+          "line": 105,
           "doc": "",
           "span": 7
         },
         {
           "name": "QaSession::track_interactions",
-          "line": 105,
+          "line": 112,
           "doc": "",
           "span": 9
         },
         {
           "name": "QaSession::track_map_change",
-          "line": 114,
+          "line": 121,
           "doc": "",
           "span": 9
         },
         {
-          "name": "QaSession::step",
-          "line": 123,
+          "name": "QaSession::platform_under_player",
+          "line": 130,
           "doc": "",
-          "span": 31
+          "span": 8
+        },
+        {
+          "name": "QaSession::platform_carry",
+          "line": 138,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "QaSession::track_ride",
+          "line": 148,
+          "doc": "",
+          "span": 38
+        },
+        {
+          "name": "QaSession::has_room",
+          "line": 186,
+          "doc": "",
+          "span": 17
+        },
+        {
+          "name": "QaSession::track_brushes",
+          "line": 203,
+          "doc": "",
+          "span": 47
+        },
+        {
+          "name": "QaSession::step",
+          "line": 250,
+          "doc": "",
+          "span": 46
         },
         {
           "name": "QaSession::observe",
-          "line": 154,
+          "line": 296,
           "doc": "",
-          "span": 63
+          "span": 70
         },
         {
           "name": "QaSession::cast_rays",
-          "line": 217,
+          "line": 366,
           "doc": "",
           "span": 35
         }
@@ -24439,7 +24993,7 @@ window.CODEMAP_DATA = {
     {
       "path": "tools/qa_worker/qa_session.hpp",
       "module": "tools",
-      "lines": 61,
+      "lines": 73,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -24450,11 +25004,47 @@ window.CODEMAP_DATA = {
     {
       "path": "tools/qa_worker/qa_shm_abi.h",
       "module": "tools",
-      "lines": 165,
+      "lines": 170,
       "ext": ".h",
       "symbol_count": 0,
       "symbols": [],
       "deps": []
+    },
+    {
+      "path": "tools/qa_worker/ride_watch.hpp",
+      "module": "tools",
+      "lines": 118,
+      "ext": ".hpp",
+      "symbol_count": 4,
+      "symbols": [
+        {
+          "name": "ride",
+          "line": 33,
+          "doc": "",
+          "span": 22
+        },
+        {
+          "name": "jump",
+          "line": 55,
+          "doc": "The player jumped off a platform that moved by `carry` in this tick. `velocity` is their own speed before the jump.",
+          "span": 16
+        },
+        {
+          "name": "fly",
+          "line": 71,
+          "doc": "One tick after `jump()`, with how far the platform moved meanwhile.",
+          "span": 21
+        },
+        {
+          "name": "mean_speed",
+          "line": 92,
+          "doc": "Mean speed over half a window, starting `skip` ticks after the oldest one.",
+          "span": 27
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
     }
   ],
   "traces": [
@@ -24991,12 +25581,19 @@ window.CODEMAP_DATA = {
   ],
   "releases": [
     {
-      "tag": "main @ d20b5d3",
+      "tag": "main @ 326b179",
       "date": "2026-12-25",
-      "title": "Unreleased main Work (1 commits ahead of v0.11.4.2)",
+      "title": "Unreleased main Work (8 commits ahead of v0.11.4.2)",
       "prev_tag": "v0.11.4.2",
-      "summary": "10 files changed, 47 insertions(+), 43 deletions(-)",
+      "summary": "44 files changed, 2856 insertions(+), 152 deletions(-)",
       "commits": [
+        "326b179 feat(launcher): add 1-click per-mod HD texture pack selector and pre-world pack mounting (#108)",
+        "d8888f3 fix(world): fix multisource AND logic and transition-timed trigger_auto (#133)",
+        "3637028 fix(physics): crates can be moved again, fall and float (#132)",
+        "43df77f feat(qa): measure crates and glass that do not do what the map asks for (#131)",
+        "c91fc7b fix(physics): doors and falling rocks that hit the player are blocked (#130)",
+        "77bdadd fix(qa): a player who is blocked by a wall does not slide (#129)",
+        "299a50b feat(qa): measure when a player slides on a moving platform (#128)",
         "d20b5d3 docs: correct facts that no longer match the code (#127)"
       ],
       "touched_files": [
@@ -25006,23 +25603,27 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "CHANGELOG.md",
-          "changes": "4 ++--"
+          "changes": "4 +-"
+        },
+        {
+          "file": "CMakeLists.txt",
+          "changes": "4 +"
         },
         {
           "file": "CONTRIBUTING.md",
-          "changes": "3 ++-"
+          "changes": "3 +-"
         },
         {
           "file": "README.md",
-          "changes": "18 +++++++++---------"
+          "changes": "18 ++---"
         },
         {
           "file": "docs/ARCHITECTURE.md",
-          "changes": "9 +++++----"
+          "changes": "9 ++-"
         },
         {
           "file": "docs/COMPATIBILITY.md",
-          "changes": "32 ++++++++++++++++----------------"
+          "changes": "32 ++++----"
         },
         {
           "file": "docs/operations/RELEASE_PLAYBOOK.md",
@@ -25030,15 +25631,131 @@ window.CODEMAP_DATA = {
         },
         {
           "file": "docs/specs/BOT_AI_DESIGN.md",
-          "changes": "14 ++++++++------"
+          "changes": "14 ++--"
         },
         {
           "file": "docs/specs/MULTIPLAYER_AND_RELAY.md",
-          "changes": "4 ++--"
+          "changes": "4 +-"
         },
         {
           "file": "docs/specs/RAY_TRACING.md",
           "changes": "2 +-"
+        },
+        {
+          "file": "engine/physics/include/gsr/physics/bsp_collision.hpp",
+          "changes": "14 +++-"
+        },
+        {
+          "file": "engine/physics/src/bsp_collision.cpp",
+          "changes": "29 +++++--"
+        },
+        {
+          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "changes": "1 +"
+        },
+        {
+          "file": "engine/runtime/src/engine.cpp",
+          "changes": "4 +"
+        },
+        {
+          "file": "engine/runtime/src/engine_commands.cpp",
+          "changes": "5 +-"
+        },
+        {
+          "file": "engine/runtime/src/engine_frame.cpp",
+          "changes": "18 +++++"
+        },
+        {
+          "file": "engine/runtime/src/engine_world_load.cpp",
+          "changes": "50 +++++++-----"
+        },
+        {
+          "file": "engine/world/include/gsr/world/world_simulation.hpp",
+          "changes": "57 +++++++++++++-"
+        },
+        {
+          "file": "engine/world/src/world_sim_doors.cpp",
+          "changes": "134 +++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "engine/world/src/world_sim_load.cpp",
+          "changes": "102 ++++++++++++++++---------"
+        },
+        {
+          "file": "engine/world/src/world_sim_load_brushes.cpp",
+          "changes": "11 +++"
+        },
+        {
+          "file": "engine/world/src/world_sim_pushables.cpp",
+          "changes": "28 +++++--"
+        },
+        {
+          "file": "engine/world/src/world_sim_state.cpp",
+          "changes": "70 +++++++++++++++--"
+        },
+        {
+          "file": "engine/world/src/world_sim_triggers.cpp",
+          "changes": "43 ++++++-----"
+        },
+        {
+          "file": "engine/world/src/world_simulation.cpp",
+          "changes": "4 +-"
+        },
+        {
+          "file": "platform/desktop/main.cpp",
+          "changes": "62 ++++++++++++++-"
+        },
+        {
+          "file": "platform/windows/launcher/src/hd_packs.rs",
+          "changes": "321 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "platform/windows/launcher/src/main.rs",
+          "changes": "41 ++++++++++"
+        },
+        {
+          "file": "platform/windows/launcher/src/profile.rs",
+          "changes": "32 ++++++++"
+        },
+        {
+          "file": "platform/windows/launcher/src/ui.rs",
+          "changes": "235 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-"
+        },
+        {
+          "file": "platform/windows/launcher/src/ui_tabs.rs",
+          "changes": "9 +--"
+        },
+        {
+          "file": "tests/test_blocked_doors.cpp",
+          "changes": "308 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "tests/test_campaign_triggers.cpp",
+          "changes": "410 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "tests/test_crates.cpp",
+          "changes": "157 ++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "tests/test_harness.hpp",
+          "changes": "3 +"
+        },
+        {
+          "file": "tests/test_main.cpp",
+          "changes": "3 +"
+        },
+        {
+          "file": "tests/test_qa_session.cpp",
+          "changes": "206 ++++++++++++++++++++++++++++++++++++++++++++++++++"
+        },
+        {
+          "file": "tests/test_world_physics.cpp",
+          "changes": "107 ++++++++++++++++++++++++++"
+        },
+        {
+          "file": "tools/qa_worker/brush_watch.hpp",
+          "changes": "164 ++++++++++++++++++++++++++++++++++++++++"
         }
       ]
     },
