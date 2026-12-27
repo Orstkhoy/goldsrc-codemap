@@ -1,13 +1,13 @@
 {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-26 03:42 UTC",
-  "head_sha": "080c78a",
-  "latest_tag": "v0.11.4.3",
+  "generated_at": "2026-12-27 06:09 UTC",
+  "head_sha": "ccb1af0",
+  "latest_tag": "v0.11.4.4",
   "totals": {
-    "files": 385,
-    "lines": 175076,
+    "files": 396,
+    "lines": 177100,
     "modules": 21,
-    "symbols": 3499
+    "symbols": 3581
   },
   "cmake_graph": {
     "layers": [
@@ -335,8 +335,8 @@
       "title": "World Simulation, Vehicles/Turrets, Weapons & CS 1.6 Match",
       "layer": "Gameplay",
       "summary": "Modularized BSP brush/trigger/vehicle/state simulation (world_simulation, world_sim_state, world_sim_load, world_sim_load_brushes, world_sim_triggers, world_sim_vehicles, world_sim_pushables), 11 HL1 weapons, CS 1.6 FireBullets3/KickBack arsenal (mod_weapons_cstrike), and modular CS 1.6 / HL1 DM match & bot systems (cs_match_bots, cs_match_bot_ballistics, cs_match_bot_physics, cs_match_tactical, cs_match_bot_puppeteer, hl1_dm_bot_weapons).",
-      "file_count": 42,
-      "total_lines": 24756,
+      "file_count": 44,
+      "total_lines": 25160,
       "files": [
         "engine/world/include/gsr/world/cs_match.hpp",
         "engine/world/include/gsr/world/cs_match_types.hpp",
@@ -375,7 +375,9 @@
         "engine/world/src/world_sim_load_brushes.cpp",
         "engine/world/src/world_sim_npcs.cpp",
         "engine/world/src/world_sim_pushables.cpp",
+        "engine/world/src/world_sim_scenery.cpp",
         "engine/world/src/world_sim_state.cpp",
+        "engine/world/src/world_sim_story.cpp",
         "engine/world/src/world_sim_trains.cpp",
         "engine/world/src/world_sim_triggers.cpp",
         "engine/world/src/world_sim_vehicles.cpp",
@@ -399,8 +401,8 @@
       "title": "Engine Runtime & Main Loop",
       "layer": "Core Runtime",
       "summary": "Modularized central orchestrator (engine, engine_frame, engine_render, engine_lighting_fx, engine_ballistics, engine_vgui_menus, engine_ai_studio, engine_bot_debug, engine_commands, engine_keybinds, engine_world_load, engine_world_assets, engine_combat, engine_net_diag, engine_remote_models, engine_audio_ui, dialog_controller, engine_ffi).",
-      "file_count": 28,
-      "total_lines": 21130,
+      "file_count": 29,
+      "total_lines": 21330,
       "files": [
         "engine/runtime/include/gsr/runtime/engine.hpp",
         "engine/runtime/include/gsr/runtime/engine_ffi.h",
@@ -426,6 +428,7 @@
         "engine/runtime/src/engine_remote_models.cpp",
         "engine/runtime/src/engine_render.cpp",
         "engine/runtime/src/engine_rt_scene.cpp",
+        "engine/runtime/src/engine_story.cpp",
         "engine/runtime/src/engine_vgui_menus.cpp",
         "engine/runtime/src/engine_viewmodel.cpp",
         "engine/runtime/src/engine_world_assets.cpp",
@@ -454,18 +457,23 @@
       "title": "Automated Regression & Unit Test Suite",
       "layer": "Quality",
       "summary": "14 modular C++20 CTest translation units across 4 parallel domain suites (core_formats, world_physics, multiplayer_ui, ai_bots) plus synthetic gsr_test_game C-ABI library verified under Release and ASan/UBSan.",
-      "file_count": 38,
-      "total_lines": 20013,
+      "file_count": 44,
+      "total_lines": 20917,
       "files": [
         "tests/test_ai_bots.cpp",
         "tests/test_ai_bots_physics.cpp",
         "tests/test_ai_bots_tactical.cpp",
         "tests/test_audio_and_console.cpp",
         "tests/test_blocked_doors.cpp",
+        "tests/test_campaign_characters.cpp",
         "tests/test_campaign_delays.cpp",
         "tests/test_campaign_hazards.cpp",
         "tests/test_campaign_items.cpp",
         "tests/test_campaign_movers.cpp",
+        "tests/test_campaign_places.cpp",
+        "tests/test_campaign_scenery.cpp",
+        "tests/test_campaign_story.cpp",
+        "tests/test_campaign_titles.cpp",
         "tests/test_campaign_trains.cpp",
         "tests/test_campaign_triggers.cpp",
         "tests/test_campaign_turrets.cpp",
@@ -482,6 +490,7 @@
         "tests/test_hud_vgui.cpp",
         "tests/test_join_server.cpp",
         "tests/test_main.cpp",
+        "tests/test_map_decals.cpp",
         "tests/test_multiplayer_ui.cpp",
         "tests/test_multiplayer_ui_regressions.cpp",
         "tests/test_net_hardening.cpp",
@@ -516,8 +525,8 @@
       "title": "GoldSrc Asset Parsers (BSP30, MDL10, WAD3, SPR, Aux)",
       "layer": "Assets",
       "summary": "Clean-room parsers for BSP30 (parse, world mesh, 64-lightstyles/R_LightPoint, PVS), StudioMDL v10 (geometry, animations, per-bone OBB hitboxes, controllers, bodygroups, skin families), WAD3 (MIPTEX/QPIC/FONT/decals), SPR, TGA, and materials.txt/titles.txt/skill.cfg.",
-      "file_count": 25,
-      "total_lines": 10722,
+      "file_count": 26,
+      "total_lines": 10952,
       "files": [
         "engine/formats/include/gsr/formats/bsp30.hpp",
         "engine/formats/include/gsr/formats/goldsrc_aux.hpp",
@@ -530,6 +539,7 @@
         "engine/formats/include/gsr/formats/vgui_resources.hpp",
         "engine/formats/include/gsr/formats/wad3.hpp",
         "engine/formats/src/bsp30.cpp",
+        "engine/formats/src/bsp30_decals.cpp",
         "engine/formats/src/bsp30_internal.hpp",
         "engine/formats/src/bsp30_lighting.cpp",
         "engine/formats/src/bsp30_parse.cpp",
@@ -607,7 +617,7 @@
       "layer": "UI",
       "summary": "Modularized orthographic UI renderer (hud_renderer, hud_goldsrc, hud_hl1_weapons, hud_menus, multiplayer_dialogs, vgui_options_menus, rt_options_model) for 5-bucket HL1 HUD & fastswitch preview, CS 1.6 HUD/radar/buy/class/radio menus, console scrollback/autocomplete, MOTD, and 4-tab VGUI2 Options.",
       "file_count": 16,
-      "total_lines": 7966,
+      "total_lines": 8001,
       "files": [
         "engine/ui/include/gsr/ui/hud_hl1_weapons.hpp",
         "engine/ui/include/gsr/ui/hud_renderer.hpp",
@@ -879,7 +889,7 @@
       "layer": "Physics",
       "summary": "100 Hz fixed-step GoldSrc PlayerMove (duck spline, jump stamina, fall/drown/hazard ticks, trace_texture footsteps), sv_physics entity movetypes & 3-axis brush mover push/carry, and swept BSP hull collision.",
       "file_count": 6,
-      "total_lines": 3088,
+      "total_lines": 3078,
       "files": [
         "engine/physics/include/gsr/physics/bsp_collision.hpp",
         "engine/physics/include/gsr/physics/player_move.hpp",
@@ -928,7 +938,7 @@
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1895,
+      "total_lines": 1919,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -946,13 +956,14 @@
       "title": "Build, Hygiene & Standalone Tools",
       "layer": "Tools",
       "summary": "CI preflight gate (preflight.py), C++/Rust FFI ABI checker (check_ffi_abi.py), lockstep version bumper (bump_version.py), self-hostable UDP relay (gsr_relay), and synthetic BSP exporter.",
-      "file_count": 8,
-      "total_lines": 1288,
+      "file_count": 9,
+      "total_lines": 1524,
       "files": [
         "tools/export_testmap.cpp",
         "tools/gsr_relay.cpp",
         "tools/qa_worker/brush_watch.hpp",
         "tools/qa_worker/main.cpp",
+        "tools/qa_worker/mover_watch.hpp",
         "tools/qa_worker/qa_session.cpp",
         "tools/qa_worker/qa_session.hpp",
         "tools/qa_worker/qa_shm_abi.h",
@@ -973,7 +984,7 @@
       "layer": "Docs",
       "summary": "One-Fact-One-File documentation hub: architecture, compatibility matrix, roadmap, RHI/shader & bot AI specs, friends/invites spec, and release/playtest runbooks.",
       "file_count": 12,
-      "total_lines": 769,
+      "total_lines": 770,
       "files": [
         "docs/ARCHITECTURE.md",
         "docs/COMPATIBILITY.md",
@@ -1028,16 +1039,16 @@
   ],
   "hotspots": [
     {
+      "path": "engine/runtime/src/engine_vgui_menus.cpp",
+      "module": "engine/runtime",
+      "lines": 1347,
+      "symbol_count": 30
+    },
+    {
       "path": "engine/audio/src/audio_engine.cpp",
       "module": "engine/audio",
       "lines": 1343,
       "symbol_count": 48
-    },
-    {
-      "path": "engine/runtime/src/engine_vgui_menus.cpp",
-      "module": "engine/runtime",
-      "lines": 1342,
-      "symbol_count": 30
     },
     {
       "path": "engine/net/src/client.cpp",
@@ -1076,16 +1087,16 @@
       "symbol_count": 9
     },
     {
+      "path": "engine/runtime/src/engine_world_load.cpp",
+      "module": "engine/runtime",
+      "lines": 1298,
+      "symbol_count": 9
+    },
+    {
       "path": "platform/desktop/main_macos.mm",
       "module": "platform/desktop",
       "lines": 1297,
       "symbol_count": 21
-    },
-    {
-      "path": "engine/runtime/src/engine_world_load.cpp",
-      "module": "engine/runtime",
-      "lines": 1296,
-      "symbol_count": 8
     },
     {
       "path": "platform/desktop/platform_win32.cpp",
@@ -1131,7 +1142,7 @@
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 534,
+      "lines": 548,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -1140,7 +1151,7 @@
     {
       "path": "CMakeLists.txt",
       "module": "(root)",
-      "lines": 837,
+      "lines": 847,
       "ext": ".txt",
       "symbol_count": 0,
       "symbols": [],
@@ -1302,7 +1313,7 @@
     {
       "path": "docs/ROADMAP.md",
       "module": "docs",
-      "lines": 82,
+      "lines": 83,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -5040,15 +5051,15 @@
     {
       "path": "engine/formats/include/gsr/formats/bsp30.hpp",
       "module": "engine/formats",
-      "lines": 310,
+      "lines": 320,
       "ext": ".hpp",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "valid",
-          "line": 223,
+          "line": 224,
           "doc": "",
-          "span": 88
+          "span": 97
         }
       ],
       "deps": [
@@ -5225,7 +5236,7 @@
     {
       "path": "engine/formats/include/gsr/formats/tga.hpp",
       "module": "engine/formats",
-      "lines": 20,
+      "lines": 27,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -5305,6 +5316,37 @@
           "line": 16,
           "doc": "",
           "span": 1159
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats"
+      ]
+    },
+    {
+      "path": "engine/formats/src/bsp30_decals.cpp",
+      "module": "engine/formats",
+      "lines": 171,
+      "ext": ".cpp",
+      "symbol_count": 3,
+      "symbols": [
+        {
+          "name": "cut",
+          "line": 33,
+          "doc": "Keeps the part of the polygon where side * value <= limit.",
+          "span": 21
+        },
+        {
+          "name": "decal_triangles",
+          "line": 54,
+          "doc": "The faces that can carry a decal: those of the world and of brushes that never move or break.",
+          "span": 28
+        },
+        {
+          "name": "place_bsp30_decals",
+          "line": 82,
+          "doc": "",
+          "span": 90
         }
       ],
       "deps": [
@@ -5400,91 +5442,97 @@
     {
       "path": "engine/formats/src/bsp30_parse.cpp",
       "module": "engine/formats",
-      "lines": 363,
+      "lines": 375,
       "ext": ".cpp",
-      "symbol_count": 14,
+      "symbol_count": 15,
       "symbols": [
         {
+          "name": "name_world_item",
+          "line": 15,
+          "doc": "`world_items` is an older way to place an item: `type` says which one. Some maps place the HEV suit like this (#65).",
+          "span": 10
+        },
+        {
           "name": "parse_entity_lump",
-          "line": 14,
+          "line": 25,
           "doc": "",
-          "span": 60
+          "span": 61
         },
         {
           "name": "sanitize_f32",
-          "line": 74,
+          "line": 86,
           "doc": "",
           "span": 4
         },
         {
           "name": "sanitize_vec3",
-          "line": 78,
+          "line": 90,
           "doc": "",
           "span": 4
         },
         {
           "name": "parse_strict_u32",
-          "line": 82,
+          "line": 94,
           "doc": "",
           "span": 18
         },
         {
           "name": "parse_c_f32",
-          "line": 100,
+          "line": 112,
           "doc": "",
           "span": 81
         },
         {
           "name": "parse_c_i32",
-          "line": 181,
+          "line": 193,
           "doc": "",
           "span": 27
         },
         {
           "name": "parse_vec3_string",
-          "line": 208,
+          "line": 220,
           "doc": "",
           "span": 23
         },
         {
           "name": "is_invisible_tool_texture",
-          "line": 231,
+          "line": 243,
           "doc": "",
           "span": 11
         },
         {
           "name": "is_sky_texture",
-          "line": 242,
+          "line": 254,
           "doc": "",
           "span": 4
         },
         {
           "name": "is_liquid_texture",
-          "line": 246,
+          "line": 258,
           "doc": "",
           "span": 4
         },
         {
           "name": "hash_face_tile_seed",
-          "line": 250,
+          "line": 262,
           "doc": "",
           "span": 13
         },
         {
           "name": "make_fallback_texture",
-          "line": 263,
+          "line": 275,
           "doc": "",
           "span": 38
         },
         {
           "name": "parse_bsp30_header",
-          "line": 301,
+          "line": 313,
           "doc": "",
           "span": 34
         },
         {
           "name": "inspect_bsp30",
-          "line": 335,
+          "line": 347,
           "doc": "",
           "span": 29
         }
@@ -6099,7 +6147,7 @@
     {
       "path": "engine/formats/src/test_map_gen.cpp",
       "module": "engine/formats",
-      "lines": 831,
+      "lines": 840,
       "ext": ".cpp",
       "symbol_count": 23,
       "symbols": [
@@ -6239,7 +6287,7 @@
           "name": "generate_testchamber_bsp30",
           "line": 580,
           "doc": "",
-          "span": 252
+          "span": 261
         }
       ],
       "deps": [
@@ -6249,21 +6297,27 @@
     {
       "path": "engine/formats/src/tga.cpp",
       "module": "engine/formats",
-      "lines": 157,
+      "lines": 178,
       "ext": ".cpp",
-      "symbol_count": 2,
+      "symbol_count": 3,
       "symbols": [
         {
           "name": "read_u16_le",
-          "line": 11,
+          "line": 12,
           "doc": "",
           "span": 5
         },
         {
           "name": "decode_tga",
-          "line": 16,
+          "line": 17,
           "doc": "",
-          "span": 142
+          "span": 141
+        },
+        {
+          "name": "arrange_sky_faces",
+          "line": 158,
+          "doc": "",
+          "span": 21
         }
       ],
       "deps": [
@@ -8348,7 +8402,7 @@
     {
       "path": "engine/physics/include/gsr/physics/bsp_collision.hpp",
       "module": "engine/physics",
-      "lines": 167,
+      "lines": 168,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -8359,73 +8413,73 @@
     {
       "path": "engine/physics/include/gsr/physics/player_move.hpp",
       "module": "engine/physics",
-      "lines": 259,
+      "lines": 260,
       "ext": ".hpp",
       "symbol_count": 11,
       "symbols": [
         {
           "name": "add_velocity_goldsrc",
-          "line": 78,
+          "line": 79,
           "doc": "",
           "span": 5
         },
         {
           "name": "apply_trigger_push_goldsrc",
-          "line": 83,
+          "line": 84,
           "doc": "",
           "span": 26
         },
         {
           "name": "restore_state_goldsrc",
-          "line": 109,
+          "line": 110,
           "doc": "",
           "span": 28
         },
         {
           "name": "set_base_velocity_goldsrc",
-          "line": 137,
+          "line": 138,
           "doc": "",
           "span": 14
         },
         {
           "name": "set_gravity_scale",
-          "line": 151,
+          "line": 152,
           "doc": "",
           "span": 4
         },
         {
           "name": "set_friction_scale",
-          "line": 155,
+          "line": 156,
           "doc": "",
           "span": 27
         },
         {
           "name": "compute_goldsrc_fall_damage",
-          "line": 182,
+          "line": 183,
           "doc": "0 below 580 ups, linear up to 100 HP at 1024 ups (`PLAYER_MAX_SAFE_FALL_SPEED`..`PLAYER_FATAL_FALL_SPEED`).",
           "span": 29
         },
         {
           "name": "effective_gravity",
-          "line": 211,
+          "line": 212,
           "doc": "",
           "span": 3
         },
         {
           "name": "effective_friction",
-          "line": 214,
+          "line": 215,
           "doc": "",
           "span": 3
         },
         {
           "name": "effective_accelerate",
-          "line": 217,
+          "line": 218,
           "doc": "",
           "span": 3
         },
         {
           "name": "effective_air_accelerate",
-          "line": 220,
+          "line": 221,
           "doc": "",
           "span": 40
         }
@@ -8450,9 +8504,9 @@
     {
       "path": "engine/physics/src/bsp_collision.cpp",
       "module": "engine/physics",
-      "lines": 1130,
+      "lines": 1114,
       "ext": ".cpp",
-      "symbol_count": 27,
+      "symbol_count": 30,
       "symbols": [
         {
           "name": "read_le",
@@ -8476,143 +8530,161 @@
           "name": "hull_half_extents",
           "line": 47,
           "doc": "",
-          "span": 13
+          "span": 16
         },
         {
-          "name": "world_to_local_solid",
-          "line": 60,
+          "name": "SolidSpace",
+          "line": 63,
           "doc": "",
-          "span": 17
+          "span": 8
+        },
+        {
+          "name": "to_local",
+          "line": 71,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "to_world",
+          "line": 75,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "turn",
+          "line": 81,
+          "doc": "",
+          "span": 14
         },
         {
           "name": "point_in_aabb",
-          "line": 77,
+          "line": 95,
           "doc": "",
           "span": 6
         },
         {
           "name": "aabb_overlaps",
-          "line": 83,
+          "line": 101,
           "doc": "",
           "span": 6
         },
         {
           "name": "point_in_convex_polygon_3d",
-          "line": 89,
+          "line": 107,
           "doc": "",
           "span": 41
         },
         {
           "name": "BspCollisionWorld::clear",
-          "line": 130,
+          "line": 148,
           "doc": "",
           "span": 15
         },
         {
           "name": "BspCollisionWorld::set_dynamic_solids",
-          "line": 145,
+          "line": 163,
           "doc": "",
           "span": 4
         },
         {
           "name": "BspCollisionWorld::set_water_volumes",
-          "line": 149,
+          "line": 167,
           "doc": "",
           "span": 4
         },
         {
           "name": "BspCollisionWorld::set_ladder_volumes",
-          "line": 153,
+          "line": 171,
           "doc": "",
           "span": 4
         },
         {
           "name": "BspCollisionWorld::load_from_bsp30",
-          "line": 157,
+          "line": 175,
           "doc": "",
           "span": 222
         },
         {
           "name": "BspCollisionWorld::hull_point_contents",
-          "line": 379,
+          "line": 397,
           "doc": "",
           "span": 23
         },
         {
           "name": "BspCollisionWorld::point_contents",
-          "line": 402,
+          "line": 420,
           "doc": "",
           "span": 60
         },
         {
           "name": "BspCollisionWorld::water_contents_at",
-          "line": 462,
+          "line": 480,
           "doc": "",
           "span": 26
         },
         {
           "name": "BspCollisionWorld::is_in_water",
-          "line": 488,
+          "line": 506,
           "doc": "",
           "span": 4
         },
         {
           "name": "BspCollisionWorld::is_touching_ladder",
-          "line": 492,
+          "line": 510,
           "doc": "",
           "span": 5
         },
         {
           "name": "BspCollisionWorld::find_ladder_normal",
-          "line": 497,
+          "line": 515,
           "doc": "",
           "span": 33
         },
         {
           "name": "BspCollisionWorld::recursive_hull_check",
-          "line": 530,
+          "line": 548,
           "doc": "",
           "span": 129
         },
         {
           "name": "BspCollisionWorld::hull_inside_solid",
-          "line": 659,
+          "line": 677,
           "doc": "",
           "span": 10
         },
         {
           "name": "BspCollisionWorld::trace_dynamic_solids",
-          "line": 669,
+          "line": 687,
           "doc": "",
-          "span": 215
+          "span": 180
         },
         {
           "name": "BspCollisionWorld::trace_hull",
-          "line": 884,
+          "line": 867,
           "doc": "",
           "span": 4
         },
         {
           "name": "BspCollisionWorld::trace_hull_ignoring",
-          "line": 888,
+          "line": 871,
           "doc": "",
           "span": 49
         },
         {
           "name": "BspCollisionWorld::raycast_model_faces",
-          "line": 937,
+          "line": 920,
           "doc": "",
           "span": 75
         },
         {
           "name": "BspCollisionWorld::trace_texture",
-          "line": 1012,
+          "line": 995,
           "doc": "",
-          "span": 50
+          "span": 51
         },
         {
           "name": "BspCollisionWorld::trace_wall_exit_goldsrc",
-          "line": 1062,
+          "line": 1046,
           "doc": "",
           "span": 69
         }
@@ -8626,9 +8698,9 @@
     {
       "path": "engine/physics/src/player_move.cpp",
       "module": "engine/physics",
-      "lines": 984,
+      "lines": 988,
       "ext": ".cpp",
-      "symbol_count": 27,
+      "symbol_count": 28,
       "symbols": [
         {
           "name": "clip_velocity",
@@ -8652,143 +8724,149 @@
           "name": "PlayerMove::teleport_to_yup",
           "line": 88,
           "doc": "",
-          "span": 19
+          "span": 5
+        },
+        {
+          "name": "PlayerMove::teleport_to_goldsrc",
+          "line": 93,
+          "doc": "",
+          "span": 18
         },
         {
           "name": "PlayerMove::translate_goldsrc",
-          "line": 107,
+          "line": 111,
           "doc": "",
           "span": 9
         },
         {
           "name": "PlayerMove::eye_position_yup",
-          "line": 116,
+          "line": 120,
           "doc": "",
           "span": 12
         },
         {
           "name": "PlayerMove::horizontal_speed_ups",
-          "line": 128,
+          "line": 132,
           "doc": "",
           "span": 4
         },
         {
           "name": "PlayerMove::step_noclip",
-          "line": 132,
+          "line": 136,
           "doc": "",
           "span": 23
         },
         {
           "name": "PlayerMove::apply_friction",
-          "line": 155,
+          "line": 159,
           "doc": "",
           "span": 18
         },
         {
           "name": "PlayerMove::accelerate",
-          "line": 173,
+          "line": 177,
           "doc": "",
           "span": 13
         },
         {
           "name": "PlayerMove::air_accelerate",
-          "line": 186,
+          "line": 190,
           "doc": "",
           "span": 14
         },
         {
           "name": "PlayerMove::categorize_position",
-          "line": 200,
+          "line": 204,
           "doc": "",
           "span": 35
         },
         {
           "name": "PlayerMove::step_duck",
-          "line": 235,
+          "line": 239,
           "doc": "",
           "span": 86
         },
         {
           "name": "PlayerMove::fly_move",
-          "line": 321,
+          "line": 325,
           "doc": "",
           "span": 99
         },
         {
           "name": "PlayerMove::step_slide_move",
-          "line": 420,
+          "line": 424,
           "doc": "",
           "span": 55
         },
         {
           "name": "PlayerMove::ladder_normal",
-          "line": 475,
+          "line": 479,
           "doc": "",
           "span": 6
         },
         {
           "name": "PlayerMove::step_ladder_move",
-          "line": 481,
+          "line": 485,
           "doc": "",
           "span": 36
         },
         {
           "name": "PlayerMove::start_water_exit",
-          "line": 517,
+          "line": 521,
           "doc": "A player who swims at the surface towards a wall climbs out, if there is room above its edge. No jump key is needed.",
           "span": 22
         },
         {
           "name": "PlayerMove::step_water_exit",
-          "line": 539,
+          "line": 543,
           "doc": "",
           "span": 9
         },
         {
           "name": "PlayerMove::step_water_move",
-          "line": 548,
+          "line": 552,
           "doc": "",
           "span": 54
         },
         {
           "name": "PlayerMove::ride",
-          "line": 602,
+          "line": 606,
           "doc": "",
           "span": 6
         },
         {
           "name": "PlayerMove::leave_ride",
-          "line": 608,
+          "line": 612,
           "doc": "",
           "span": 11
         },
         {
           "name": "PlayerMove::take_base_velocity",
-          "line": 619,
+          "line": 623,
           "doc": "away again after a wall has stopped the player.",
           "span": 6
         },
         {
           "name": "PlayerMove::check_jump",
-          "line": 625,
+          "line": 629,
           "doc": "",
           "span": 42
         },
         {
           "name": "PlayerMove::step",
-          "line": 667,
+          "line": 671,
           "doc": "",
           "span": 60
         },
         {
           "name": "PlayerMove::step_fixed",
-          "line": 727,
+          "line": 731,
           "doc": "",
           "span": 221
         },
         {
           "name": "PlayerMove::resolve_moving_solid_push",
-          "line": 948,
+          "line": 952,
           "doc": "",
           "span": 37
         }
@@ -13052,69 +13130,69 @@
     {
       "path": "engine/runtime/include/gsr/runtime/engine.hpp",
       "module": "engine/runtime",
-      "lines": 1102,
+      "lines": 1129,
       "ext": ".hpp",
       "symbol_count": 10,
       "symbols": [
         {
           "name": "place_player_goldsrc",
-          "line": 254,
+          "line": 261,
           "doc": "For test tools: puts a healthy player at an exact place.",
           "span": 50
         },
         {
           "name": "view_punch_angle_deg",
-          "line": 304,
+          "line": 311,
           "doc": "",
           "span": 7
         },
         {
           "name": "has_active_weapon_loop_sound",
-          "line": 311,
+          "line": 318,
           "doc": "",
-          "span": 65
+          "span": 68
         },
         {
           "name": "is_multiplayer_active",
-          "line": 376,
+          "line": 386,
           "doc": "Hosting, connected or still connecting",
           "span": 39
         },
         {
           "name": "is_gameplay_overlay_open",
-          "line": 415,
+          "line": 425,
           "doc": "",
           "span": 38
         },
         {
           "name": "active_graphics_backend",
-          "line": 453,
+          "line": 463,
           "doc": "",
           "span": 3
         },
         {
           "name": "neural_render_status",
-          "line": 456,
+          "line": 466,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_caps",
-          "line": 459,
+          "line": 469,
           "doc": "",
           "span": 3
         },
         {
           "name": "ray_tracing_status",
-          "line": 462,
+          "line": 472,
           "doc": "",
           "span": 3
         },
         {
           "name": "rt_scene_stats",
-          "line": 465,
+          "line": 475,
           "doc": "",
-          "span": 638
+          "span": 655
         }
       ],
       "deps": [
@@ -13270,7 +13348,7 @@
     {
       "path": "engine/runtime/src/engine.cpp",
       "module": "engine/runtime",
-      "lines": 1065,
+      "lines": 1068,
       "ext": ".cpp",
       "symbol_count": 39,
       "symbols": [
@@ -13398,113 +13476,113 @@
           "name": "Engine::initialize",
           "line": 193,
           "doc": "",
-          "span": 120
+          "span": 122
         },
         {
           "name": "Engine::load_server_library",
-          "line": 313,
+          "line": 315,
           "doc": "",
           "span": 7
         },
         {
           "name": "Engine::load_client_library",
-          "line": 320,
+          "line": 322,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::register_wad_bytes",
-          "line": 328,
+          "line": 330,
           "doc": "",
           "span": 20
         },
         {
           "name": "Engine::register_external_asset",
-          "line": 348,
+          "line": 350,
           "doc": "",
           "span": 16
         },
         {
           "name": "Engine::unregister_external_asset",
-          "line": 364,
+          "line": 366,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::clear_registered_assets",
-          "line": 377,
+          "line": 379,
           "doc": "",
           "span": 14
         },
         {
           "name": "Engine::consume_external_changelevel",
-          "line": 391,
+          "line": 393,
           "doc": "",
           "span": 6
         },
         {
           "name": "Engine::step_world_sound_fx_and_sentences",
-          "line": 397,
+          "line": 399,
           "doc": "",
           "span": 198
         },
         {
           "name": "Engine::step_compat_bridges_and_changelevel",
-          "line": 595,
+          "line": 597,
           "doc": "",
           "span": 89
         },
         {
           "name": "Engine::resize",
-          "line": 684,
+          "line": 686,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::tick_once",
-          "line": 692,
+          "line": 694,
           "doc": "",
           "span": 9
         },
         {
           "name": "Engine::shutdown",
-          "line": 701,
+          "line": 703,
           "doc": "",
-          "span": 97
+          "span": 98
         },
         {
           "name": "Engine::serialize_save_state",
-          "line": 798,
+          "line": 801,
           "doc": "",
           "span": 27
         },
         {
           "name": "Engine::deserialize_save_state",
-          "line": 825,
+          "line": 828,
           "doc": "",
           "span": 133
         },
         {
           "name": "Engine::take_restored_view_angles",
-          "line": 958,
+          "line": 961,
           "doc": "",
           "span": 8
         },
         {
           "name": "Engine::save_game",
-          "line": 966,
+          "line": 969,
           "doc": "",
           "span": 30
         },
         {
           "name": "Engine::has_save_slot",
-          "line": 996,
+          "line": 999,
           "doc": "",
           "span": 13
         },
         {
           "name": "Engine::load_game",
-          "line": 1009,
+          "line": 1012,
           "doc": "",
           "span": 57
         }
@@ -14228,7 +14306,7 @@
     {
       "path": "engine/runtime/src/engine_frame.cpp",
       "module": "engine/runtime",
-      "lines": 1031,
+      "lines": 1044,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -14236,7 +14314,7 @@
           "name": "Engine::step_player",
           "line": 30,
           "doc": "",
-          "span": 1002
+          "span": 1015
         }
       ],
       "deps": [
@@ -14994,7 +15072,7 @@
     {
       "path": "engine/runtime/src/engine_render.cpp",
       "module": "engine/runtime",
-      "lines": 931,
+      "lines": 932,
       "ext": ".cpp",
       "symbol_count": 3,
       "symbols": [
@@ -15014,7 +15092,7 @@
           "name": "Engine::render_frame",
           "line": 42,
           "doc": "",
-          "span": 890
+          "span": 891
         }
       ],
       "deps": [
@@ -15086,9 +15164,65 @@
       ]
     },
     {
+      "path": "engine/runtime/src/engine_story.cpp",
+      "module": "engine/runtime",
+      "lines": 138,
+      "ext": ".cpp",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "scan_seconds",
+          "line": 24,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "Engine::show_title",
+          "line": 30,
+          "doc": "",
+          "span": 20
+        },
+        {
+          "name": "Engine::hud_titles",
+          "line": 50,
+          "doc": "",
+          "span": 24
+        },
+        {
+          "name": "Engine::place_map_decals",
+          "line": 74,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "Engine::show_map_decals",
+          "line": 97,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "Engine::shown_map_decal_count",
+          "line": 110,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "Engine::step_story",
+          "line": 114,
+          "doc": "",
+          "span": 25
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/formats",
+        "engine/runtime"
+      ]
+    },
+    {
       "path": "engine/runtime/src/engine_vgui_menus.cpp",
       "module": "engine/runtime",
-      "lines": 1342,
+      "lines": 1347,
       "ext": ".cpp",
       "symbol_count": 30,
       "symbols": [
@@ -15270,7 +15404,7 @@
           "name": "Engine::register_music_and_menu_commands",
           "line": 1140,
           "doc": "",
-          "span": 203
+          "span": 208
         }
       ],
       "deps": [
@@ -15336,7 +15470,7 @@
     {
       "path": "engine/runtime/src/engine_world_assets.cpp",
       "module": "engine/runtime",
-      "lines": 720,
+      "lines": 731,
       "ext": ".cpp",
       "symbol_count": 6,
       "symbols": [
@@ -15344,37 +15478,37 @@
           "name": "Engine::update_pvs_if_needed",
           "line": 30,
           "doc": "",
-          "span": 113
+          "span": 123
         },
         {
           "name": "Engine::update_animated_studios",
-          "line": 143,
+          "line": 153,
           "doc": "",
           "span": 219
         },
         {
           "name": "Engine::refresh_mod_from_assets",
-          "line": 362,
+          "line": 372,
           "doc": "",
           "span": 126
         },
         {
           "name": "Engine::read_registered_asset",
-          "line": 488,
+          "line": 498,
           "doc": "",
           "span": 22
         },
         {
           "name": "Engine::read_ui_asset_bytes",
-          "line": 510,
+          "line": 520,
           "doc": "",
           "span": 90
         },
         {
           "name": "Engine::unload_world",
-          "line": 600,
+          "line": 610,
           "doc": "",
-          "span": 121
+          "span": 122
         }
       ],
       "deps": [
@@ -15386,57 +15520,63 @@
     {
       "path": "engine/runtime/src/engine_world_load.cpp",
       "module": "engine/runtime",
-      "lines": 1296,
+      "lines": 1298,
       "ext": ".cpp",
-      "symbol_count": 8,
+      "symbol_count": 9,
       "symbols": [
         {
+          "name": "free_place_near",
+          "line": 33,
+          "doc": "`origin` itself, or a place close to it where a player is not stuck.",
+          "span": 18
+        },
+        {
           "name": "Engine::load_bundled_testchamber",
-          "line": 30,
+          "line": 51,
           "doc": "",
           "span": 5
         },
         {
           "name": "Engine::set_game_folder",
-          "line": 35,
+          "line": 56,
           "doc": "",
           "span": 99
         },
         {
           "name": "Engine::mount_hd_pack",
-          "line": 134,
+          "line": 155,
           "doc": "",
           "span": 12
         },
         {
           "name": "Engine::start_new_game",
-          "line": 146,
+          "line": 167,
           "doc": "",
           "span": 17
         },
         {
           "name": "Engine::start_hazard_course",
-          "line": 163,
+          "line": 184,
           "doc": "",
           "span": 10
         },
         {
           "name": "Engine::load_bsp_file",
-          "line": 173,
+          "line": 194,
           "doc": "",
           "span": 32
         },
         {
           "name": "Engine::load_and_upload_skybox",
-          "line": 205,
+          "line": 226,
           "doc": "",
-          "span": 45
+          "span": 44
         },
         {
           "name": "Engine::load_bsp_memory",
-          "line": 250,
+          "line": 270,
           "doc": "",
-          "span": 1047
+          "span": 1029
         }
       ],
       "deps": [
@@ -15461,7 +15601,7 @@
     {
       "path": "engine/ui/include/gsr/ui/hud_renderer.hpp",
       "module": "engine/ui",
-      "lines": 409,
+      "lines": 423,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -15595,7 +15735,7 @@
     {
       "path": "engine/ui/src/hud_goldsrc.cpp",
       "module": "engine/ui",
-      "lines": 880,
+      "lines": 901,
       "ext": ".cpp",
       "symbol_count": 4,
       "symbols": [
@@ -15621,7 +15761,7 @@
           "name": "HudRenderer::draw_goldsrc_hud",
           "line": 46,
           "doc": "",
-          "span": 835
+          "span": 856
         }
       ],
       "deps": [
@@ -16872,15 +17012,15 @@
     {
       "path": "engine/world/include/gsr/world/world_simulation.hpp",
       "module": "engine/world",
-      "lines": 1053,
+      "lines": 1117,
       "ext": ".hpp",
       "symbol_count": 1,
       "symbols": [
         {
           "name": "set_player_has_suit",
-          "line": 458,
+          "line": 489,
           "doc": "",
-          "span": 596
+          "span": 629
         }
       ],
       "deps": [
@@ -18898,7 +19038,7 @@
     {
       "path": "engine/world/src/world_sim_doors.cpp",
       "module": "engine/world",
-      "lines": 468,
+      "lines": 462,
       "ext": ".cpp",
       "symbol_count": 14,
       "symbols": [
@@ -18960,31 +19100,31 @@
           "name": "WorldSimulation::step_mover_state",
           "line": 274,
           "doc": "",
-          "span": 91
+          "span": 94
         },
         {
           "name": "WorldSimulation::door_holds_hull",
-          "line": 365,
+          "line": 368,
           "doc": "",
-          "span": 31
+          "span": 30
         },
         {
           "name": "WorldSimulation::undo_door_step",
-          "line": 396,
+          "line": 398,
           "doc": "",
           "span": 19
         },
         {
           "name": "WorldSimulation::turn_door_around",
-          "line": 415,
+          "line": 417,
           "doc": "",
           "span": 10
         },
         {
           "name": "WorldSimulation::block_doors",
-          "line": 425,
+          "line": 427,
           "doc": "",
-          "span": 44
+          "span": 36
         }
       ],
       "deps": [
@@ -18995,7 +19135,7 @@
     {
       "path": "engine/world/src/world_sim_interaction.cpp",
       "module": "engine/world",
-      "lines": 685,
+      "lines": 694,
       "ext": ".cpp",
       "symbol_count": 13,
       "symbols": [
@@ -19003,77 +19143,77 @@
           "name": "WorldSimulation::drive_momentary_targets",
           "line": 18,
           "doc": "A crank wheel turns the brushes it targets along with it.",
-          "span": 111
+          "span": 120
         },
         {
           "name": "WorldSimulation::step_momentary_button",
-          "line": 129,
+          "line": 138,
           "doc": "bridges are strictly non-usable directly by the player \u2014 only the crankwheel drives them!",
           "span": 63
         },
         {
           "name": "WorldSimulation::consider_brush_for_use",
-          "line": 192,
+          "line": 201,
           "doc": "Is this brush the best one to press [E] on? Wall chargers are used right away.",
           "span": 111
         },
         {
           "name": "WorldSimulation::is_brush_touched",
-          "line": 303,
+          "line": 312,
           "doc": "Does the player, or whatever else may set off this brush, touch it?",
           "span": 56
         },
         {
           "name": "WorldSimulation::step_trigger_hurt",
-          "line": 359,
+          "line": 368,
           "doc": "",
           "span": 38
         },
         {
           "name": "WorldSimulation::touch_brush",
-          "line": 397,
+          "line": 406,
           "doc": "What happens when the player touches a trigger, door, conveyor and so on.",
           "span": 82
         },
         {
           "name": "WorldSimulation::step_brush_interactions",
-          "line": 479,
+          "line": 488,
           "doc": "",
           "span": 41
         },
         {
           "name": "WorldSimulation::find_usable_npc",
-          "line": 520,
+          "line": 529,
           "doc": "Check Friendly followable NPCs within [E] USE reach (<= 118 units)",
           "span": 29
         },
         {
           "name": "WorldSimulation::apply_use",
-          "line": 549,
+          "line": 558,
           "doc": "The player just pressed [E].",
           "span": 22
         },
         {
           "name": "WorldSimulation::emit_pickup_slice",
-          "line": 571,
+          "line": 580,
           "doc": "Shows a pickup in the world, or hides it.",
           "span": 15
         },
         {
           "name": "move_pickup",
-          "line": 586,
+          "line": 595,
           "doc": "",
           "span": 13
         },
         {
           "name": "WorldSimulation::drop_crate_item",
-          "line": 599,
+          "line": 608,
           "doc": "The items of all crates lie ready from the start, so this only has to bring one out.",
           "span": 18
         },
         {
           "name": "WorldSimulation::step_pickups",
-          "line": 617,
+          "line": 626,
           "doc": "Point Pickups (healthkits, HEV batteries, weapons, ammo)",
           "span": 69
         }
@@ -19086,7 +19226,7 @@
     {
       "path": "engine/world/src/world_sim_internal.hpp",
       "module": "engine/world",
-      "lines": 236,
+      "lines": 241,
       "ext": ".hpp",
       "symbol_count": 15,
       "symbols": [
@@ -19142,41 +19282,41 @@
           "name": "strip_leading_bang",
           "line": 107,
           "doc": "",
-          "span": 7
+          "span": 12
         },
         {
           "name": "rot_axis_from_spawnflags",
-          "line": 114,
+          "line": 119,
           "doc": "",
           "span": 6
         },
         {
           "name": "parse_movedir_from_kv",
-          "line": 120,
+          "line": 125,
           "doc": "",
           "span": 19
         },
         {
           "name": "parse_rendercolor",
-          "line": 139,
+          "line": 144,
           "doc": "",
           "span": 9
         },
         {
           "name": "try_map_pickup_classname",
-          "line": 148,
+          "line": 153,
           "doc": "",
           "span": 35
         },
         {
           "name": "breakable_spawn_object_classname",
-          "line": 183,
+          "line": 188,
           "doc": "What a crate can hold, by the number that map makers choose (`spawnobject`, 0 = nothing).",
           "span": 30
         },
         {
           "name": "try_map_weaponbox_kv",
-          "line": 213,
+          "line": 218,
           "doc": "Maps a `weaponbox` key/value pair (HL1 ammo-name keys from weapons.cpp:1246-1395 or weapon_*/ammo_* names).",
           "span": 24
         }
@@ -19189,43 +19329,43 @@
     {
       "path": "engine/world/src/world_sim_load.cpp",
       "module": "engine/world",
-      "lines": 1242,
+      "lines": 1250,
       "ext": ".cpp",
       "symbol_count": 6,
       "symbols": [
         {
           "name": "WorldSimulation::clear",
-          "line": 18,
+          "line": 19,
           "doc": "",
-          "span": 61
+          "span": 63
         },
         {
           "name": "WorldSimulation::load_from_world",
-          "line": 79,
+          "line": 82,
           "doc": "",
-          "span": 978
+          "span": 983
         },
         {
           "name": "WorldSimulation::ground_entities",
-          "line": 1057,
+          "line": 1065,
           "doc": "",
           "span": 32
         },
         {
           "name": "WorldSimulation::bind_pickup_mesh",
-          "line": 1089,
+          "line": 1097,
           "doc": "",
           "span": 21
         },
         {
           "name": "WorldSimulation::fire_auto_triggers",
-          "line": 1110,
+          "line": 1118,
           "doc": "",
           "span": 29
         },
         {
           "name": "WorldSimulation::apply_landmark_transition",
-          "line": 1139,
+          "line": 1147,
           "doc": "",
           "span": 104
         }
@@ -19238,7 +19378,7 @@
     {
       "path": "engine/world/src/world_sim_load_brushes.cpp",
       "module": "engine/world",
-      "lines": 680,
+      "lines": 697,
       "ext": ".cpp",
       "symbol_count": 2,
       "symbols": [
@@ -19252,7 +19392,7 @@
           "name": "WorldSimulation::load_brush_entity_from_world",
           "line": 34,
           "doc": "",
-          "span": 647
+          "span": 664
         }
       ],
       "deps": [
@@ -19263,25 +19403,31 @@
     {
       "path": "engine/world/src/world_sim_npcs.cpp",
       "module": "engine/world",
-      "lines": 220,
+      "lines": 251,
       "ext": ".cpp",
-      "symbol_count": 3,
+      "symbol_count": 4,
       "symbols": [
         {
+          "name": "WorldSimulation::npc_runs_into_player",
+          "line": 18,
+          "doc": "who shares space with a solid character cannot move any more. Getting out again is always allowed.",
+          "span": 18
+        },
+        {
           "name": "WorldSimulation::move_npc_clamped",
-          "line": 17,
-          "doc": "Walks a character, up stairs and along walls, and keeps it on the floor.",
-          "span": 62
+          "line": 36,
+          "doc": "Walks a character, up stairs and along walls, and keeps it on the floor. It stops in front of the player.",
+          "span": 74
         },
         {
           "name": "WorldSimulation::step_npc_script_move",
-          "line": 79,
+          "line": 110,
           "doc": "Walks to the place a scripted sequence asks for, then plays the sequence.",
           "span": 46
         },
         {
           "name": "WorldSimulation::step_npcs",
-          "line": 125,
+          "line": 156,
           "doc": "Step NPCs / Monsters (AI aggro, chase, melee/ranged attack)",
           "span": 96
         }
@@ -19347,11 +19493,30 @@
       ]
     },
     {
+      "path": "engine/world/src/world_sim_scenery.cpp",
+      "module": "engine/world",
+      "lines": 69,
+      "ext": ".cpp",
+      "symbol_count": 1,
+      "symbols": [
+        {
+          "name": "WorldSimulation::load_scenery",
+          "line": 43,
+          "doc": "",
+          "span": 27
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
       "path": "engine/world/src/world_sim_state.cpp",
       "module": "engine/world",
-      "lines": 1023,
+      "lines": 1103,
       "ext": ".cpp",
-      "symbol_count": 39,
+      "symbol_count": 41,
       "symbols": [
         {
           "name": "WorldSimulation::collect_solid_boxes",
@@ -19576,14 +19741,26 @@
           "span": 20
         },
         {
-          "name": "WorldSimulation::export_replicated_states",
+          "name": "WorldSimulation::probe_movers",
           "line": 974,
+          "doc": "",
+          "span": 54
+        },
+        {
+          "name": "WorldSimulation::movers_behind",
+          "line": 1028,
+          "doc": "",
+          "span": 26
+        },
+        {
+          "name": "WorldSimulation::export_replicated_states",
+          "line": 1054,
           "doc": "",
           "span": 24
         },
         {
           "name": "WorldSimulation::apply_replicated_states",
-          "line": 998,
+          "line": 1078,
           "doc": "",
           "span": 26
         }
@@ -19594,11 +19771,60 @@
       ]
     },
     {
+      "path": "engine/world/src/world_sim_story.cpp",
+      "module": "engine/world",
+      "lines": 104,
+      "ext": ".cpp",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "WorldSimulation::load_story_entity",
+          "line": 19,
+          "doc": "",
+          "span": 28
+        },
+        {
+          "name": "WorldSimulation::load_gib_shooter",
+          "line": 47,
+          "doc": "env_shooter and gibshooter throw pieces of wood, metal and so on. We show them as debris or sparks, not as models.",
+          "span": 25
+        },
+        {
+          "name": "WorldSimulation::tell_story",
+          "line": 72,
+          "doc": "",
+          "span": 9
+        },
+        {
+          "name": "WorldSimulation::fire_story_entities",
+          "line": 81,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "WorldSimulation::kill_story_entities",
+          "line": 88,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "WorldSimulation::step_story_entities",
+          "line": 95,
+          "doc": "A target_cdaudio plays as soon as the player comes near.",
+          "span": 10
+        }
+      ],
+      "deps": [
+        "engine/core",
+        "engine/world"
+      ]
+    },
+    {
       "path": "engine/world/src/world_sim_trains.cpp",
       "module": "engine/world",
-      "lines": 429,
+      "lines": 440,
       "ext": ".cpp",
-      "symbol_count": 10,
+      "symbol_count": 11,
       "symbols": [
         {
           "name": "WorldSimulation::train_on_trackchange",
@@ -19616,47 +19842,53 @@
           "name": "WorldSimulation::activate_train",
           "line": 85,
           "doc": "",
-          "span": 18
+          "span": 19
         },
         {
           "name": "WorldSimulation::step_trackchange_carry",
-          "line": 103,
+          "line": 104,
           "doc": "",
           "span": 21
         },
         {
           "name": "WorldSimulation::finish_trackchange",
-          "line": 124,
+          "line": 125,
           "doc": "",
           "span": 28
         },
         {
+          "name": "WorldSimulation::crush_rider",
+          "line": 153,
+          "doc": "",
+          "span": 10
+        },
+        {
           "name": "WorldSimulation::step_train",
-          "line": 152,
+          "line": 163,
           "doc": "",
           "span": 184
         },
         {
           "name": "WorldSimulation::next_track_after_level_change",
-          "line": 336,
+          "line": 347,
           "doc": "",
           "span": 35
         },
         {
           "name": "WorldSimulation::entity_id_by_targetname",
-          "line": 371,
+          "line": 382,
           "doc": "",
           "span": 8
         },
         {
           "name": "WorldSimulation::is_inside_or_above",
-          "line": 379,
+          "line": 390,
           "doc": "",
           "span": 20
         },
         {
           "name": "WorldSimulation::sync_parented_children",
-          "line": 399,
+          "line": 410,
           "doc": "",
           "span": 31
         }
@@ -19669,7 +19901,7 @@
     {
       "path": "engine/world/src/world_sim_triggers.cpp",
       "module": "engine/world",
-      "lines": 1237,
+      "lines": 1248,
       "ext": ".cpp",
       "symbol_count": 19,
       "symbols": [
@@ -19701,89 +19933,89 @@
           "name": "WorldSimulation::kill_target",
           "line": 99,
           "doc": "",
-          "span": 124
+          "span": 125
         },
         {
           "name": "WorldSimulation::break_entity",
-          "line": 223,
+          "line": 224,
           "doc": "",
           "span": 105
         },
         {
           "name": "WorldSimulation::trigger_scripted_sequence",
-          "line": 328,
+          "line": 329,
           "doc": "",
           "span": 52
         },
         {
           "name": "WorldSimulation::fire_entity_targets",
-          "line": 380,
+          "line": 381,
           "doc": "",
           "span": 17
         },
         {
           "name": "WorldSimulation::emit_env_fx",
-          "line": 397,
+          "line": 398,
           "doc": "",
           "span": 38
         },
         {
           "name": "WorldSimulation::step_env_beams",
-          "line": 435,
+          "line": 436,
           "doc": "",
           "span": 112
         },
         {
           "name": "WorldSimulation::damage_breakables_in_radius",
-          "line": 547,
+          "line": 548,
           "doc": "",
           "span": 39
         },
         {
           "name": "WorldSimulation::activate_entity",
-          "line": 586,
+          "line": 587,
           "doc": "",
           "span": 199
         },
         {
           "name": "WorldSimulation::fire_target",
-          "line": 785,
+          "line": 786,
           "doc": "",
           "span": 4
         },
         {
           "name": "WorldSimulation::fire_target_impl",
-          "line": 789,
+          "line": 790,
           "doc": "",
-          "span": 311
+          "span": 312
         },
         {
           "name": "WorldSimulation::damage_entity",
-          "line": 1100,
+          "line": 1102,
           "doc": "",
-          "span": 55
+          "span": 64
         },
         {
           "name": "WorldSimulation::trigger_nearby_use",
-          "line": 1155,
+          "line": 1166,
           "doc": "",
           "span": 36
         },
         {
           "name": "WorldSimulation::export_charger_stations",
-          "line": 1191,
+          "line": 1202,
           "doc": "",
           "span": 26
         },
         {
           "name": "WorldSimulation::drain_charger",
-          "line": 1217,
+          "line": 1228,
           "doc": "",
           "span": 14
         },
         {
           "name": "WorldSimulation::take_crossfire_siren_event",
-          "line": 1231,
+          "line": 1242,
           "doc": "",
           "span": 7
         }
@@ -19876,7 +20108,7 @@
     {
       "path": "engine/world/src/world_simulation.cpp",
       "module": "engine/world",
-      "lines": 352,
+      "lines": 353,
       "ext": ".cpp",
       "symbol_count": 9,
       "symbols": [
@@ -19932,7 +20164,7 @@
           "name": "WorldSimulation::step",
           "line": 277,
           "doc": "",
-          "span": 76
+          "span": 77
         }
       ],
       "deps": [
@@ -24037,105 +24269,157 @@
     {
       "path": "tests/test_blocked_doors.cpp",
       "module": "tests",
-      "lines": 308,
+      "lines": 331,
       "ext": ".cpp",
-      "symbol_count": 16,
+      "symbol_count": 17,
       "symbols": [
         {
           "name": "text",
-          "line": 37,
+          "line": 39,
           "doc": "",
           "span": 8
         },
         {
           "name": "Chamber",
-          "line": 45,
+          "line": 47,
           "doc": "",
           "span": 24
         },
         {
           "name": "step",
-          "line": 69,
+          "line": 71,
           "doc": "",
           "span": 5
         },
         {
           "name": "run",
-          "line": 74,
+          "line": 76,
           "doc": "",
           "span": 3
         },
         {
           "name": "run_until_hurt",
-          "line": 77,
+          "line": 79,
           "doc": "",
           "span": 10
         },
         {
           "name": "moved",
-          "line": 87,
+          "line": 89,
           "doc": "How far a sliding door is away from its closed place.",
           "span": 10
         },
         {
           "name": "falling_block",
-          "line": 97,
+          "line": 99,
           "doc": "A block 128 units above the player's head that falls to the floor.",
           "span": 4
         },
         {
           "name": "test_falling_rock_kills",
-          "line": 101,
+          "line": 103,
           "doc": "",
           "span": 17
         },
         {
           "name": "test_negative_wait_keeps_pressing",
-          "line": 118,
+          "line": 120,
           "doc": "",
           "span": 26
         },
         {
           "name": "test_reverses",
-          "line": 144,
+          "line": 146,
           "doc": "",
           "span": 29
         },
         {
           "name": "test_rotating_door",
-          "line": 173,
+          "line": 175,
           "doc": "",
           "span": 15
         },
         {
           "name": "test_paired_doors",
-          "line": 188,
+          "line": 190,
           "doc": "",
           "span": 24
         },
         {
           "name": "test_lift_under_ceiling",
-          "line": 212,
+          "line": 214,
           "doc": "",
           "span": 18
         },
         {
           "name": "test_not_blocked",
-          "line": 230,
+          "line": 232,
           "doc": "Everything below must be as it was before blocked doors were handled.",
-          "span": 46
+          "span": 47
         },
         {
           "name": "test_tilted_hatch",
-          "line": 276,
-          "doc": "south wall. Only the hatch itself can be blocked, and it never comes closer than 58 units.",
-          "span": 23
+          "line": 279,
+          "doc": "south wall. The hatch itself never comes closer than 58 units.",
+          "span": 24
+        },
+        {
+          "name": "test_floor_tilts_away",
+          "line": 303,
+          "doc": "The pipe of `c1a4j` and other floors that tilt away under the player. The box around the tilted brush must not hold them.",
+          "span": 18
         },
         {
           "name": "run_blocked_door_tests",
-          "line": 299,
+          "line": 321,
           "doc": "",
-          "span": 10
+          "span": 11
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "tests/test_campaign_characters.cpp",
+      "module": "tests",
+      "lines": 101,
+      "ext": ".cpp",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "Scene",
+          "line": 24,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "run",
+          "line": 39,
+          "doc": "",
+          "span": 16
+        },
+        {
+          "name": "test_characters_walk",
+          "line": 55,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "test_characters_stop_at_the_player",
+          "line": 69,
+          "doc": "",
+          "span": 15
+        },
+        {
+          "name": "test_characters_stay_on_the_edge",
+          "line": 84,
+          "doc": "",
+          "span": 13
+        },
+        {
+          "name": "run_campaign_character_tests",
+          "line": 97,
+          "doc": "",
+          "span": 5
         }
       ],
       "deps": []
@@ -24265,6 +24549,194 @@
       "deps": []
     },
     {
+      "path": "tests/test_campaign_places.cpp",
+      "module": "tests",
+      "lines": 90,
+      "ext": ".cpp",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "Room",
+          "line": 20,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "stuck",
+          "line": 38,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "teleport_to",
+          "line": 44,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "test_teleport_puts_feet_on_the_floor",
+          "line": 50,
+          "doc": "A map gives the place for the feet. Half of all teleports of the campaign put the player into the floor.",
+          "span": 15
+        },
+        {
+          "name": "test_crouched_teleport",
+          "line": 65,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "test_start_inside_a_crate",
+          "line": 77,
+          "doc": "The start of `c1a2d` is 5 units inside a crate.",
+          "span": 9
+        },
+        {
+          "name": "run_campaign_place_tests",
+          "line": 86,
+          "doc": "",
+          "span": 5
+        }
+      ],
+      "deps": [
+        "engine/core"
+      ]
+    },
+    {
+      "path": "tests/test_campaign_scenery.cpp",
+      "module": "tests",
+      "lines": 55,
+      "ext": ".cpp",
+      "symbol_count": 3,
+      "symbols": [
+        {
+          "name": "garden",
+          "line": 12,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "find",
+          "line": 26,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "run_campaign_scenery_tests",
+          "line": 33,
+          "doc": "",
+          "span": 23
+        }
+      ],
+      "deps": [
+        "engine/world"
+      ]
+    },
+    {
+      "path": "tests/test_campaign_story.cpp",
+      "module": "tests",
+      "lines": 133,
+      "ext": ".cpp",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "box_model",
+          "line": 13,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "wait",
+          "line": 23,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "test_door_fires_when_it_has_closed",
+          "line": 30,
+          "doc": "#49: the elevators of `t0a0c` and `t0a0d` change the level when their doors have closed.",
+          "span": 25
+        },
+        {
+          "name": "test_world_items",
+          "line": 55,
+          "doc": "#65: the suit of `c1a0d` is a `world_items` of type 45, and opens the way through its target.",
+          "span": 30
+        },
+        {
+          "name": "test_gun_targets",
+          "line": 85,
+          "doc": "#48: the targets of the firing range drive up and down until they are shot. The last one opens the exit.",
+          "span": 44
+        },
+        {
+          "name": "run_campaign_story_tests",
+          "line": 129,
+          "doc": "",
+          "span": 5
+        }
+      ],
+      "deps": []
+    },
+    {
+      "path": "tests/test_campaign_titles.cpp",
+      "module": "tests",
+      "lines": 130,
+      "ext": ".cpp",
+      "symbol_count": 8,
+      "symbols": [
+        {
+          "name": "step",
+          "line": 15,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "test_story_events_of_the_world",
+          "line": 19,
+          "doc": "",
+          "span": 50
+        },
+        {
+          "name": "Room",
+          "line": 69,
+          "doc": "",
+          "span": 18
+        },
+        {
+          "name": "~Room",
+          "line": 87,
+          "doc": "",
+          "span": 4
+        },
+        {
+          "name": "run",
+          "line": 91,
+          "doc": "",
+          "span": 7
+        },
+        {
+          "name": "test_autosave_and_end_of_the_training",
+          "line": 98,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "test_title_on_the_screen",
+          "line": 112,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "run_campaign_title_tests",
+          "line": 126,
+          "doc": "",
+          "span": 5
+        }
+      ],
+      "deps": []
+    },
+    {
       "path": "tests/test_campaign_trains.cpp",
       "module": "tests",
       "lines": 383,
@@ -24369,9 +24841,9 @@
     {
       "path": "tests/test_core_formats.cpp",
       "module": "tests",
-      "lines": 711,
+      "lines": 755,
       "ext": ".cpp",
-      "symbol_count": 16,
+      "symbol_count": 17,
       "symbols": [
         {
           "name": "test_job_system",
@@ -24461,13 +24933,19 @@
           "name": "test_v01023_vfs_pak_and_console",
           "line": 605,
           "doc": "",
-          "span": 86
+          "span": 81
+        },
+        {
+          "name": "test_sky_faces_fit_together",
+          "line": 686,
+          "doc": "Six files as a map maker draws them: every pixel has the color of the direction in which the player sees it (GoldSrc axes).",
+          "span": 48
         },
         {
           "name": "run_core_formats_tests",
-          "line": 691,
+          "line": 734,
           "doc": "",
-          "span": 21
+          "span": 22
         }
       ],
       "deps": []
@@ -25006,7 +25484,7 @@
     {
       "path": "tests/test_harness.hpp",
       "module": "tests",
-      "lines": 125,
+      "lines": 132,
       "ext": ".hpp",
       "symbol_count": 4,
       "symbols": [
@@ -25032,7 +25510,7 @@
           "name": "make_synthetic_miptex",
           "line": 71,
           "doc": "",
-          "span": 55
+          "span": 62
         }
       ],
       "deps": [
@@ -25214,7 +25692,7 @@
     {
       "path": "tests/test_main.cpp",
       "module": "tests",
-      "lines": 72,
+      "lines": 78,
       "ext": ".cpp",
       "symbol_count": 1,
       "symbols": [
@@ -25222,10 +25700,47 @@
           "name": "main",
           "line": 8,
           "doc": "",
-          "span": 65
+          "span": 71
         }
       ],
       "deps": []
+    },
+    {
+      "path": "tests/test_map_decals.cpp",
+      "module": "tests",
+      "lines": 114,
+      "ext": ".cpp",
+      "symbol_count": 4,
+      "symbols": [
+        {
+          "name": "two_walls",
+          "line": 14,
+          "doc": "Two walls that face +X, 100 units apart, each 128 wide and 128 high. The second one belongs to brush *1.",
+          "span": 24
+        },
+        {
+          "name": "add_decal",
+          "line": 38,
+          "doc": "",
+          "span": 10
+        },
+        {
+          "name": "shape_of",
+          "line": 48,
+          "doc": "",
+          "span": 23
+        },
+        {
+          "name": "run_map_decal_tests",
+          "line": 71,
+          "doc": "",
+          "span": 44
+        }
+      ],
+      "deps": [
+        "engine/formats",
+        "engine/world"
+      ]
     },
     {
       "path": "tests/test_multiplayer_ui.cpp",
@@ -25436,7 +25951,7 @@
     {
       "path": "tests/test_original_movement.cpp",
       "module": "tests",
-      "lines": 242,
+      "lines": 244,
       "ext": ".cpp",
       "symbol_count": 10,
       "symbols": [
@@ -25492,11 +26007,11 @@
           "name": "test_ladders",
           "line": 205,
           "doc": "",
-          "span": 31
+          "span": 33
         },
         {
           "name": "run_original_movement_tests",
-          "line": 236,
+          "line": 238,
           "doc": "",
           "span": 7
         }
@@ -25506,9 +26021,9 @@
     {
       "path": "tests/test_qa_session.cpp",
       "module": "tests",
-      "lines": 496,
+      "lines": 641,
       "ext": ".cpp",
-      "symbol_count": 11,
+      "symbol_count": 15,
       "symbols": [
         {
           "name": "expect",
@@ -25538,43 +26053,67 @@
           "name": "ride",
           "line": 77,
           "doc": "",
-          "span": 10
-        },
-        {
-          "name": "jump",
-          "line": 87,
-          "doc": "`own` is the player's speed before the jump, `moved` how far they get in each tick of the flight.",
-          "span": 13
+          "span": 24
         },
         {
           "name": "test_ride_watch",
-          "line": 100,
+          "line": 101,
           "doc": "",
-          "span": 54
+          "span": 58
         },
         {
           "name": "CrateScene",
-          "line": 154,
+          "line": 159,
           "doc": "",
           "span": 12
         },
         {
           "name": "run",
-          "line": 166,
+          "line": 171,
           "doc": "Per tick, the crate moves by `crate_x` and the player by `player_x`.",
           "span": 13
         },
         {
           "name": "test_brush_watch",
-          "line": 179,
+          "line": 184,
           "doc": "",
-          "span": 85
+          "span": 94
+        },
+        {
+          "name": "MoverScene",
+          "line": 278,
+          "doc": "",
+          "span": 19
+        },
+        {
+          "name": "step",
+          "line": 297,
+          "doc": "",
+          "span": 3
+        },
+        {
+          "name": "wait",
+          "line": 300,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "turn",
+          "line": 305,
+          "doc": "Per step, the wheel turns by `wheel` and the bridge by `bridge`.",
+          "span": 10
+        },
+        {
+          "name": "test_mover_watch",
+          "line": 315,
+          "doc": "",
+          "span": 93
         },
         {
           "name": "main",
-          "line": 264,
+          "line": 408,
           "doc": "",
-          "span": 233
+          "span": 234
         }
       ],
       "deps": [
@@ -25700,9 +26239,9 @@
     {
       "path": "tests/test_tram_ride.cpp",
       "module": "tests",
-      "lines": 317,
+      "lines": 330,
       "ext": ".cpp",
-      "symbol_count": 18,
+      "symbol_count": 19,
       "symbols": [
         {
           "name": "text",
@@ -25756,61 +26295,67 @@
           "name": "test_beam_above_the_track",
           "line": 154,
           "doc": "",
-          "span": 9
+          "span": 10
+        },
+        {
+          "name": "test_wall_holds_a_rider_back",
+          "line": 164,
+          "doc": "c2a3: the train carried its rider through solid walls.",
+          "span": 11
         },
         {
           "name": "test_jump_off_a_conveyor",
-          "line": 163,
+          "line": 175,
           "doc": "",
           "span": 23
         },
         {
           "name": "add",
-          "line": 186,
+          "line": 198,
           "doc": "",
           "span": 11
         },
         {
           "name": "box",
-          "line": 197,
+          "line": 209,
           "doc": "",
           "span": 7
         },
         {
           "name": "tram",
-          "line": 204,
+          "line": 216,
           "doc": "",
           "span": 6
         },
         {
           "name": "run",
-          "line": 210,
+          "line": 222,
           "doc": "",
           "span": 9
         },
         {
           "name": "test_tram_waits_and_starts_again",
-          "line": 219,
+          "line": 231,
           "doc": "c0a0c: the tram switches itself off at a track point and waits until the forklifts have passed.",
           "span": 16
         },
         {
           "name": "test_track_elevator_takes_the_tram",
-          "line": 235,
+          "line": 247,
           "doc": "c0a0b and c0a0d: the end of the track calls the elevator under the tram, which turns it towards the lower track.",
           "span": 26
         },
         {
           "name": "test_tram_stays_on_track_after_level_change",
-          "line": 261,
+          "line": 273,
           "doc": "c0a0a: the tram arrives far away from the track point where it starts when the map is loaded directly.",
           "span": 47
         },
         {
           "name": "run_tram_ride_tests",
-          "line": 308,
+          "line": 320,
           "doc": "",
-          "span": 10
+          "span": 11
         }
       ],
       "deps": []
@@ -26104,7 +26649,7 @@
     {
       "path": "tests/test_world_physics_campaign.cpp",
       "module": "tests",
-      "lines": 1072,
+      "lines": 1113,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -26142,17 +26687,17 @@
           "name": "test_v0103_hazard_course_bridge_lights_range",
           "line": 541,
           "doc": "",
-          "span": 358
+          "span": 399
         },
         {
           "name": "test_v01101_track3_shift_pushables_elevator_button",
-          "line": 899,
+          "line": 940,
           "doc": "",
           "span": 165
         },
         {
           "name": "run_world_physics_campaign_tests",
-          "line": 1064,
+          "line": 1105,
           "doc": "",
           "span": 9
         }
@@ -26270,7 +26815,7 @@
     {
       "path": "tools/qa_worker/main.cpp",
       "module": "tools",
-      "lines": 219,
+      "lines": 220,
       "ext": ".cpp",
       "symbol_count": 8,
       "symbols": [
@@ -26320,7 +26865,7 @@
           "name": "main",
           "line": 122,
           "doc": "",
-          "span": 98
+          "span": 99
         }
       ],
       "deps": [
@@ -26328,11 +26873,89 @@
       ]
     },
     {
+      "path": "tools/qa_worker/mover_watch.hpp",
+      "module": "tools",
+      "lines": 187,
+      "ext": ".hpp",
+      "symbol_count": 11,
+      "symbols": [
+        {
+          "name": "reset",
+          "line": 30,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "tick",
+          "line": 42,
+          "doc": "",
+          "span": 51
+        },
+        {
+          "name": "once",
+          "line": 93,
+          "doc": "",
+          "span": 6
+        },
+        {
+          "name": "far",
+          "line": 99,
+          "doc": "",
+          "span": 5
+        },
+        {
+          "name": "moved",
+          "line": 104,
+          "doc": "A door that is held by a player turns around, which is an answer too.",
+          "span": 4
+        },
+        {
+          "name": "check_stop",
+          "line": 108,
+          "doc": "",
+          "span": 8
+        },
+        {
+          "name": "check_press",
+          "line": 116,
+          "doc": "",
+          "span": 14
+        },
+        {
+          "name": "check_wheel",
+          "line": 130,
+          "doc": "",
+          "span": 12
+        },
+        {
+          "name": "check_answers",
+          "line": 142,
+          "doc": "",
+          "span": 11
+        },
+        {
+          "name": "find_riders",
+          "line": 153,
+          "doc": "Buttons inside a lift when the map starts",
+          "span": 14
+        },
+        {
+          "name": "check_riders",
+          "line": 167,
+          "doc": "",
+          "span": 21
+        }
+      ],
+      "deps": [
+        "engine/world"
+      ]
+    },
+    {
       "path": "tools/qa_worker/qa_session.cpp",
       "module": "tools",
-      "lines": 423,
+      "lines": 452,
       "ext": ".cpp",
-      "symbol_count": 18,
+      "symbol_count": 20,
       "symbols": [
         {
           "name": "finite",
@@ -26368,77 +26991,89 @@
           "name": "QaSession::reset",
           "line": 80,
           "doc": "",
-          "span": 26
+          "span": 27
         },
         {
           "name": "QaSession::place",
-          "line": 106,
+          "line": 107,
           "doc": "",
           "span": 21
         },
         {
           "name": "QaSession::ignore_initial_state",
-          "line": 127,
+          "line": 128,
           "doc": "",
           "span": 7
         },
         {
           "name": "QaSession::track_interactions",
-          "line": 134,
+          "line": 135,
           "doc": "",
           "span": 9
         },
         {
           "name": "QaSession::track_map_change",
-          "line": 143,
+          "line": 144,
           "doc": "",
           "span": 9
         },
         {
           "name": "QaSession::platform_under_player",
-          "line": 152,
+          "line": 153,
           "doc": "",
           "span": 8
         },
         {
           "name": "QaSession::platform_carry",
-          "line": 160,
+          "line": 161,
           "doc": "",
-          "span": 10
+          "span": 11
+        },
+        {
+          "name": "pressed_direction",
+          "line": 172,
+          "doc": "The direction the player presses, with a length of up to one.",
+          "span": 7
         },
         {
           "name": "QaSession::track_ride",
-          "line": 170,
+          "line": 179,
           "doc": "",
-          "span": 38
+          "span": 45
         },
         {
           "name": "QaSession::has_room",
-          "line": 208,
+          "line": 224,
           "doc": "",
           "span": 17
         },
         {
           "name": "QaSession::track_brushes",
-          "line": 225,
+          "line": 241,
           "doc": "",
-          "span": 47
+          "span": 42
+        },
+        {
+          "name": "QaSession::track_movers",
+          "line": 283,
+          "doc": "",
+          "span": 10
         },
         {
           "name": "QaSession::step",
-          "line": 272,
+          "line": 293,
           "doc": "",
-          "span": 46
+          "span": 51
         },
         {
           "name": "QaSession::observe",
-          "line": 318,
+          "line": 344,
           "doc": "",
-          "span": 71
+          "span": 74
         },
         {
           "name": "QaSession::cast_rays",
-          "line": 389,
+          "line": 418,
           "doc": "",
           "span": 35
         }
@@ -26448,7 +27083,7 @@
     {
       "path": "tools/qa_worker/qa_session.hpp",
       "module": "tools",
-      "lines": 78,
+      "lines": 83,
       "ext": ".hpp",
       "symbol_count": 0,
       "symbols": [],
@@ -26459,7 +27094,7 @@
     {
       "path": "tools/qa_worker/qa_shm_abi.h",
       "module": "tools",
-      "lines": 178,
+      "lines": 180,
       "ext": ".h",
       "symbol_count": 0,
       "symbols": [],
@@ -26468,7 +27103,7 @@
     {
       "path": "tools/qa_worker/ride_watch.hpp",
       "module": "tools",
-      "lines": 118,
+      "lines": 130,
       "ext": ".hpp",
       "symbol_count": 4,
       "symbols": [
@@ -26476,25 +27111,25 @@
           "name": "ride",
           "line": 33,
           "doc": "",
-          "span": 22
+          "span": 23
         },
         {
           "name": "jump",
-          "line": 55,
-          "doc": "The player jumped off a platform that moved by `carry` in this tick. `velocity` is their own speed before the jump.",
-          "span": 16
+          "line": 56,
+          "doc": "and `wish` the direction they press, with a length of up to one.",
+          "span": 19
         },
         {
           "name": "fly",
-          "line": 71,
-          "doc": "One tick after `jump()`, with how far the platform moved meanwhile.",
-          "span": 21
+          "line": 75,
+          "doc": "speed that the platform had, and later they may have steered anywhere or met a wall.",
+          "span": 27
         },
         {
           "name": "mean_speed",
-          "line": 92,
+          "line": 102,
           "doc": "Mean speed over half a window, starting `skip` ticks after the oldest one.",
-          "span": 27
+          "span": 29
         }
       ],
       "deps": [
@@ -27036,178 +27671,128 @@
   ],
   "releases": [
     {
-      "tag": "main @ 080c78a",
-      "date": "2026-12-26",
-      "title": "Unreleased main Work (5 commits ahead of v0.11.4.3)",
+      "tag": "v0.11.4.4",
+      "date": "2026-12-27",
+      "title": "v0.11.4.4: Campaign Repairs & Scenery Hotfix",
       "prev_tag": "v0.11.4.3",
-      "summary": "45 files changed, 3384 insertions(+), 2672 deletions(-)",
+      "summary": "102 files changed, 5650 insertions(+), 2911 deletions(-)",
       "commits": [
+        "ccb1af0 chore(release): v0.11.4.4, Campaign Repairs & Scenery Hotfix (#172)",
+        "144c275 fix(render): the sides of the sky fit together (#171)",
+        "648d89b feat(world): plants, cockroaches, rats, furniture and lone models (#170)",
+        "89607ff feat(render): the decals of the maps (#169)",
+        "a07eb24 fix(world): teleports put the player on the floor, not into it (#166)",
+        "2c54a75 feat(world): titles, map music, autosaves and the end of the training (#168)",
+        "9464698 fix(physics): tilting brushes keep their shape, and walls stop riders (#167)",
+        "b99aedf fix(world): the HEV suit is there, elevators end, shooting targets work (#48, #49, #65) (#165)",
+        "cc43d23 fix(qa): the jump check understands steering and walls (#160)",
+        "e9f3a53 feat(qa): measure buttons, wheels, doors and lifts that do not do their job (#158)",
+        "3d7f701 fix(world): scientists, guards and monsters walk again (#159)",
+        "99872a0 fix(world): the bridge of the Hazard Course turns with its wheel (#157)",
         "080c78a chore(tools): stop new functions over 300 lines, check the architecture file list (#156)",
         "32d9cf3 fix(world): items from broken crates are visible, saved and safe (#155)",
-        "a9274fd refactor(world): split step_bots() into named parts (#154)",
-        "44028c9 refactor(world): split WorldSimulation::step() into named parts (#153)",
-        "f1d5ccd refactor: name nine files after what they contain, not a version (#152)"
+        "a9274fd refactor(world): split step_bots() into named parts (#154)"
       ],
       "touched_files": [
+        {
+          "file": ".gitignore",
+          "changes": "3 +"
+        },
         {
           "file": "AGENTS.md",
           "changes": "3 +-"
         },
         {
+          "file": "CHANGELOG.md",
+          "changes": "14 +"
+        },
+        {
           "file": "CMakeLists.txt",
-          "changes": "23 +-"
+          "changes": "35 ++-"
         },
         {
           "file": "CONTRIBUTING.md",
           "changes": "6 +-"
         },
         {
+          "file": "README.md",
+          "changes": "24 +-"
+        },
+        {
+          "file": "SECURITY.md",
+          "changes": "4 +-"
+        },
+        {
           "file": "docs/ARCHITECTURE.md",
           "changes": "8 +-"
         },
         {
-          "file": "engine/runtime/include/gsr/runtime/engine.hpp",
+          "file": "docs/COMPATIBILITY.md",
           "changes": "4 +-"
         },
         {
-          "file": "engine/runtime/src/engine_commands.cpp",
+          "file": "docs/README.md",
           "changes": "2 +-"
         },
         {
-          "file": "engine/runtime/src/engine_frame.cpp",
-          "changes": "4 +-"
+          "file": "docs/ROADMAP.md",
+          "changes": "1 +"
         },
         {
-          "file": "engine/runtime/src/{engine_qol_v0114.cpp => engine_mp_features.cpp}",
-          "changes": "2 +-"
+          "file": "engine/formats/include/gsr/formats/bsp30.hpp",
+          "changes": "10 +"
         },
         {
-          "file": "engine/runtime/src/engine_net_diag.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "engine/runtime/src/engine_vgui_menus.cpp",
-          "changes": "2 +-"
-        },
-        {
-          "file": "engine/runtime/src/engine_world_load.cpp",
-          "changes": "13 +-"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match.hpp",
-          "changes": "624 ++-----------------------------------"
-        },
-        {
-          "file": "engine/world/include/gsr/world/cs_match_types.hpp",
-          "changes": "618 ++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/include/gsr/world/world_simulation.hpp",
-          "changes": "64 +++-"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_decisions.cpp",
-          "changes": "216 +++++++++++++"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_engage.cpp",
-          "changes": "434 ++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_senses.cpp",
-          "changes": "371 ++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/src/cs_match_bot_step.hpp",
-          "changes": "67 ++++"
-        },
-        {
-          "file": "engine/world/src/cs_match_bots.cpp",
-          "changes": "1299 ++++++++++++----------------------------------------------------------------"
-        },
-        {
-          "file": "engine/world/src/world_sim_interaction.cpp",
-          "changes": "685 ++++++++++++++++++++++++++++++++++++++++"
-        },
-        {
-          "file": "engine/world/src/world_sim_internal.hpp",
-          "changes": "5 +-"
-        },
-        {
-          "file": "engine/world/src/world_sim_load.cpp",
-          "changes": "24 +-"
-        },
-        {
-          "file": "engine/world/src/world_sim_load_brushes.cpp",
-          "changes": "20 ++"
-        },
-        {
-          "file": "engine/world/src/world_sim_npcs.cpp",
-          "changes": "220 +++++++++++++"
-        },
-        {
-          "file": "engine/world/src/world_sim_state.cpp",
-          "changes": "38 +--"
-        },
-        {
-          "file": "engine/world/src/world_sim_triggers.cpp",
-          "changes": "17 +-"
-        },
-        {
-          "file": "engine/world/src/world_sim_vehicles.cpp",
+          "file": "engine/formats/include/gsr/formats/tga.hpp",
           "changes": "7 +"
         },
         {
-          "file": "engine/world/src/world_simulation.cpp",
-          "changes": "986 +++++++--------------------------------------------------"
+          "file": "engine/formats/src/bsp30_decals.cpp",
+          "changes": "171 ++++++++++"
         },
         {
-          "file": "tests/test_ai_bots_tactical.cpp",
-          "changes": "4 +-"
+          "file": "engine/formats/src/bsp30_parse.cpp",
+          "changes": "12 +"
         },
         {
-          "file": "tests/{test_v0104_batch5.cpp => test_audio_and_console.cpp}",
-          "changes": "4 +-"
-        },
-        {
-          "file": "tests/test_core_formats.cpp",
-          "changes": "12 +-"
-        },
-        {
-          "file": "tests/{test_core_formats_v010.cpp => test_core_formats_contracts.cpp}",
+          "file": "engine/formats/src/rt_scene_extract.cpp",
           "changes": "2 +-"
         },
         {
-          "file": "tests/test_crates.cpp",
-          "changes": "97 ++++++"
+          "file": "engine/formats/src/test_map_gen.cpp",
+          "changes": "9 +"
         },
         {
-          "file": "tests/{test_cs_tactical_v0105.cpp => test_cs_tactical.cpp}",
-          "changes": "2 +-"
+          "file": "engine/formats/src/tga.cpp",
+          "changes": "21 ++"
         },
         {
-          "file": "tests/{test_v0112_gameplay_ai_ui.cpp => test_gameplay_ai_ui.cpp}",
-          "changes": "2 +-"
+          "file": "engine/physics/include/gsr/physics/bsp_collision.hpp",
+          "changes": "5 +-"
         },
         {
-          "file": "tests/test_harness.hpp",
-          "changes": "4 +-"
+          "file": "engine/physics/include/gsr/physics/player_move.hpp",
+          "changes": "1 +"
         },
         {
-          "file": "tests/{test_v01101_hud_vgui.cpp => test_hud_vgui.cpp}",
-          "changes": "2 +-"
+          "file": "engine/physics/src/bsp_collision.cpp",
+          "changes": "112 +++----"
         },
         {
-          "file": "tests/test_main.cpp",
-          "changes": "4 +-"
+          "file": "engine/physics/src/player_move.cpp",
+          "changes": "6 +-"
         },
         {
-          "file": "tests/test_multiplayer_ui.cpp",
-          "changes": "12 +-"
+          "file": "engine/rhi/src/dx12/dx12_device_internal.hpp",
+          "changes": "6 +-"
         },
         {
-          "file": "tests/{test_multiplayer_ui_v09.cpp => test_multiplayer_ui_regressions.cpp}",
-          "changes": "2 +-"
+          "file": "engine/rhi/src/metal/metal_device_internal.hpp",
+          "changes": "6 +-"
+        },
+        {
+          "file": "engine/rhi/src/vulkan/vk_device_internal.hpp",
+          "changes": "6 +-"
         }
       ]
     },
@@ -29306,10 +29891,24 @@
       "tag": "v0.10.0.1",
       "date": "2026-12-14",
       "title": "v0.10.0.1: Bugfix hotfix (#26, #27, #28, #30, #31)",
-      "prev_tag": "v0.10.0",
+      "prev_tag": "",
       "summary": "20 files changed, 860 insertions(+), 122 deletions(-)",
       "commits": [
-        "f979502 v0.10.0.1: Fix HL1 weapon buckets/Satchel, bot ALT-fire/sounds, DM coalition, and bot nav/debug"
+        "f979502 v0.10.0.1: Fix HL1 weapon buckets/Satchel, bot ALT-fire/sounds, DM coalition, and bot nav/debug",
+        "b97773a test: fix macOS loopback UDP timing flakes and empty voice packet segfault",
+        "23d6f4c v0.10.0: Next-Gen Smart Bots Overhaul & Shared AI Core",
+        "c0f90d9 docs: announce v0.10.0 Smart Bots before v0.11.0 HL1 Campaign and refresh GitHub page for v0.9.7.1",
+        "93e7cef v0.9.7.1 \u2014 Multiplayer, Deathmatch & Spectator Hotfix (fixes #21, #22, #23, #24, #25)",
+        "0598876 v0.9.7: Multiplayer, Friends & CS 1.6 Overhaul",
+        "d055980 docs: add v0.11.0 Next-Gen Smart Bots Overhaul to ROADMAP and align milestones",
+        "70822af v0.9.6.3: Physics & Map Hotfix",
+        "1261921 Docs & Org: slim README updates with collapsible history, add CHANGELOG & PLAYTEST_CHECKLIST",
+        "7d0f307 Release v0.9.6.2 \u2014 Multiplayer Hotfix",
+        "289f8b9 Docs: sync all markdown docs and issue templates to v0.9.6.1",
+        "cd3277a Release v0.9.6.1 \u2014 Gameplay Hotfix & AGENTS.md release system",
+        "1a17f82 docs: Add honest Early Alpha playability status table to README and COMPATIBILITY",
+        "3ee4dd0 v0.9.6: Modern Launcher redesign, Friends tab, F10 Bug Reporter, GitHub Issue Forms & title bar fix",
+        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes"
       ],
       "touched_files": [
         {
@@ -29391,36 +29990,6 @@
         {
           "file": "tests/core_tests.cpp",
           "changes": "136 ++++++++++++++++++++++++++++++++++++++++++++++++++-"
-        }
-      ]
-    },
-    {
-      "tag": "v0.10.0",
-      "date": "2026-12-14",
-      "title": "test: fix macOS loopback UDP timing flakes and empty voice packet segfault",
-      "prev_tag": "",
-      "summary": "1 file changed, 27 insertions(+), 13 deletions(-)",
-      "commits": [
-        "b97773a test: fix macOS loopback UDP timing flakes and empty voice packet segfault",
-        "23d6f4c v0.10.0: Next-Gen Smart Bots Overhaul & Shared AI Core",
-        "c0f90d9 docs: announce v0.10.0 Smart Bots before v0.11.0 HL1 Campaign and refresh GitHub page for v0.9.7.1",
-        "93e7cef v0.9.7.1 \u2014 Multiplayer, Deathmatch & Spectator Hotfix (fixes #21, #22, #23, #24, #25)",
-        "0598876 v0.9.7: Multiplayer, Friends & CS 1.6 Overhaul",
-        "d055980 docs: add v0.11.0 Next-Gen Smart Bots Overhaul to ROADMAP and align milestones",
-        "70822af v0.9.6.3: Physics & Map Hotfix",
-        "1261921 Docs & Org: slim README updates with collapsible history, add CHANGELOG & PLAYTEST_CHECKLIST",
-        "7d0f307 Release v0.9.6.2 \u2014 Multiplayer Hotfix",
-        "289f8b9 Docs: sync all markdown docs and issue templates to v0.9.6.1",
-        "cd3277a Release v0.9.6.1 \u2014 Gameplay Hotfix & AGENTS.md release system",
-        "1a17f82 docs: Add honest Early Alpha playability status table to README and COMPATIBILITY",
-        "3ee4dd0 v0.9.6: Modern Launcher redesign, Friends tab, F10 Bug Reporter, GitHub Issue Forms & title bar fix",
-        "99d810f v0.9.5: Neutral Launcher, split configs, mouse scaling fix, 100 Hz physics & 16 HL1/CS 1.6 fixes",
-        "bb3a16e v0.9.4: Fix 13 QA-reported CS 1.6 & HL1 gameplay, rendering, campaign & UI bugs"
-      ],
-      "touched_files": [
-        {
-          "file": "tests/core_tests.cpp",
-          "changes": "40 +++++++++++++++++++++++++++-------------"
         }
       ]
     }
