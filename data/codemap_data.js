@@ -1,11 +1,11 @@
 window.CODEMAP_DATA = {
   "repo_name": "goldsrc-reborn",
-  "generated_at": "2026-12-27 18:38 UTC",
-  "head_sha": "449d98b",
+  "generated_at": "2026-12-28 02:30 UTC",
+  "head_sha": "79a9492",
   "latest_tag": "v0.11.4.5",
   "totals": {
     "files": 396,
-    "lines": 177287,
+    "lines": 177329,
     "modules": 21,
     "symbols": 3588
   },
@@ -938,7 +938,7 @@ window.CODEMAP_DATA = {
       "layer": "Other",
       "summary": "Repository support files and configuration.",
       "file_count": 7,
-      "total_lines": 1928,
+      "total_lines": 1970,
       "files": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -1142,7 +1142,7 @@ window.CODEMAP_DATA = {
     {
       "path": "CHANGELOG.md",
       "module": "(root)",
-      "lines": 557,
+      "lines": 599,
       "ext": ".md",
       "symbol_count": 0,
       "symbols": [],
@@ -27712,6 +27712,22 @@ window.CODEMAP_DATA = {
     }
   ],
   "releases": [
+    {
+      "tag": "main @ 79a9492",
+      "date": "2026-12-28",
+      "title": "Unreleased main Work (1 commits ahead of v0.11.4.5)",
+      "prev_tag": "v0.11.4.5",
+      "summary": "1 file changed, 49 insertions(+), 7 deletions(-)",
+      "commits": [
+        "79a9492 docs(changelog): more detailed notes for v0.11.4.5 (#179)"
+      ],
+      "touched_files": [
+        {
+          "file": "CHANGELOG.md",
+          "changes": "56 +++++++++++++++++++++++++++++++++++++++++++++++++-------"
+        }
+      ]
+    },
     {
       "tag": "v0.11.4.5",
       "date": "2026-12-27",
